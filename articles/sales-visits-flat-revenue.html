@@ -301,4 +301,26 @@ var CURRENT_TAGS=['Sales Planning','FMCG','Distribution','Excel','Data Analytics
       +'<div class="rbody">'+chips
       +'<h3><a href="'+esc(relUrl(a.url))+'">'+esc(a.title)+'</a></h3><p>'+esc(a.description)+'</p>'
       +'<p class="date">'+esc(fmtDate(a.date))+'</p>'
-      +'<p style="margin-top:10px"><a href="'+esc(relUrl(a.url))+'" style="color:var(--blue);font-weight:700;text-decoration:none">Read the article \u2192</a></p></div>
+      +'<p style="margin-top:10px"><a href="'+esc(relUrl(a.url))+'" style="color:var(--blue);font-weight:700;text-decoration:none">Read the article \u2192</a></p></div></article>';
+  }).join('');
+  box.hidden=false;
+})();
+</script>
+
+<!-- back to top -->
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var btn=document.getElementById('backToTop');
+  if(!btn)return;
+  function toggle(){btn.classList.toggle('show',window.scrollY>400)}
+  window.addEventListener('scroll',toggle,{passive:true});
+  toggle();
+  btn.addEventListener('click',function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
