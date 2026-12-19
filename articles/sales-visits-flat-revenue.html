@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KNB6XG4J');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many Sales Visits, Flat Revenue: Turn Activity Data into a Revenue Diagnosis — Yayan Mulyana</title>
+<meta name="description" content="When sales visits rise but revenue stays flat, do not push for more activity first. Build a visit-to-order funnel, find where orders leak, validate in the field, and fix the right cause — with a free Excel demo.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ymulyana.github.io/articles/sales-visits-flat-revenue.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Many Sales Visits, Flat Revenue: Turn Activity Data into a Revenue Diagnosis">
+<meta property="og:description" content="When sales visits rise but revenue stays flat, do not push for more activity first. Build a visit-to-order funnel, find where orders leak, validate in the field, and fix the right cause — with a free Excel demo.">
+<meta property="og:url" content="https://ymulyana.github.io/articles/sales-visits-flat-revenue.html">
+<meta property="og:image" content="https://ymulyana.github.io/assets/profile-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Many Sales Visits, Flat Revenue: Turn Activity Data into a Revenue Diagnosis">
+<meta name="twitter:description" content="When sales visits rise but revenue stays flat, do not push for more activity first. Build a visit-to-order funnel, find where orders leak, validate in the field, and fix the right cause — with a free Excel demo.">
+<meta name="twitter:image" content="https://ymulyana.github.io/assets/profile-photo.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Many Sales Visits, Flat Revenue: Turn Activity Data into a Revenue Diagnosis","author":{"@type":"Person","name":"Yayan Mulyana","url":"https://ymulyana.github.io/"},"datePublished":"2026-12-20","mainEntityOfPage":"https://ymulyana.github.io/articles/sales-visits-flat-revenue.html"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--navy:#0a1633;--navy2:#101f47;--blue:#2563eb;--cyan:#22d3ee;--gold:#f5b544;--ink:#16213d;--muted:#5b6b8c;--bg:#f6f8fc;--line:#e3e9f4;--radius:20px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.18;color:var(--navy)}a{color:var(--blue)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;background:rgba(10,22,51,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(10,22,51,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:#dbe6ff;font-weight:600;font-size:.94rem;text-decoration:none;position:relative;padding:4px 0}
+.menu a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}.menu a.cta::after{display:none}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#17306e);color:#eaf0ff;padding:150px 0 84px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--cyan);margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);max-width:860px;margin-bottom:18px}
+.hero p{color:#c3d2f5;font-size:1.1rem;max-width:720px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600}
+main{padding:64px 0 92px}
+.article{max-width:800px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,5vw,56px);box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.article h2{font-size:1.65rem;margin:38px 0 12px}.article h3{font-size:1.25rem;margin:28px 0 10px}
+.article p{margin-bottom:16px}.article ul,.article ol{margin:0 0 18px 22px}.article li{margin-bottom:8px}
+.article code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#eef4ff;color:var(--navy);padding:2px 7px;border-radius:6px}
+pre{background:var(--navy);color:#dbeafe;border-radius:14px;padding:20px 22px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;color:inherit;padding:0;font-size:.88rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:.94rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px}
+th:first-child{border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td{border-bottom:1px solid var(--line);padding:11px 14px;vertical-align:top}
+.callout{background:#fff8ec;border:1px solid #f3ddae;border-left:5px solid var(--gold);border-radius:14px;padding:18px 22px;margin:0 0 22px}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;font-weight:700;font-size:.92rem}
+.pipeline span{background:#eef4ff;color:var(--navy);padding:8px 14px;border-radius:999px}.pipeline i{color:var(--gold);font-style:normal}
+.cta-box{background:linear-gradient(150deg,var(--navy),#17306e);color:#eaf0ff;border-radius:var(--radius);padding:36px;text-align:center;margin-top:44px}
+.cta-box h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.cta-box p{color:#b9c9ee;max-width:560px;margin:0 auto 24px}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:.3s;margin:4px}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(245,181,68,.4)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+
+.atag-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.atag-chip{display:inline-block;background:#eef4ff;color:var(--blue);border:1px solid #c9d9fb;font-size:.74rem;font-weight:700;padding:4px 11px;border-radius:999px;text-decoration:none;transition:.2s}
+.atag-chip:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.share-box{max-width:800px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;text-align:center;box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.share-box h3{font-size:1.25rem;margin-bottom:6px}
+.share-box p{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.share-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;padding:12px 22px;border-radius:999px;text-decoration:none;color:#fff;transition:.25s}
+.share-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(16,31,71,.25)}
+.share-btn.linkedin{background:#0a66c2}.share-btn.whatsapp{background:#25d366}.share-btn.x{background:#000}
+.related{max-width:1000px;margin:56px auto 0}
+.related[hidden]{display:none}
+.related .eyebrow{color:var(--blue)}
+.related h2{font-size:1.9rem;margin-bottom:24px}
+.related .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.35s}
+.rcard:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(16,31,71,.14)}
+.rcover{height:120px;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:2.2rem;color:#fff;font-weight:700}
+.a1{background:linear-gradient(135deg,#2563eb,#22d3ee)}.a2{background:linear-gradient(135deg,#7c3aed,#2563eb)}.a3{background:linear-gradient(135deg,#0f766e,#22d3ee)}
+.rbody{padding:22px}
+.rbody h3{font-size:1.12rem;margin:4px 0 8px}
+.rbody h3 a{color:var(--navy);text-decoration:none}
+.rbody p{color:var(--muted);font-size:.92rem;line-height:1.6}
+.rbody .date{margin-top:12px;font-size:.85rem;font-weight:600;color:var(--ink)}
+footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
+@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex}.burger{display:block}.hero{padding:124px 0 64px}table{font-size:.86rem}}
+
+/* back to top */
+#backToTop{position:fixed;right:29px;bottom:22px;z-index:1190;width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,181,68,.65);background:linear-gradient(135deg,var(--navy),#17306e);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(10,22,51,.32);opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s,background .25s}
+#backToTop.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#backToTop:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--blue),#17306e)}
+#backToTop:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#backToTop svg{width:22px;height:22px;display:block}
+@media(max-width:560px){#backToTop{right:22px;bottom:16px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#backToTop{transition:none}#backToTop:hover{transform:none}}
+
+.funnel{margin:0 0 24px;display:grid;gap:9px}
+.frow{display:grid;grid-template-columns:150px 1fr 76px;gap:12px;align-items:center;font-size:.92rem}
+.frow b{color:var(--navy)}
+.fbar{height:30px;background:#eef4ff;border-radius:999px;overflow:hidden}
+.fbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:999px}
+.fbar.leak i{background:linear-gradient(90deg,#f59e0b,#f5b544)}
+.frow output{font-weight:800;color:var(--navy);text-align:right}
+@media(max-width:560px){.frow{grid-template-columns:104px 1fr 58px;font-size:.84rem}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNB6XG4J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- End Google Tag Manager (noscript) -->
+<nav><div class="wrap nav-in">
+<a class="logo" href="../index.html">Yayan <span>Mulyana</span></a>
+<button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')" aria-label="Menu">☰</button>
+<div class="menu">
+<a href="../index.html#home">Home</a>
+<a href="../index.html#about">About Me</a>
+<a href="../index.html#services">Services</a>
+<a href="../index.html#projects">Projects</a>
+<a href="../index.html#articles" class="active">Articles</a>
+<a href="../index.html#contact" class="cta">Contact</a>
+</div>
+</div></nav>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Articles · Sales Planning · FMCG · Excel</p>
+<h1>Many Sales Visits, Flat Revenue: Turn Activity Data into a Revenue Diagnosis</h1>
+<p>When sales visits rise but revenue stays flat, do not push for more activity first. Build a visit-to-order funnel, find where orders leak, validate in the field, and fix the right cause — with a free Excel demo.</p>
+<div class="meta"><span>By Yayan Mulyana</span><span>20 December 2026</span><span>Data Analyst &amp; Sales Planning</span></div>
+</div></header>
+<main><div class="wrap"><article class="article">
+<p>“The team is visiting more outlets than ever. Why is revenue not moving?”</p>
+<p>It is one of the most common — and most expensive — questions in FMCG and distribution. The instinctive answer is usually more pressure: more visits, more calls, more activity. But if the visits themselves are leaking, adding activity only makes the leak bigger.</p>
+<p>Activity is not the same as outcome. A visit is an input. An order is an outcome. Revenue is what happens when the right account orders the right range, at the right value, and comes back again. When those pieces do not connect, a busy sales team can still produce a flat month.</p>
+<p>This article turns that problem into a diagnosis: build the visit-to-order funnel, find where orders leak, check five root-cause areas, validate what the data says in the field, and only then decide whether the answer is targeting, assortment, availability, execution, or follow-up. A free Excel demo at the end lets you run the same funnel on clearly labelled dummy data.</p>
+
+<h2>The business case: busy is not the same as productive</h2>
+<div class="callout"><strong>Illustrative example (dummy numbers):</strong> in one month a team records <strong>120 visits</strong> across <strong>45 accounts</strong> and closes <strong>60 orders</strong> — a <strong>50% visit-to-order conversion</strong> — yet revenue is flat. These figures are an illustration of the pattern, not a benchmark and not a client result.</div>
+<p>Read that example slowly, because it contains the whole diagnosis. The team is not idle: 120 visits is real work. Half of those visits become orders, so the team is not failing at every door either. Yet revenue does not grow. That combination tells you the constraint is probably not effort. It is somewhere in the quality of the visits, the accounts chosen, the value of each order, or what happens after the order.</p>
+<p>A useful way to see it is to break revenue into pieces you can actually manage:</p>
+<pre><code>Revenue ≈ Visits × Visit-to-order conversion × Average order value</code></pre>
+<p>If visits go up but revenue stays flat, one of the other pieces is quietly going down — conversion, order value, or both. Pushing visits harder without knowing which piece is falling is how teams burn fuel, time, and goodwill at outlets that were never going to order more.</p>
+<ul>
+<li><strong>Cost of activity without outcome:</strong> transport, time, and samples spent on visits that produce no order — and no learning about why.</li>
+<li><strong>Missed accounts:</strong> every low-potential visit is a high-potential account nobody reached this week.</li>
+<li><strong>Promotion money in the wrong place:</strong> trade spend follows the visit plan, so weak targeting quietly becomes weak promotion return.</li>
+<li><strong>False comfort:</strong> a full visit report looks like control, so the real problem stays hidden for another month.</li>
+</ul>
+
+<h2>Step 1: build the visit-to-order funnel</h2>
+<p>Before debating causes, make the leak visible. Normalise the same illustrative pattern to 100 visits:</p>
+<div class="funnel" aria-label="Illustrative visit to order funnel">
+<div class="frow"><b>Visits</b><div class="fbar"><i style="width:100%"></i></div><output>100</output></div>
+<div class="frow"><b>Orders</b><div class="fbar"><i style="width:60%"></i></div><output>60</output></div>
+<div class="frow"><b>No order (leak)</b><div class="fbar leak"><i style="width:40%"></i></div><output>40</output></div>
+</div>
+<p><em>Illustrative funnel (dummy data): 100 visits → 60 orders, 40 visits with no order.</em> The important number is not only the 60. It is the 40 — and, more precisely, <strong>which</strong> 40, <strong>where</strong>, and <strong>why</strong>. Forty no-order visits spread evenly across good accounts is a different problem from forty no-order visits concentrated in the same ten outlets, the same route day, or the same reason code.</p>
+<p>That is why the funnel must be cut three ways before anyone proposes a solution:</p>
+<table>
+<tr><th>Cut</th><th>Question it answers</th><th>What a leak here suggests</th></tr>
+<tr><td>By salesperson</td><td>Is conversion a team pattern or a few routes?</td><td>Coaching, route design, or account mix — check mix before judging people</td></tr>
+<tr><td>By account / segment</td><td>Which accounts order, and which only get visited?</td><td>Targeting and visit frequency may not match account potential</td></tr>
+<tr><td>By no-order reason</td><td>Why did the visit not become an order?</td><td>Stock, price, assortment, decision-maker absent, or follow-up failure</td></tr>
+</table>
+<p>One fairness warning: never rank salespeople on raw conversion alone. A salesperson carrying small, remote, or newly opened accounts will look worse than one carrying large established outlets even with identical skill. Compare conversion <strong>within similar account segments</strong>, and look at revenue per visit and order value alongside it.</p>
+
+<h2>The technical setup: one row per visit</h2>
+<p>You do not need a new system to start. You need one clean table where <strong>each row is one visit</strong>, captured the same way every time:</p>
+<table>
+<tr><th>Field</th><th>Why it matters</th></tr>
+<tr><td><code>Date</code>, <code>Salesperson</code>, <code>Account</code>, <code>Segment</code></td><td>Lets you cut the funnel by time, person, outlet, and potential</td></tr>
+<tr><td><code>OrderPlaced</code> (1/0)</td><td>The funnel outcome — no ambiguity, no free text</td></tr>
+<tr><td><code>OrderValue</code></td><td>Separates “more orders” from “more revenue”; exposes shrinking basket size</td></tr>
+<tr><td><code>NoOrderReason</code></td><td>A short fixed list (for example: out of stock, price, decision-maker absent, still has stock, competitor offer) — fixed lists can be counted, free text cannot</td></tr>
+</table>
+<p>Load that table into Excel as a proper Table — call it <code>Visits</code> — and the whole funnel becomes a handful of formulas that keep working as new rows are added:</p>
+<pre><code>Total visits        =ROWS(Visits[#Data])
+Orders              =SUM(Visits[OrderPlaced])
+Conversion          =Orders / Total visits
+Revenue             =SUM(Visits[OrderValue])
+Average order value =Revenue / Orders
+Revenue per visit   =Revenue / Total visits
+
+Conversion by salesperson:
+=SUMIFS(Visits[OrderPlaced], Visits[Salesperson], $A2)
+ / COUNTIF(Visits[Salesperson], $A2)
+
+No-order visits for one reason:
+=COUNTIFS(Visits[OrderPlaced], 0, Visits[NoOrderReason], $A2)</code></pre>
+<p>Three definitions to agree before the first review meeting, or the meeting will argue about arithmetic instead of causes: what counts as a <strong>visit</strong> (a physical call? a phone order?), what counts as an <strong>order</strong> (confirmed, invoiced, or delivered?), and over what <strong>window</strong> conversion is measured. Write the definitions on the dashboard itself.</p>
+<p>Data quality is part of the diagnosis, not a footnote. If no-order reasons are blank, copied from yesterday, or always the same code, the funnel will confidently point at the wrong cause. A quick check: what share of no-order visits has a usable reason, and does any single reason dominate so completely that it is probably a default tap rather than a real answer?</p>
+
+<h2>Step 2: a five-area root-cause checklist</h2>
+<p>Once the funnel shows where the leak is, work through five areas in order. The order matters: it stops the conversation jumping straight to “the salespeople need training” when the real problem is stock.</p>
+<ol>
+<li><strong>Targeting and route.</strong> Are visit frequency and route time matched to account potential? Are low-potential outlets visited out of habit while high-potential accounts wait? Look at visits per account against orders and revenue per account.</li>
+<li><strong>Offer: assortment and price.</strong> Does the outlet stock the range its shoppers want, at a price that works for the outlet's margin? Repeated “price” or “slow-moving” reasons in one segment usually point here.</li>
+<li><strong>Availability.</strong> Can the outlet actually get the product — distributor stock, delivery lead time, minimum order? “Out of stock” leaks are an operations problem wearing a sales costume.</li>
+<li><strong>Execution and skill.</strong> Is the visit structured — stock check, range check, order proposal, close — or is it a friendly chat? This is where shadowing (below) earns its keep.</li>
+<li><strong>Follow-up and data.</strong> Are promises, quotations, and complaints closed before the next visit? Is the visit recorded honestly enough to manage from? Unclosed follow-up turns this week's near-order into next week's no-order.</li>
+</ol>
+<p>For each area, write down the evidence from the funnel and what would change your mind. A diagnosis you cannot falsify is just an opinion with a chart attached.</p>
+
+<h2>Step 3: validate in the field before you fix</h2>
+<p>Data tells you where to look; the field tells you what is true. Two small, disciplined checks beat a month of meeting-room debate:</p>
+<ul>
+<li><strong>Shadow 10 visits.</strong> Ride along on a sample of visits across routes and segments — not only the weakest salesperson. Watch the structure of the visit, what the outlet asks for, what is out of stock, and what gets recorded afterwards versus what actually happened.</li>
+<li><strong>Review 20 no-order cases.</strong> Take twenty recent no-order visits from the data and reconstruct each one: account, reason code, stock position, last order, follow-up promised. Patterns that survive twenty concrete cases are real; patterns that dissolve were coding habits.</li>
+</ul>
+<p>Keep the tone diagnostic, not punitive. If the team believes the funnel exists to catch people out, reason codes will turn into fiction within a fortnight — and you will be managing from fiction.</p>
+
+<h2>Step 4: segment, playbook, monitor weekly</h2>
+<p>The fix is rarely “visit more”. It is usually a different visit plan for different accounts:</p>
+<table>
+<tr><th>Segment (illustrative)</th><th>Playbook direction</th><th>Watch weekly</th></tr>
+<tr><td>High potential, low conversion</td><td>Senior attention, assortment/availability fix first, structured order proposal</td><td>Conversion, no-order reasons</td></tr>
+<tr><td>High potential, high conversion</td><td>Protect service, expand range, agree growth target with the outlet</td><td>Order value, range sold</td></tr>
+<tr><td>Low potential, frequent visits</td><td>Reduce frequency, phone/WhatsApp check-in between visits, free route time</td><td>Visits per account, revenue per visit</td></tr>
+<tr><td>New accounts</td><td>Onboarding visits with a clear first-order and second-order goal</td><td>First-order rate, repeat within the agreed window</td></tr>
+</table>
+<p>Then monitor a small set of numbers every week, on one page: visits, conversion, average order value, revenue per visit, top no-order reasons, and the same funnel split by segment. Weekly is the right rhythm — monthly is too late to correct a route, daily is noise. Review the <strong>reasons</strong> as carefully as the totals: if “out of stock” falls after an availability fix, the diagnosis was right; if it simply migrates to another code, you have learned something else.</p>
+<div class="callout"><strong>Honest limits:</strong> a funnel shows association, not proof. Conversion can rise because the account mix changed, because a promotion ran, or because recording improved. That is why the field validation and the weekly reason review matter — they are how you tell a real fix from a flattering artefact. And every number in this article's examples is illustrative dummy data, included to show the method, not to claim a result.</div>
+
+<h2>From funnel to KPI scorecard — and incentive</h2>
+<p>The same visit data can feed a monthly Sales Force Effectiveness (SFE) scorecard, so evaluation is not based on sales achievement alone. The demo workbook includes a standard weighted scorecard per salesman: Sales Achievement 25%, Productive Call 15%, Outlet Coverage 15%, Visit Plan Compliance 10%, Numeric Distribution 10%, Average Sales per Outlet 10%, New Outlet Acquisition 5%, and Collection Achievement 10%.</p>
+<p>Each KPI shows target, actual, achievement, and weighted score. Achievement used for scoring is capped at 120%, so one strong KPI cannot carry the whole scorecard. The total score maps to a rating — Outstanding at 110 or above, Exceeds Expectation at 100–109.99, Meets Expectation at 90–99.99, Below Expectation at 80–89.99, and Poor below 80 — with a salesman ranking beside it.</p>
+<p>The workbook then simulates incentive from that total score using a clearly labelled dummy tier scheme: below 80 pays 0% of base incentive, 80–89.99 pays 50%, 90–99.99 pays 100%, 100–109.99 pays 125%, and 110 or above pays 150%. The base incentive per salesman is an editable dummy input. Treat the tiers as a simulation to replace with your own policy — a real scheme should also consider gates and caps, such as a minimum collection standard and data-quality compliance, before paying on activity alone.</p>
+
+<h2>Try it yourself: free Excel demo</h2>
+<div class="callout" style="text-align:center;padding:28px 22px">
+<h3 style="margin:0 0 8px">Sales-visit funnel demo (.xlsx)</h3>
+<p style="margin-bottom:18px">Download the working demo workbook — 30 days of clearly labelled dummy visit data in an Excel Table, a visit-to-order funnel with leakage by no-order reason, conversion by salesperson and by account, daily trend and charts, a weighted KPI Scorecard SFE with rating and ranking, and a dummy tiered Incentive simulation — all driven by live formulas from the raw visit data and editable targets, plus a README to connect your own visit data.</p>
+<a class="btn btn-gold" href="sales-visit-funnel-demo-dummy.xlsx" download>Download the Excel demo (.xlsx)</a>
+</div>
+
+<div class="cta-box">
+<h3>Many visits, flat revenue?</h3>
+<p>I help FMCG, retail, and distribution owners turn sales activity data into a clear revenue diagnosis — funnel, root causes, and a weekly monitoring rhythm your team will actually use. Project-based, delivered remotely. Start with a free 30-minute audit.</p>
+<a class="btn btn-gold" href="https://wa.me/628999054173?text=Hi%20Yayan%2C%20I%20read%20your%20sales%20visits%20article%20and%20would%20like%20a%20free%2030-minute%20audit.">Book a free 30-min audit</a>
+<a class="btn btn-ghost" href="mailto:yayan.m@gmail.com">Email me</a>
+</div>
+</article>
+<section class="share-box" aria-label="Share this article">
+<h3>Found this useful? Share it</h3>
+<p>Send it to an owner or sales leader whose team visits a lot but whose revenue will not move.</p>
+<div class="share-btns">
+<a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Fsales-visits-flat-revenue.html" target="_blank" rel="noopener">in&nbsp; Share on LinkedIn</a>
+<a class="share-btn whatsapp" href="https://wa.me/?text=Many%20Sales%20Visits%2C%20Flat%20Revenue%3A%20Turn%20Activity%20Data%20into%20a%20Revenue%20Diagnosis%20%E2%80%94%20https%3A%2F%2Fymulyana.github.io%2Farticles%2Fsales-visits-flat-revenue.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a class="share-btn x" href="https://twitter.com/intent/tweet?text=Many%20Sales%20Visits%2C%20Flat%20Revenue%3A%20Turn%20Activity%20Data%20into%20a%20Revenue%20Diagnosis&url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Fsales-visits-flat-revenue.html" target="_blank" rel="noopener">𝕏&nbsp; Share on X</a>
+</div>
+</section>
+<section class="related" id="relatedArticles" hidden aria-label="Related articles">
+<div class="eyebrow">Keep reading</div>
+<h2>Related articles</h2>
+<div class="cards" id="relatedList"></div>
+</section>
+</div></main>
+<footer><div class="wrap">Yayan Mulyana — Data Analyst &amp; Sales Planning · WhatsApp +62 899-9054-173 · yayan.m@gmail.com<br>Project-based services, remote worldwide.</div></footer>
+
+<script src="articles-data.js"></script>
+<script>
+(function(){
+  var CURRENT_URL='articles/sales-visits-flat-revenue.html';
+  var box=document.getElementById('relatedArticles'),list=document.getElementById('relatedList');
+  if(!box||!list||!window.ARTICLES)return;
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function relUrl(u){return u.indexOf('articles/')===0?u.slice('articles/'.length):u}
+  function fmtDate(d){var dt=new Date(d+'T00:00:00');return isNaN(dt)?d:dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+  var current=null;
+  window.ARTICLES.forEach(function(a){if(a.url===CURRENT_URL)current=a});
+  if(!current)current={url:CURRENT_URL,tags:CURRENT_TAGS};
+  var myTags=(current.tags||[]).map(function(t){return t.toLowerCase()});
+  var related=window.ARTICLES.filter(function(a){
+    if(a.url===CURRENT_URL)return false;
+    return (a.tags||[]).some(function(t){return myTags.indexOf(t.toLowerCase())>-1});
+  }).map(function(a){
+    var shared=(a.tags||[]).filter(function(t){return myTags.indexOf(t.toLowerCase())>-1}).length;
+    return {a:a,shared:shared};
+  }).sort(function(x,y){return y.shared-x.shared||y.a.date.localeCompare(x.a.date)})
+    .slice(0,3).map(function(x){return x.a});
+  if(!related.length)return; /* stays hidden until a related article exists */
+  list.innerHTML=related.map(function(a){
+    var chips='<div class="atag-chips">'+(a.tags||[]).map(function(t){
+      return '<a class="atag-chip" href="./?tag='+encodeURIComponent(t)+'" title="See articles tagged '+esc(t)+'">'+esc(t)+'</a>';
+    }).join('')+'</div>';
+    return '<article class="rcard">'
+      +'<a href="'+esc(relUrl(a.url))+'" style="text-decoration:none;color:inherit;display:block" aria-label="'+esc(a.title)+'">'
+      +'<div class="rcover '+esc(a.coverClass||'a1')+'">'+esc(a.cover||'\u270e')+'</div></a>'
+      +'<div class="rbody">'+chips
+      +'<h3><a href="'+esc(relUrl(a.url))+'">'+esc(a.title)+'</a></h3><p>'+esc(a.description)+'</p>'
+      +'<p class="date">'+esc(fmtDate(a.date))+'</p>'
+      +'<p style="margin-top:10px"><a href="'+esc(relUrl(a.url))+'" style="color:var(--blue);font-weight:700;text-decoration:none">Read the article \u2192</a></p></div>
