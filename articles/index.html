@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KNB6XG4J');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles — Yayan Mulyana</title>
+<meta name="description" content="Articles by Yayan Mulyana on sales forecasting, Power Query, Excel, Power BI dashboards, inventory/DOS and AI automation for FMCG, retail and distribution.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="ZmHAyGGHRchTxYAOGgaVgfnRQh8UjyGWr28uf8YsCi0" />
+<link rel="canonical" href="https://ymulyana.github.io/articles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Articles — Yayan Mulyana">
+<meta property="og:description" content="Practical essays on sales planning, forecasting and data automation for FMCG, retail and distribution.">
+<meta property="og:url" content="https://ymulyana.github.io/articles/">
+<meta property="og:image" content="https://ymulyana.github.io/assets/profile-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Articles — Yayan Mulyana">
+<meta name="twitter:description" content="Practical essays on sales planning, forecasting and data automation for FMCG, retail and distribution.">
+<meta name="twitter:image" content="https://ymulyana.github.io/assets/profile-photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1633;--navy2:#101f47;--blue:#2563eb;--cyan:#22d3ee;--gold:#f5b544;--ink:#16213d;--muted:#5b6b8c;--bg:#f6f8fc;--line:#e3e9f4;--radius:20px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+h1,h3{font-family:'Fraunces',serif;line-height:1.15;color:var(--navy)}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,22,51,.94);backdrop-filter:blur(12px);padding:14px 0;box-shadow:0 10px 30px rgba(10,22,51,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff}
+.logo span{color:var(--gold)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:#dbe6ff;font-weight:600;font-size:.94rem}
+.menu a.active{color:var(--gold)}
+.menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#17306e);color:#eaf0ff;padding:150px 0 70px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--cyan);margin-bottom:12px}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:14px}
+.hero p{color:#c3d2f5;max-width:680px;font-size:1.05rem}
+main{padding:56px 0 92px}
+.searchbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.searchbar label{font-weight:800;color:var(--navy)}
+.searchbar input{flex:1;min-width:240px;font:inherit;padding:14px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);outline:none;transition:.25s}
+.searchbar input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+#resultInfo{color:var(--muted);font-size:.92rem;margin-bottom:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.35s}
+.acard:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(16,31,71,.14)}
+.acover{height:150px;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:2.6rem;color:#fff;font-weight:700}
+.a1{background:linear-gradient(135deg,#2563eb,#22d3ee)}.a2{background:linear-gradient(135deg,#7c3aed,#2563eb)}.a3{background:linear-gradient(135deg,#0f766e,#22d3ee)}
+.abody{padding:24px}
+.abody small{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}
+.abody h3{font-size:1.2rem;margin:8px 0}
+.abody p{color:var(--muted);font-size:.94rem}
+.abody .date{margin-top:12px;font-size:.85rem;font-weight:600}
+
+.atag-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.atag-chip{display:inline-block;background:#eef4ff;color:var(--blue);border:1px solid #c9d9fb;font-size:.74rem;font-weight:700;letter-spacing:.02em;padding:4px 11px;border-radius:999px;text-decoration:none;transition:.2s}
+.atag-chip:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.atag-chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+#activeTag{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-12px 0 24px;color:var(--muted);font-size:.92rem;font-weight:600}
+#activeTag[hidden]{display:none}
+#clearTag{font:inherit;font-size:.85rem;font-weight:700;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:.2s}
+#clearTag:hover{border-color:var(--blue);color:var(--blue)}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:44px 28px;text-align:center;color:var(--muted)}
+.empty b{color:var(--navy);display:block;font-size:1.1rem;margin-bottom:6px}
+.pagination{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:42px}
+.pagination button{font:inherit;font-weight:700;padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:.25s}
+.pagination button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.pagination button.current{background:var(--navy);border-color:var(--navy);color:#fff}
+.pagination .page-info{color:var(--muted);font-size:.92rem;font-weight:600;margin:0 6px}
+footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
+#fastChat{position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:10px;transition:.3s}
+#fastChat:hover{transform:translateY(-3px)}
+#fastChat .chat-label{background:#fff;color:var(--navy);font-size:.95rem;font-weight:800;line-height:1;white-space:nowrap;padding:12px 18px;border:1px solid var(--line);border-radius:999px;box-shadow:0 14px 34px rgba(10,22,51,.28)}
+#fastChat .chat-icon{position:relative;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#17306e);color:var(--gold);font-size:28px;box-shadow:0 16px 38px rgba(10,22,51,.38);display:grid;place-items:center}
+#fastChat .dot{position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid #fff}
+@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex}.burger{display:block}.hero{padding:124px 0 56px}}
+@media(max-width:560px){#fastChat{right:16px;bottom:16px;gap:8px}#fastChat .chat-label{font-size:.85rem;padding:10px 14px}#fastChat .chat-icon{width:56px;height:56px;font-size:25px}}
+
+/* back to top */
+#backToTop{position:fixed;right:29px;bottom:96px;z-index:1190;width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,181,68,.65);background:linear-gradient(135deg,var(--navy),#17306e);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(10,22,51,.32);opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s,background .25s}
+#backToTop.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#backToTop:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--blue),#17306e)}
+#backToTop:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#backToTop svg{width:22px;height:22px;display:block}
+@media(max-width:560px){#backToTop{right:22px;bottom:84px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#backToTop{transition:none}#backToTop:hover{transform:none}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNB6XG4J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav><div class="wrap nav-in">
+<a class="logo" href="../index.html">Yayan Mulyana<span>.</span></a>
+<button class="burger" id="burger" aria-label="Menu">☰</button>
+<div class="menu" id="menu">
+<a href="../index.html#home">Home</a><a href="../index.html#about">About Me</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="./" class="active">Articles</a>
+<a class="cta" href="../index.html#contact">Contact</a>
+</div></div></nav>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Articles / Insights</div>
+<h1>All articles</h1>
+<p>Practical essays on sales planning, forecasting and data automation — how commercial data work actually happens inside FMCG and retail teams.</p>
+</div></header>
+<main><div class="wrap">
+<div class="searchbar">
+<label for="articleSearch">Search</label>
+<input id="articleSearch" type="search" placeholder="Search by title, description or tag…" autocomplete="off">
+</div>
+<p id="resultInfo" role="status" aria-live="polite"></p>
+<div id="activeTag" hidden><span>Filtered by tag:</span><span class="atag-chip active" id="activeTagName"></span><button type="button" id="clearTag">Clear tag \u2715</button></div>
+<div class="cards" id="articleList"></div>
+<noscript><p>JavaScript is needed to list and search articles. Start with: <a href="forecasting-excel-power-query.html" style="color:var(--blue);font-weight:700">Machine-Learning-Style Forecasting in Excel That Updates Itself</a>.</p></noscript>
+<div class="pagination" id="pagination"></div>
+</div></main>
+<footer><div class="wrap">Yayan Mulyana — Data Analyst &amp; Sales Planning · WhatsApp +62 899-9054-173 · yayan.m@gmail.com<br>Project-based services, remote worldwide.</div></footer>
+<a id="fastChat" href="https://wa.me/628999054173?text=Hello%20Yayan%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Fast Chat on WhatsApp"><span class="chat-label">Fast Chat</span><span class="chat-icon" aria-hidden="true">💬<span class="dot"></span></span></a>
+<script>
+var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',function(){menu.classList.toggle('open')});
+</script>
+<script src="articles-data.js"></script>
+<script>
+(function(){
+  var PER_PAGE=5;
+  var all=(window.ARTICLES||[]).slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+  var list=document.getElementById('articleList'),
+      pager=document.getElementById('pagination'),
+      info=document.getElementById('resultInfo'),
+      search=document.getElementById('articleSearch');
+  var params=new URLSearchParams(location.search);
+  var query=(params.get('q')||'').trim();
+  var tag=(params.get('tag')||'').trim();
+  var page=parseInt(params.get('page'),10)||1;
+  search.value=query;
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function relUrl(u){return u.indexOf('articles/')===0?u.slice('articles/'.length):u}
+  function fmtDate(d){var dt=new Date(d+'T00:00:00');return isNaN(dt)?d:dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+  function filtered(){
+    var q=query.toLowerCase(), t=tag.toLowerCase();
+    return all.filter(function(a){
+      var tagOk=!t||(a.tags||[]).some(function(x){return x.toLowerCase()===t});
+      var qOk=!q||a.title.toLowerCase().indexOf(q)>-1
+        || a.description.toLowerCase().indexOf(q)>-1
+        || (a.tags||[]).join(' ').toLowerCase().indexOf(q)>-1;
+      return tagOk&&qOk;
+    });
+  }
+  function chips(a){
+    return '<div class="atag-chips">'+(a.tags||[]).map(function(t){
+      var on=tag&&t.toLowerCase()===tag.toLowerCase();
+      return '<a class="atag-chip'+(on?' active':'')+'" href="?tag='+encodeURIComponent(t)+'" data-tag="'+esc(t)+'" title="Filter by tag '+esc(t)+'">'+esc(t)+'</a>';
+    }).join('')+'</div>';
+  }
+  function syncUrl(){
+    var p=new URLSearchParams();
+    if(query)p.set('q',query);
+    if(tag)p.set('tag',tag);
+    if(page>1)p.set('page',page);
+    var qs=p.toString();
+    history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
+  }
+  function render(){
+    var items=filtered();
+    var pages=Math.max(1,Math.ceil(items.length/PER_PAGE));
+    if(page>pages)page=pages;
+    if(page<1)page=1;
+    var start=(page-1)*PER_PAGE;
+    var slice=items.slice(start,start+PER_PAGE);
+    var filterNote=(tag?' tagged \u201c'+tag+'\u201d':'')+(query?' matching \u201c'+query+'\u201d':'');
+    info.textContent=items.length===0
+      ? 'No articles'+(filterNote||' found')+'.'
+      : 'Showing '+(start+1)+'\u2013'+(start+slice.length)+' of '+items.length+' article'+(items.length===1?'':'s')
+        +filterNote+' \u00b7 Page '+page+' of '+pages;
+    var activeTag=document.getElementById('activeTag');
+    activeTag.hidden=!tag;
+    if(tag)document.getElementById('activeTagName').textContent=tag;
+    list.innerHTML=slice.length?slice.map(function(a){
+      return '<article class="acard">'
+        +'<a href="'+esc(relUrl(a.url))+'" style="text-decoration:none;color:inherit;display:block" aria-label="'+esc(a.title)+'">'
+        +'<div class="acover '+esc(a.coverClass||'a1')+'">'+esc(a.cover||'\u270e')+'</div></a>'
+        +'<div class="abody">'+chips(a)
+        +'<h3><a href="'+esc(relUrl(a.url))+'" style="text-decoration:none;color:inherit">'+esc(a.title)+'</a></h3><p>'+esc(a.description)+'</p>'
+        +'<p class="date">'+esc(fmtDate(a.date))+'</p>'
+        +'<p style="margin-top:10px"><a href="'+esc(relUrl(a.url))+'" style="color:var(--blue);font-weight:700;text-decoration:none">Read the article \u2192</a></p></div></article>';
+    }).join('')
+      : '<div class="empty"><b>No articles found</b>Try a different keyword, for example \u201cforecasting\u201d, \u201cExcel\u201d or \u201cPower Query\u201d.</div>';
+    var html='<button type="button" id="prevPage" '+(page<=1?'disabled':'')+'>\u2190 Previous</button>';
+    for(var i=1;i<=pages;i++){
+      html+='<button type="button" class="page-num'+(i===page?' current':'')+'" data-page="'+i+'"'
+        +(i===page?' aria-current="page"':'')+'>'+i+'</button>';
+    }
+    html+='<span class="page-info">Page '+page+' of '+pages+'</span>'
+      +'<button type="button" id="nextPage" '+(page>=pages?'disabled':'')+'>Next \u2192</button>';
+    pager.innerHTML=html;
+    var prev=document.getElementById('prevPage'),next=document.getElementById('nextPage');
+    if(prev)prev.onclick=function(){if(page>1){page--;render();window.scrollTo({top:0,behavior:'smooth'})}};
+    if(next)next.onclick=function(){if(page<pages){page++;render();window.scrollTo({top:0,behavior:'smooth'})}};
+    pager.querySelectorAll('.page-num').forEach(function(b){
+      b.onclick=function(){page=parseInt(b.getAttribute('data-page'),10);render();window.scrollTo({top:0,behavior:'smooth'})};
+    });
+    syncUrl();
+  }
+  search.addEventListener('input',function(){query=search.value.trim();page=1;render()});
+  list.addEventListener('click',function(e){
+    var chip=e.target.closest?e.target.closest('[data-tag]'):null;
+    if(!chip)return;
+    e.preventDefault();
+    tag=chip.getAttribute('data-tag');page=1;render();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.getElementById('clearTag').addEventListener('click',function(){tag='';page=1;render()});
+  render();
+})();
+</script>
+
+<!-- back to top -->
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var btn=document.getElementById('backToTop');
+  if(!btn)return;
+  function toggle(){btn.classList.toggle('show',window.scrollY>400)}
+  window.addEventListener('scroll',toggle,{passive:true});
+  toggle();
+  btn.addEventListener('click',function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
