@@ -199,6 +199,26 @@ Next departure = Arrival + Unloading time</code></pre>
 <p>Everything lands in a KPI Summary sheet: 24 KPIs, each formula-linked to its source sheet, with an editable target, unit and automatic status — replacement order cartons and value, average DOS, critical and low-stock lines, dead stock, fast-moving lines, warehouse fill rate and replenishment, vehicle utilisation, overloads, route distance, delivery cost per carton, on-time rate, returns and return rate. A dashboard repeats the headline tiles with charts for vehicle utilisation and store demand versus warehouse stock.</p>
 <div class="callout"><strong>Honest limits:</strong> this is a planning model, not a routing optimiser. Average speed is an assumption, traffic and roadworks are not in the workbook, and DOS is only as good as the daily-sales average behind it. Use it to make the plan explicit and comparable — then validate arrival times against real driver logs for a week and adjust speeds by route.</div>
 
+<h2>Key Insights</h2>
+<p>Read together, the dummy numbers tell a sharper story than any single sheet:</p>
+<ul>
+<li><strong>The urgent problem is narrow, not general.</strong> Average store DOS is 5.7 days, but only 1 store–product line is critical while 8 are low. A blanket delivery to every store would waste truck space; the plan should rush the critical line and sequence the low lines by stock-out date.</li>
+<li><strong>Weight, not space, is the binding constraint.</strong> Box-volume utilisation averages just 24.5% while payload utilisation reaches 53.9%. For mineral water, a truck that looks half empty can already be more than half loaded — checking volume alone would overfill it.</li>
+<li><strong>Today's fill rate hides next week's risk.</strong> The warehouse fills 100% of the 248-carton, $866.80 replacement order, yet holds only 8.0 days of supply and already needs a 120-carton replenishment. Service is healthy today precisely because the reorder decision cannot wait.</li>
+<li><strong>Returns are quietly eating margin.</strong> 16 returned cartons worth $57.20 equal 6.5% of planned delivery, alongside 18 dead-stock cartons sitting in stores. Together they point to assortment and handling fixes, not more deliveries.</li>
+<li><strong>Delivery cost is now a decision number.</strong> At 88 km, $44.48 total and $0.179 per carton with 100% on-time arrivals, each route can be judged on cost per carton and cost per drop instead of fuel receipts alone.</li>
+</ul>
+
+<h2>30-Day Action Plan</h2>
+<table>
+<tr><th>Week</th><th>Action</th><th>Owner</th><th>Target</th></tr>
+<tr><td>Week 1</td><td>Replace dummy masters with measured carton dimensions, weighed cartons, real box sizes and store receiving windows; confirm DOS thresholds with sales.</td><td>Operations + Sales</td><td>Master data signed off for all active products, vehicles and stores</td></tr>
+<tr><td>Week 2</td><td>Run the planner daily in parallel with the current process; deliver critical and low-DOS lines first and log actual arrival and unloading times.</td><td>Warehouse + Drivers</td><td>Zero critical lines older than one day; arrival log complete</td></tr>
+<tr><td>Week 3</td><td>Act on dead stock and returns: transfer, promote or return the slowest cartons, and fix the top return reason at its source.</td><td>Sales + Warehouse</td><td>Dead-stock cartons down; return rate tracked by reason and store</td></tr>
+<tr><td>Week 4</td><td>Review the 24-KPI summary, reset targets for DOS, fill rate, payload utilisation and cost per carton, and lock the weekly planning rhythm.</td><td>Owner / Operations lead</td><td>KPI targets agreed; one-page weekly review running</td></tr>
+</table>
+<p>All figures above are the workbook's clearly labelled dummy data, shown to demonstrate the method — replace them with your own masters and stock before acting on them.</p>
+
 <h2>Try it yourself: free Excel demo</h2>
 <div class="callout" style="text-align:center;padding:28px 22px">
 <h3 style="margin:0 0 8px">Supply Chain Delivery Planner demo (.xlsx)</h3>

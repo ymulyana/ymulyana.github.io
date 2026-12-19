@@ -203,6 +203,26 @@ model.predict(X[-30:])</code></pre>
 <h2>Where this series goes next</h2>
 <ol><li>Part 1 — ETS forecasting, and why Forecast Sheet output falls behind new data.</li><li>Part 2 — Power Query and automatic refresh, in depth.</li><li>Part 3 — Python in Excel with scikit-learn, and its limits.</li><li>Part 4 — Pulling data from MySQL or Google Sheets.</li><li>Part 5 — Summarizing the forecast and sending it automatically to WhatsApp or Telegram.</li></ol>
 <p>Because in the end, a forecast that never reaches the decision-maker is just a nice chart in a file nobody opens.</p>
+<h2>Key Insights</h2>
+<p>The dummy history and forecast already argue for a different planning conversation:</p>
+<ul>
+<li><strong>Demand is trending up, not flat.</strong> Average daily sales rose from 1,335.7 in the first 30 days to 1,639.2 in the last 30 — growth of 22.7% across the 180-day history. A target or purchase plan built on the old average would under-order by design.</li>
+<li><strong>The next 30 days continue that rise.</strong> The forecast totals 52,293, averaging 1,743.1 per day — 6.3% above the last 30 days. Stock, cash and promotion plans should be set against this forward number, not last month's actual.</li>
+<li><strong>Promotions coincide with materially higher sales.</strong> The 18 promo days averaged 1,847.2 versus 1,457.1 on non-promo days, an observed difference of +26.8%. That is association, not proof of promo causality — a Level 2 model with an <code>Is_promo</code> feature is how you separate uplift from trend.</li>
+<li><strong>The honest range is wide.</strong> The 95% confidence margin is about ±384.7 per day, a width of 769.4 or 44.1% of the daily forecast. Plan safety stock and cash against the range, not only the centre line.</li>
+<li><strong>Weekday pattern matters.</strong> Saturday is the strongest weekday in the dummy data, which is why daily data needs weekly seasonality (7) — a straight-line forecast would miss the weekend peak every week.</li>
+</ul>
+
+<h2>30-Day Action Plan</h2>
+<table>
+<tr><th>Week</th><th>Action</th><th>Owner</th><th>Target</th></tr>
+<tr><td>Week 1</td><td>Connect your own sales history through Power Query: one row per date, missing dates handled deliberately, refresh on open enabled.</td><td>Data / Sales planning</td><td>Forecast refreshes itself from live data</td></tr>
+<tr><td>Week 2</td><td>Validate before trusting: hold out the last 30 days, compare forecast with actual using MAPE, and tune seasonality (7 for daily, 12 for monthly).</td><td>Data / Sales planning</td><td>Measured error reported beside the forecast</td></tr>
+<tr><td>Week 3</td><td>Use the range in decisions: set purchase and safety-stock quantities from the forecast bounds, and flag promo periods separately.</td><td>Owner + Warehouse</td><td>Orders reference forecast centre and bounds</td></tr>
+<tr><td>Week 4</td><td>Review forecast versus actual weekly, log the error, and decide whether promo/price drivers justify moving to a Level 2 regression model.</td><td>Owner / Sales planning</td><td>Weekly forecast review running; Level 2 decision made on evidence</td></tr>
+</table>
+<p>All figures above are the workbook's clearly labelled dummy data (180 days of history, 30-day forecast), shown to demonstrate the method — measure the error on your own data before ordering against any forecast.</p>
+
 <div class="callout" style="text-align:center;padding:28px 22px">
 <h3 style="margin:0 0 8px">Try it yourself: free Excel demo</h3>
 <p style="margin-bottom:18px">Download the working demo workbook — 180 days of clearly labelled dummy sales data in a dynamic Excel Table, a 30-day <code>FORECAST.ETS</code> forecast with 95% confidence bounds, a history-vs-forecast chart, and a README showing how to connect your own data with Power Query. Add a row of new data and the forecast moves forward by itself.</p>
