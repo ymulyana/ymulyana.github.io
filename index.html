@@ -1,469 +1,252 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>Yayan Mulyana — Data Analyst &amp; Sales Planning Consultant | Digital Marketing Strategist | AI Automation Engineer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yayan Mulyana — Data Analyst &amp; Sales Planning Consultant</title>
+<meta name="description" content="International consultant for FMCG, retail and distribution: sales forecasting, target setting, Power BI dashboards, inventory/DOS optimization, trade promotion analysis and AI automation. Project-based, remote worldwide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#F6F8FB; --surface:#FFFFFF; --surface2:#EEF2F7; --ink:#0F2040; --muted:#5B6B84; --line:#DCE3ED;
-    --blue:#2563EB; --teal:#0F766E; --amber:#B45309; --navy:#0F2040;
-    --chip:#EAF0FE; --chip-ink:#1E40AF; --shadow:0 10px 30px rgba(15,32,64,.08);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0B1220; --surface:#121E33; --surface2:#18273F; --ink:#EAF0FA; --muted:#9FB0C9; --line:#24344F;
-      --blue:#5B8CFF; --teal:#2DD4BF; --amber:#FBBF24; --navy:#EAF0FA;
-      --chip:#1B2F52; --chip-ink:#BFD4FF; --shadow:0 10px 30px rgba(0,0,0,.35);
-    }
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  a{color:var(--blue)}
-  button,[role="button"],summary{min-height:2.25rem}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  .hero{background:var(--navy);color:#fff;overflow:hidden}
-  @media (prefers-color-scheme: dark){.hero{background:#0E1A2E;border-bottom:1px solid var(--line)}}
-  .hero-inner{padding:52px 0 44px;display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:start}
-  .profile-photo{display:block;width:184px;height:184px;object-fit:cover;object-position:center 20%;border-radius:24px;border:3px solid rgba(255,255,255,.35);box-shadow:0 12px 28px rgba(0,0,0,.28);margin-bottom:22px;background:var(--surface2)}
-  @media (max-width:820px){.profile-photo{width:148px;height:148px}}
-  h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
-  .role{font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:600;color:#BFD4FF;margin:0 0 16px;line-height:1.4}
-  .hero p.lead{color:#D6E2F5;max-width:62ch;margin:0 0 22px}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:8px}
-  .pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.25);color:#EAF0FA;border-radius:999px;padding:7px 12px;font-size:.85rem;font-weight:600}
-  .stats{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px}
-  .stats h3{margin:0 0 14px;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#BFD4FF}
-  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .stat b{display:block;font-size:1.9rem;line-height:1;font-weight:800}
-  .stat span{font-size:.82rem;color:#CBD9EE}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:11px 18px;font-weight:700;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
-  .btn-primary{background:#fff;color:#0F2040}
-  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-  .toc{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-  .toc-inner{display:flex;gap:4px;flex-wrap:wrap;padding:10px 0}
-  .toc a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:8px 12px;border-radius:999px}
-  .toc a:hover{background:var(--surface2);color:var(--ink)}
-  section{padding:44px 0 8px}
-  h2{font-size:1.65rem;margin:0 0 8px;letter-spacing:-.01em;line-height:1.2}
-  .section-intro{color:var(--muted);max-width:72ch;margin:0 0 24px}
-  .about-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-  .card h3{margin:0 0 10px;font-size:1.05rem}
-  .card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
-  .card p:last-child{margin-bottom:0}
-  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .skill{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
-  .skill h3{margin:0 0 8px;font-size:1rem}
-  .skill p{margin:0;color:var(--muted);font-size:.92rem}
-  .skill .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--blue);font-weight:600;display:block;margin-bottom:8px}
-  .project{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:18px;box-shadow:var(--shadow)}
-  .project-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:6px}
-  .project h3{margin:0;font-size:1.3rem;line-height:1.25}
-  .badge{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--chip);color:var(--chip-ink);white-space:nowrap}
-  .badge.teal{background:#E0F2F1;color:#0F766E}
-  @media (prefers-color-scheme: dark){.badge.teal{background:#123B36;color:#5EEAD4}}
-  .badge.amber{background:#FEF3C7;color:#92400E}
-  @media (prefers-color-scheme: dark){.badge.amber{background:#3A2E10;color:#FCD34D}}
-  .project .desc{color:var(--muted);margin:6px 0 16px;max-width:78ch}
-  .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
-  .cols h4{margin:0 0 8px;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-  ul.clean{margin:0;padding-left:18px}
-  ul.clean li{margin-bottom:6px;font-size:.94rem}
-  .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{font-size:.78rem;font-weight:600;background:var(--surface2);border:1px solid var(--line);padding:5px 9px;border-radius:999px;color:var(--ink)}
-  .result{background:var(--surface2);border-radius:12px;padding:14px 16px;font-size:.92rem;margin-top:16px}
-  .services{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .service{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
-  .service h3{margin:0 0 8px;font-size:1.05rem}
-  .service p{margin:0 0 10px;color:var(--muted);font-size:.93rem}
-  .service ul{margin:0;padding-left:18px;font-size:.92rem;color:var(--muted)}
-  .service li{margin-bottom:4px}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  .step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.88rem}
-  .arrow{color:var(--muted);font-weight:700}
-  .contact-box{background:var(--navy);color:#fff;border-radius:20px;padding:28px}
-  @media (prefers-color-scheme: dark){.contact-box{background:#0E1A2E;border:1px solid var(--line)}}
-  .contact-box h2{color:#fff;margin-top:0}
-  .contact-box p{color:#D6E2F5;max-width:70ch}
-  .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .note{font-size:.88rem;color:var(--muted)}
-  footer{padding:36px 0 48px;color:var(--muted);font-size:.88rem}
-  footer .wrap{border-top:1px solid var(--line);padding-top:20px}
-  @media (max-width:820px){
-    .hero-inner,.about-grid{grid-template-columns:1fr}
-    .skills,.services{grid-template-columns:1fr}
-    .cols{grid-template-columns:1fr}
-    .project{padding:20px}
-  }
-  @media print{
-    .toc,.hero-actions,.contact-actions{display:none!important}
-    .hero,.contact-box{background:#fff;color:#000}
-    .hero p.lead,.role,.stats span,.contact-box p{color:#333}
-    .contact-box h2{color:#000}
-    .stats{border-color:#ccc;background:#fff}
-    body{background:#fff}
-    section{padding:20px 0 0}
-  }
+:root{--navy:#0a1633;--navy2:#101f47;--blue:#2563eb;--cyan:#22d3ee;--gold:#f5b544;--ink:#16213d;--muted:#5b6b8c;--bg:#f6f8fc;--card:#fff;--line:#e3e9f4;--radius:20px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.15;color:var(--navy)}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+section{padding:92px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--blue);margin-bottom:12px}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:14px}
+.lead{color:var(--muted);max-width:720px;font-size:1.05rem}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.35s;padding:18px 0}
+nav.scrolled{background:rgba(10,22,51,.92);backdrop-filter:blur(12px);padding:11px 0;box-shadow:0 10px 30px rgba(10,22,51,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff}
+.logo span{color:var(--gold)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:#dbe6ff;font-weight:600;font-size:.94rem;position:relative;padding:4px 0}
+.menu a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}
+.menu a.cta::after{display:none}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+/* hero */
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.5),transparent 60%),linear-gradient(150deg,var(--navy) 0%,var(--navy2) 60%,#17306e 100%);color:#eaf0ff;padding:168px 0 110px;overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:7px 16px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{color:#fff;font-size:clamp(2.5rem,6vw,4.1rem);margin-bottom:18px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c3d2f5;font-size:1.12rem;max-width:600px;margin-bottom:32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:700;transition:.3s}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(245,181,68,.4)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.photo-card{position:relative;justify-self:center}
+.photo-card img{width:min(340px,80vw);aspect-ratio:4/5;object-fit:cover;border-radius:28px;border:3px solid rgba(255,255,255,.35);box-shadow:0 30px 70px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.photo-tag{position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;background:#fff;color:var(--navy);font-weight:700;font-size:.85rem;padding:10px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(10,22,51,.3);white-space:nowrap}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-56px;position:relative;z-index:2}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center;box-shadow:0 18px 40px rgba(16,31,71,.08)}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:2.1rem;color:var(--blue)}
+.stat span{color:var(--muted);font-size:.9rem;font-weight:600}
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+/* about */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;margin-top:36px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600;font-size:.93rem}
+.pillar i{color:var(--blue);font-style:normal;margin-right:8px}
+.timeline{border-left:3px solid var(--line);padding-left:24px;display:grid;gap:22px}
+.tl{position:relative}
+.tl::before{content:'';position:absolute;left:-32px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.tl b{color:var(--navy)}
+.tl small{display:block;color:var(--blue);font-weight:700}
+.tl p{color:var(--muted);font-size:.94rem}
+/* services */
+#services{background:linear-gradient(180deg,#fff,var(--bg))}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:.35s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(16,31,71,.14)}
+.card .num{font-family:'Fraunces',serif;font-size:2rem;color:#d7e3fb;font-weight:700}
+.card h3{font-size:1.28rem;margin:6px 0 10px}
+.card p{color:var(--muted);font-size:.96rem}
+.deliver{margin-top:16px;background:#eef4ff;border-radius:12px;padding:12px 14px;font-size:.9rem}
+.deliver b{color:var(--blue)}
+/* projects */
+.proj{background:var(--navy);color:#dbe6ff}
+.proj h2{color:#fff}.proj .lead{color:#a9bde8}
+.pcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:30px;transition:.35s}
+.pcard:hover{background:rgba(255,255,255,.1);transform:translateY(-8px)}
+.pcard h3{color:#fff;font-size:1.3rem;margin-bottom:10px}
+.pcard p{color:#b9c9ee;font-size:.96rem}
+.tag{display:inline-block;background:rgba(245,181,68,.16);color:var(--gold);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:.8rem;font-weight:600;border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:999px;color:#dbe6ff}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:40px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-size:1.15rem;margin-bottom:14px}
+.step h3{font-size:1.15rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+/* articles */
+.acard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.35s}
+.acard:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(16,31,71,.14)}
+.acover{height:150px;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:2.6rem;color:#fff;font-weight:700}
+.a1{background:linear-gradient(135deg,#2563eb,#22d3ee)}.a2{background:linear-gradient(135deg,#7c3aed,#2563eb)}.a3{background:linear-gradient(135deg,#0f766e,#22d3ee)}
+.abody{padding:24px}
+.abody small{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}
+.abody h3{font-size:1.2rem;margin:8px 0}
+.abody p{color:var(--muted);font-size:.94rem}
+/* contact */
+.contact{background:radial-gradient(700px 400px at 90% 0%,rgba(34,211,238,.3),transparent 60%),linear-gradient(150deg,var(--navy),#17306e);color:#eaf0ff;text-align:center}
+.contact h2{color:#fff}
+.contact .lead{margin:0 auto 34px;color:#b9c9ee}
+footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tools span{background:#fff;border:1px solid var(--line);font-weight:600;font-size:.88rem;padding:8px 16px;border-radius:999px}
+@media(max-width:860px){.hero-grid,.about-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex}.burger{display:block}section{padding:64px 0}.hero{padding:140px 0 100px}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap hero-inner">
-    <div>
-      <img class="profile-photo" src="assets/profile-photo.jpg" alt="Yayan Mulyana" width="1080" height="1080" />
-      <h1>Yayan Mulyana</h1>
-      <p class="role">Data Analyst &amp; Sales Planning Consultant | Digital Marketing Strategist | AI Automation Engineer</p>
-      <p class="lead">Commercial Excellence specialist for FMCG, retail, healthcare, and consumer brands. As a Data Analyst &amp; Sales Planning Manager, I help companies scale operations, optimise distribution networks, and drive sustainable revenue growth — bridging frontline execution and executive strategy through Sales Force Effectiveness, trade promotion systems, advanced sales forecasting, and executive dashboards. I combine that commercial foundation with digital marketing and AI automation to turn data into faster, more profitable decisions. Available for remote work worldwide and on-site opportunities, as well as consulting engagements.</p>
-      <div class="hero-meta">
-        <span class="pill">🌍 Available for Remote Work Worldwide &amp; On-Site Opportunities</span>
-        <span class="pill">Based in Indonesia — working across time zones</span>
-        <span class="pill">Working languages: English • Indonesian</span>
-        <span class="pill">Open to consulting &amp; freelance projects</span>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#commercial">Data &amp; Sales Planning Summary</a>
-        <a class="btn btn-ghost" href="https://wa.me/628999054173" target="_blank" rel="noopener">WhatsApp: +62 899-9054-173</a>
-        <a class="btn btn-ghost" href="mailto:Yayan.m@gmail.com">Email: Yayan.m@gmail.com</a>
-      </div>
-    </div>
-    <aside class="stats" aria-label="At a glance">
-      <h3>At a Glance</h3>
-      <div class="stat-grid">
-        <div class="stat"><b>7</b><span>Commercial Excellence pillars: SFE, TPS, distributor partnerships, supply chain, RTM, forecasting &amp; dashboards</span></div>
-        <div class="stat"><b>8</b><span>Major employers in data, sales planning &amp; trade marketing roles</span></div>
-        <div class="stat"><b>3</b><span>Core AI systems built &amp; operated</span></div>
-        <div class="stat"><b>6</b><span>Specialist AI agents in one production workflow</span></div>
-        <div class="stat"><b>4×</b><span>Scheduled publishing slots per day (07.00, 12.00, 19.00, 21.00 WIB)</span></div>
-        <div class="stat"><b>5</b><span>Original characters in a 2D animation series</span></div>
-      </div>
-    </aside>
-  </div>
-</header>
+<nav id="nav"><div class="wrap nav-in">
+<a class="logo" href="#home">Yayan Mulyana<span>.</span></a>
+<button class="burger" id="burger" aria-label="Menu">☰</button>
+<div class="menu" id="menu">
+<a href="#home">Home</a><a href="#about">About Me</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#articles">Articles</a>
+<a class="cta" href="#contact">Contact</a>
+</div></div></nav>
 
-<nav class="toc" aria-label="Contents">
-  <div class="wrap toc-inner">
-    <a href="#about">About</a>
-    <a href="#commercial">Data &amp; Sales Planning</a>
-    <a href="#expertise">Core Expertise</a>
-    <a href="#portfolio">Portfolio / Scope</a>
-    <a href="#services">Services</a>
-    <a href="#process">Work Process</a>
-    <a href="#tools">Tools &amp; Platforms</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
+<header class="hero" id="home"><div class="wrap hero-grid">
+<div>
+<div class="badge"><span class="dot"></span> Available for remote projects worldwide</div>
+<h1>Sales data in.<br><em>Better decisions out.</em></h1>
+<p>I'm Yayan Mulyana, a Data Analyst &amp; Sales Planning Consultant with 15+ years in FMCG, retail and distribution. I help owners and commercial teams turn sales data into clearer forecasts, fairer targets, healthier inventory and promotions that actually pay back — project-based, delivered remotely.</p>
+<div class="btns">
+<a class="btn btn-gold" href="https://wa.me/628999054173?text=Hello%20Yayan%2C%20I%27d%20like%20a%20free%2030-minute%20audit%20call." target="_blank" rel="noopener">Book a free 30-min audit</a>
+<a class="btn btn-ghost" href="#services">Explore services</a>
+</div>
+</div>
+<div class="photo-card">
+<img src="assets/profile-photo.jpg" alt="Yayan Mulyana">
+<div class="photo-tag">Data Analyst &amp; Sales Planning Consultant</div>
+</div>
+</div></header>
 
-<main class="wrap">
+<div class="wrap"><div class="stats">
+<div class="stat reveal"><b>15+</b><span>Years in FMCG, retail &amp; distribution</span></div>
+<div class="stat reveal d1"><b>8</b><span>Major employers, consumer &amp; healthcare</span></div>
+<div class="stat reveal d2"><b>7</b><span>Commercial Excellence pillars</span></div>
+<div class="stat reveal d3"><b>3</b><span>AI systems built &amp; operated</span></div>
+</div></div>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <h2>About</h2>
-    <p class="section-intro">Driven by a passion for Commercial Excellence, I help FMCG and retail organisations scale operations, optimise distribution networks, and drive sustainable revenue growth — available for remote work worldwide and on-site opportunities, based in Indonesia and working with clients in any time zone.</p>
-    <div class="about-grid">
-      <div class="card">
-        <h3>Professional Summary — Data Analyst &amp; Sales Planning</h3>
-        <p>I am a <strong>Data Analyst &amp; Sales Planning Manager</strong> whose expertise bridges the gap between frontline execution and executive strategy across seven core pillars: <strong>Sales Force Effectiveness (SFE), Trade Promotion Systems (TPS), Distributor Partnerships, Supply Chain Optimisation, Route to Market (RTM), Advanced Sales Forecasting, and Executive Dashboard Visualisation</strong>. By leveraging data-driven analytics, digital field tools (Android-based SFE), and streamlined supply chain frameworks, I help cross-functional teams eliminate operational bottlenecks, boost sell-out velocity, and accelerate rapid, profitable decision-making.</p>
-        <p>My track record spans leading consumer and healthcare organisations: <strong>Musim Mas Group</strong> (Data Analyst and Sales Planning Manager), <strong>PT MAP Aktif Adiperkasa</strong> (Sr. Data Analyst Manager, leading a team of data analysts), <strong>PT East-West Seed Indonesia</strong> (Sr. Demand Analyst and Sr. Sales Data Analyst — machine-learning demand forecasting, monthly demand planning, and Power BI dashboards), <strong>The Arnott's Group</strong> (SFE and Business Analyst Manager), <strong>PT Anugerah Pharmindo Lestari</strong> (Market Analyst Manager, leading the Business Intelligence Unit), plus trade marketing and category roles at <strong>Roche Diagnostics (Accu-Chek)</strong>, <strong>PT Wyeth Indonesia (Pfizer Nutrition)</strong>, and <strong>PT Johnson &amp; Johnson Indonesia</strong>.</p>
-        <p>On top of that commercial foundation, I work as a <strong>digital marketing strategist</strong> and <strong>AI automation engineer</strong>: structured content systems across Instagram, TikTok, YouTube, and Facebook, plus AI workflows with versioned configurations, fact-checking gates, and human approval before anything is published. I collaborate asynchronously across time zones for remote engagements — with written documentation, versioned deliverables, and scheduled reporting built in — and I am also available for on-site work where a project benefits from being present with the team.</p>
-      </div>
-      <div class="card">
-        <h3>Working Principles</h3>
-        <p><strong>Honest data.</strong> No fabricated metrics, no simulated successful connections. If data is historical or a status cannot be determined, the report says so.</p>
-        <p><strong>Verified research.</strong> Facts are separated from opinions, sources and dates are recorded, and content that fails the fact gate is stopped — not published.</p>
-        <p><strong>Human approval.</strong> AI agents never approve or publish their own final output. Publication is recorded only after a verified publishing action on the exact approved version.</p>
-      </div>
-    </div>
-  </section>
+<section id="about"><div class="wrap">
+<div class="eyebrow reveal">About Me</div>
+<h2 class="reveal">Bridging frontline execution<br>and executive strategy</h2>
+<div class="about-grid">
+<div class="reveal">
+<p class="lead">As a Data Analyst &amp; Sales Planning Manager, I connect what happens in the field — salesmen, distributors, outlets — to the dashboards leadership decides with. Incentives, promotions, distributor performance, stock health and forecasts, visible in one data system.</p>
+<p class="lead" style="margin-top:14px">On top of that commercial foundation, I build practical AI automation: versioned configurations, fact-checking gates and human approval before anything is published. Honest data only — no fabricated metrics, ever.</p>
+<div class="pillars">
+<div class="pillar"><i>◆</i>Sales Force Effectiveness</div>
+<div class="pillar"><i>◆</i>Trade Promotion Systems</div>
+<div class="pillar"><i>◆</i>Distributor Partnerships</div>
+<div class="pillar"><i>◆</i>Supply Chain &amp; DOS</div>
+<div class="pillar"><i>◆</i>Route to Market</div>
+<div class="pillar"><i>◆</i>Advanced Sales Forecasting</div>
+<div class="pillar"><i>◆</i>Executive Dashboards</div>
+<div class="pillar"><i>◆</i>AI Automation</div>
+</div>
+<div class="tools">
+<span>Power BI</span><span>Advanced Excel</span><span>Microsoft Dynamics 365</span><span>Machine-Learning Forecasting</span><span>Google Sheets</span><span>AI Workflow Systems</span>
+</div>
+</div>
+<div class="timeline reveal d1">
+<div class="tl"><small>2025 – 2026</small><b>Musim Mas Group</b><p>Data Analyst &amp; Sales Planning Manager — SFE, trade promotion, distributor partnerships, DOS, route to market, forecasting, national dashboards.</p></div>
+<div class="tl"><small>2023 – 2025</small><b>MAP Aktif Adiperkasa</b><p>Sr. Data Analyst Manager — led a team of data analysts; reports and dashboards integrated from multiple sources.</p></div>
+<div class="tl"><small>2020 – 2023</small><b>East-West Seed Indonesia</b><p>Sr. Demand Analyst / Sr. Sales Data Analyst — machine-learning demand forecasting, Dynamics 365 reporting, Power BI dashboards.</p></div>
+<div class="tl"><small>2018 – 2020</small><b>The Arnott's Group</b><p>SFE &amp; Business Analyst Manager — monthly sales planning, daily reporting, distributor incentive analysis.</p></div>
+<div class="tl"><small>2013 – 2018</small><b>Anugerah Pharmindo Lestari</b><p>Market Analyst Manager — led the Business Intelligence Unit serving major pharma clients.</p></div>
+<div class="tl"><small>2007 – 2013</small><b>Roche · Wyeth/Pfizer · Johnson &amp; Johnson</b><p>Trade marketing and category management foundations across modern and traditional trade.</p></div>
+</div>
+</div></div></section>
 
-  <!-- DATA & SALES PLANNING -->
-  <section id="commercial">
-    <h2>Data Analyst &amp; Sales Planning — Commercial Excellence</h2>
-    <p class="section-intro">The selling summary from my CV: seven pillars that help FMCG, retail, and training organisations turn sales data into distribution strength, sell-out velocity, and profitable growth. Available as a consultant for remote work worldwide and on-site opportunities.</p>
+<section id="services"><div class="wrap">
+<div class="eyebrow reveal">Services</div>
+<h2 class="reveal">Project-based consulting,<br>defined deliverables</h2>
+<p class="lead reveal">No open-ended retainers to start. Each engagement is a fixed-scope project with a deliverable your team keeps — then, if useful, a monthly retainer for updates and insight.</p>
+<div class="cards">
+<article class="card reveal"><div class="num">01</div><h3>Sales Forecasting &amp; Target Setting</h3><p>Demand and sales forecasting with target breakdown by region, channel (MT/GT) and distributor — built from trends, seasonality and real absorption.</p><div class="deliver"><b>Deliverable:</b> forecast model + target table, assumptions documented.</div></article>
+<article class="card reveal d1"><div class="num">02</div><h3>Power BI / Excel Dashboards</h3><p>Executive dashboards for sell-in, sell-out, regional and product performance that leadership can act on quickly.</p><div class="deliver"><b>Deliverable:</b> working dashboard + data template your team can refresh.</div></article>
+<article class="card reveal d2"><div class="num">03</div><h3>Inventory &amp; Days-of-Supply Optimization</h3><p>Stock analysis to cut dead stock and prevent stock-outs at distributor and outlet level. Stock that doesn't move is money that doesn't move.</p><div class="deliver"><b>Deliverable:</b> DOS report + replenishment recommendations by SKU/region.</div></article>
+<article class="card reveal"><div class="num">04</div><h3>Trade Promotion &amp; Cost-to-Sales Analysis</h3><p>Promotion ROI and cost-to-sales review, so trade spend goes where it returns — not where it has always gone.</p><div class="deliver"><b>Deliverable:</b> promotion evaluation report + spend recommendations.</div></article>
+<article class="card reveal d1"><div class="num">05</div><h3>AI Automation for Business</h3><p>Practical AI workflows for reporting, content and operations — designed to stay manageable after launch, with human approval gates.</p><div class="deliver"><b>Deliverable:</b> working automation + simple operating guide.</div></article>
+<article class="card reveal d2"><div class="num">06</div><h3>Commercial Excellence Audit</h3><p>A structured review of your sales planning, incentives, distributor tracking and reporting — where the leaks are, and what to fix first.</p><div class="deliver"><b>Deliverable:</b> audit findings + prioritized action plan.</div></article>
+</div>
 
-    <article class="project">
-      <div class="project-head"><h3>The Seven Pillars — What I Deliver</h3><span class="badge">Commercial Excellence</span></div>
-      <p class="desc">From my most recent role as Data Analyst and Sales Planning Manager at Musim Mas Group (Feb 2025 – Jan 2026, Bekasi, Indonesia), covering the full commercial system end to end:</p>
-      <div class="cols">
-        <div>
-          <h4>Pillars 1–4</h4>
-          <ul class="clean">
-            <li><strong>Sales Force Effectiveness (SFE):</strong> motivating, fair incentive schemes from Salesmen up to General Manager level, tied directly to core KPIs — partnering with software vendors to develop Android-based SFE applications.</li>
-            <li><strong>Trade Promotion Systems (TPS):</strong> managing and integrating trade promotion systems with IT vendors; monitoring program effectiveness (discounts, branding, POSM materials) with strict control over Cost-to-Sales ratios.</li>
-            <li><strong>Distributor Partnership &amp; Performance:</strong> rigorous sales-movement tracking, incentive evaluations, annual Distributor Awards, and tiered partnership rewards based on inventory turnover consistency and timely sales-out data reporting.</li>
-            <li><strong>Replacement Stock &amp; Supply Chain Optimisation:</strong> managing stock levels and Days of Sales (DOS) so product flows smoothly from principal to distributor to retail — minimising out-of-stock risk at store level while preventing distributor dead stock through proactive inventory aging management.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Pillars 5–7</h4>
-          <ul class="clean">
-            <li><strong>Route to Market (RTM) &amp; New Product Penetration:</strong> optimising distribution channels, especially for new product launches — targeted sampling programs, dedicated anchor-store display incentives, and expanding direct coverage into untapped sub-channels.</li>
-            <li><strong>Advanced Sales Forecasting:</strong> precise, data-driven sales targets built from historical trends, balanced sales-in versus sales-out ratios, market seasonality, and actual absorption rates.</li>
-            <li><strong>National Management Dashboard Visualisation:</strong> end-to-end data visibility for executive management — interactive nationwide dashboards consolidating regional performance, promotional efficiency, and target achievement to accelerate strategic decision-making.</li>
-          </ul>
-          <h4 style="margin-top:16px">Core Tools</h4>
-          <div class="tags"><span class="tag">Power BI</span><span class="tag">Machine Learning Forecasting</span><span class="tag">Microsoft Dynamics 365</span><span class="tag">Microsoft Excel</span><span class="tag">Android-based SFE Apps</span><span class="tag">Google Sheets</span></div>
-        </div>
-      </div>
-      <div class="result"><b>Why clients hire me:</b> I connect frontline sales execution to executive strategy with one data system — incentives, promotions, distributor performance, stock health, and forecasts all visible in dashboards leadership can act on quickly.</div>
-    </article>
+<div class="steps">
+<div class="step reveal"><b>1</b><h3>Free 30-minute audit call</h3><p>We look at your data and the decision you need to make. No pitch deck, no obligation.</p></div>
+<div class="step reveal d1"><b>2</b><h3>Fixed-scope proposal</h3><p>Deliverable, timeline and price agreed before work starts. You know exactly what you get.</p></div>
+<div class="step reveal d2"><b>3</b><h3>Remote delivery</h3><p>Files, dashboard and a walkthrough call — with optional monthly retainer for updates and insight.</p></div>
+</div>
+</div></section>
 
-    <article class="project">
-      <div class="project-head"><h3>Experience Highlights — Data, Sales Planning &amp; Trade Marketing</h3><span class="badge teal">Track Record</span></div>
-      <div class="cols">
-        <div>
-          <h4>Data &amp; Sales Planning Leadership</h4>
-          <ul class="clean">
-            <li><strong>Musim Mas Group</strong> — Data Analyst and Sales Planning Manager (Feb 2025 – Jan 2026): SFE, TPS, distributor partnerships, DOS/supply chain, RTM, forecasting, and national executive dashboards.</li>
-            <li><strong>PT MAP Aktif Adiperkasa</strong> — Sr. Data Analyst Manager (Mar 2023 – Feb 2025, Jakarta): led a team of data analysts; designed and maintained reports and dashboards; integrated data from various sources for accuracy and reliability.</li>
-            <li><strong>PT East-West Seed Indonesia</strong> — Sr. Demand Analyst (Aug 2021 – Feb 2023) and Sr. Sales Data Analyst (Jan 2020 – Aug 2021): machine-learning forecasting and modelling, monthly demand planning, daily sales reporting via Microsoft Dynamics 365, Power BI dashboards for sales area and product performance, and quarterly/yearly distributor incentive analysis.</li>
-            <li><strong>The Arnott's Group</strong> — SFE and Business Analyst Manager (Oct 2018 – Jan 2020): monthly sales planning, daily sales reporting, Power BI visualisation, and distributor incentive analysis.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Market, Trade &amp; Category Foundations</h4>
-          <ul class="clean">
-            <li><strong>PT Anugerah Pharmindo Lestari</strong> — Market Analyst Manager (Oct 2013 – Sep 2018): led the Business Intelligence Unit (NightVision and Marketing Services), building a new B2B data business with total revenue of IDR 1 billion per year, working with pharma clients including Novartis, AstraZeneca, MSD, Abbott, Takeda, GSK, Boehringer, EISAI, and Roche Diagnostics.</li>
-            <li><strong>Roche Diagnostics</strong> — Trade Marketing Executive, Accu-Chek (Sep 2012 – Oct 2013): product mix and competitive monitoring, tactical promotion programs across retail channels, distribution expansion (NOO), and marketing communications effectiveness.</li>
-            <li><strong>PT Wyeth Indonesia (Pfizer Nutrition)</strong> — Trade Marketing Executive (Oct 2010 – Sep 2012): national sales strategy tracking and evaluation for Modern Trade and Traditional channels, commercial budget and key account work, shelf optimisation (I-Shop), and pricing analytics (NIPN).</li>
-            <li><strong>PT Johnson &amp; Johnson Indonesia</strong> — Category Management Staff (Jan 2007 – Oct 2010): planograms and shelf layout, scan-data market share analysis, price/promotion/profit optimisation, and category reviews with major modern-market retailers.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="result"><b>Education &amp; certifications:</b> Bachelor's degree in Physics, IPB University; Marketing Management, PPM Institute of Management. Certifications include Google Digital Marketing Fundamentals, Online Marketing Foundation, and Generative AI for Educators with Gemini. Languages: Indonesian (native/bilingual) and English (professional working).</div>
-    </article>
-  </section>
+<section class="proj" id="projects"><div class="wrap">
+<div class="eyebrow reveal" style="color:var(--gold)">Projects</div>
+<h2 class="reveal">Independent AI systems,<br>built and operated end to end</h2>
+<p class="lead reveal">These are my own independent projects — proof of the automation work I bring to client engagements, not employer experience.</p>
+<div class="cards">
+<article class="pcard reveal"><span class="tag">Independent Project</span><h3>AI CONNECT HUB</h3><p>A multi-module AI automation platform with versioned, dashboard-managed prompt configuration, execution logging and truthful connection status — no fabricated metrics, no simulated authentication.</p><div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">Config Versioning</span><span class="chip">SaaS Dashboard UX</span></div></article>
+<article class="pcard reveal d1"><span class="tag">Independent Project</span><h3>AI SOCIAL MEDIA STUDIO</h3><p>A six-agent content production studio with four strictly separate platform configurations, a fact-verification gate and owner-only final approval before anything is published.</p><div class="chips"><span class="chip">Multi-Agent Workflow</span><span class="chip">Approval Governance</span><span class="chip">Video Rendering</span></div></article>
+<article class="pcard reveal d2"><span class="tag">Independent Project</span><h3>2D Animation Studio</h3><p>An original animated series with master-character consistency, directed voice-over, subtitles and frame-by-frame quality control — storyboard to final render.</p><div class="chips"><span class="chip">Character Design</span><span class="chip">Storyboarding</span><span class="chip">Voice Direction</span></div></article>
+</div>
+</div></section>
 
-  <!-- EXPERTISE -->
-  <section id="expertise">
-    <h2>Core Expertise</h2>
-    <p class="section-intro">The capabilities applied across every project in this portfolio.</p>
-    <div class="skills">
-      <div class="skill"><span class="num">01</span><h3>Data Analysis &amp; Sales Planning</h3><p>Commercial Excellence across seven pillars — SFE incentive design, Trade Promotion Systems with Cost-to-Sales control, distributor performance, DOS &amp; supply chain optimisation, Route to Market, advanced forecasting (historical trends, sales-in vs sales-out, seasonality, absorption), and executive dashboards in Power BI.</p></div>
-      <div class="skill"><span class="num">02</span><h3>AI Automation Engineering</h3><p>Master prompt and per-module prompt design, versioned AI configuration managed through dashboards, multi-agent workflow design, and execution logging.</p></div>
-      <div class="skill"><span class="num">03</span><h3>AI Automation</h3><p>Scheduled automation jobs, Telegram bot reporting, semi-automatic WhatsApp forwarding flows, and honest analysis of what official APIs can and cannot do.</p></div>
-      <div class="skill"><span class="num">04</span><h3>Digital Marketing</h3><p>Multi-platform social media management with strictly separate configurations, audiences, languages, and brand voices per platform.</p></div>
-      <div class="skill"><span class="num">05</span><h3>Content Strategy &amp; Copywriting</h3><p>Content calendars, source-verified topic research, hooks, scripts, captions, and hashtags tailored to each platform's audience in Indonesian and English.</p></div>
-      <div class="skill"><span class="num">06</span><h3>Video, Animation &amp; Video Analytics</h3><p>Vertical 9:16 video and 2D animation production — storyboard, master characters, voice-over, subtitles, rendering, frame-by-frame QC — plus object tracking labels and automatic vehicle counting.</p></div>
-    </div>
-  </section>
+<section id="articles"><div class="wrap">
+<div class="eyebrow reveal">Articles / Insights</div>
+<h2 class="reveal">Notes from the field</h2>
+<p class="lead reveal">Short essays from my Data Analyst series — how commercial data work actually happens inside FMCG and retail teams.</p>
+<div class="cards">
+<article class="acard reveal"><div class="acover a1">01</div><div class="abody"><small>Data Analyst Series</small><h3>A Data Analyst Is Not a Chart-Making Machine</h3><p>Why the job is not producing graphs on request, but framing the decision, questioning the data, and telling leadership what the numbers actually mean.</p></div></article>
+<article class="acard reveal d1"><div class="acover a2">02</div><div class="abody"><small>Data Analyst Series</small><h3>One Dashboard That Changed a Decision</h3><p>How a single well-built view of sell-in, sell-out and stock health can end weeks of debate — when it is designed around the decision, not the data.</p></div></article>
+<article class="acard reveal d2"><div class="acover a3">03</div><div class="abody"><small>Data Analyst Series</small><h3>When the Data Is a Mess, Whose Fault Is It?</h3><p>Messy data is rarely one person's failure. On ownership, definitions, and building reporting habits a whole commercial team can sustain.</p></div></article>
+</div>
+</div></section>
 
-  <!-- PORTFOLIO -->
-  <section id="portfolio">
-    <h2>Portfolio / Scope of Work</h2>
-    <p class="section-intro">Six systems and work programs that form the core of this portfolio. Each entry lists scope, responsibilities, and verified outcomes.</p>
+<section class="contact" id="contact"><div class="wrap">
+<div class="eyebrow reveal" style="color:var(--gold)">Contact</div>
+<h2 class="reveal">Have a sales-data problem<br>worth solving?</h2>
+<p class="lead reveal">Start with a free 30-minute audit call. Based in Indonesia, working remotely across time zones in English and Indonesian.</p>
+<div class="btns reveal" style="justify-content:center">
+<a class="btn btn-gold" href="https://wa.me/628999054173?text=Hello%20Yayan%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a>
+<a class="btn btn-ghost" href="mailto:yayan.m@gmail.com?subject=Project%20enquiry%20—%20Yayan%20Mulyana">yayan.m@gmail.com</a>
+</div>
+</div></section>
 
-    <article class="project">
-      <div class="project-head"><h3>1. AI CONNECT HUB — Multi-Module AI Automation Platform</h3><span class="badge">Core System</span></div>
-      <p class="desc">A premium SaaS-style dashboard for managing AI integrations and automation: Instagram, WhatsApp, and Google Sheets modules, plus a Trends &amp; News data source. Desktop-first design with horizontal top navigation, white / light-grey background, navy typography, and a blue #2563EB primary accent.</p>
-      <div class="cols">
-        <div>
-          <h4>Scope &amp; Responsibilities</h4>
-          <ul class="clean">
-            <li>Designed the Global Master Prompt and a versioned per-module prompt architecture, recorded in execution logs</li>
-            <li>Managed prompt/configuration changes through the dashboard so they apply to subsequent executions without source-code changes</li>
-            <li>Integrated Google Sheets as a report data source, with demo data clearly labelled until a real spreadsheet is connected</li>
-            <li>Enforced truthful connection status: no fabricated account metrics, no simulated successful authentication, clear setup-required states</li>
-            <li>Prepared the architecture for future integrations: Facebook, TikTok, YouTube, Gmail, and Google Drive</li>
-            <li>Set per-group/workspace authorisation: Sheets and Instagram insights are used only within explicit permissions</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Technologies &amp; Concepts</h4>
-          <div class="tags"><span class="tag">Prompt Engineering</span><span class="tag">Google Sheets</span><span class="tag">Instagram Integration</span><span class="tag">WhatsApp Workflow</span><span class="tag">Config Versioning</span><span class="tag">Execution Logging</span><span class="tag">SaaS Dashboard UX</span></div>
-        </div>
-      </div>
-      <div class="result"><b>Outcome:</b> The system runs as the automation control centre — the WhatsApp group configuration “Contoh — Sales Region” was published up to v3 with a daily 13.00 WIB schedule, and the European football news module actively produces scheduled content every day.</div>
-    </article>
+<footer><div class="wrap">Yayan Mulyana — Data Analyst &amp; Sales Planning Consultant · WhatsApp +62 899-9054-173 · yayan.m@gmail.com<br>Project-based consulting, remote worldwide.</div></footer>
 
-    <article class="project">
-      <div class="project-head"><h3>2. Sales Reporting Automation — WhatsApp &amp; Telegram</h3><span class="badge teal">Data Automation</span></div>
-      <p class="desc">An automated reporting flow that turns Google Sheets sales data (Product-Sales-Region / Sheet1) into ready-to-send reports for business groups, with daily scheduling and phone push notifications.</p>
-      <div class="cols">
-        <div>
-          <h4>Scope &amp; Responsibilities</h4>
-          <ul class="clean">
-            <li>Built a daily sales report flow via the Telegram bot AI_Data (@AI_Data_ID_Bot) to the “Test” group at 08.00 WIB</li>
-            <li>Built a daily 13.00 WIB scheduler for the Sales Region group, checking the Hub schedule first and flagging any mismatch</li>
-            <li>Designed the semi-automatic “Forward WhatsApp” pattern: reports delivered ready-to-forward, because regular WhatsApp groups do not support automatic posting through an official API</li>
-            <li>Reported data status honestly — including when data was historical and yesterday's submission status could not be determined</li>
-            <li>Managed bot activation/deactivation strictly on the owner's instruction (on 13 Dec 2026 the owner decided to pause the Telegram bot starting 14 Dec 2026, with configuration and data retained)</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Technologies &amp; Concepts</h4>
-          <div class="tags"><span class="tag">Telegram Bot</span><span class="tag">WhatsApp Business App</span><span class="tag">Scheduled Jobs</span><span class="tag">Google Sheets</span><span class="tag">Push Notifications</span><span class="tag">API Limitation Analysis</span></div>
-        </div>
-      </div>
-      <div class="result"><b>Outcome:</b> The 13.00 WIB Sales Region report was verified delivered on schedule under config v3, with phone push notifications confirmed by the owner in test runs.</div>
-    </article>
-
-    <article class="project">
-      <div class="project-head"><h3>3. Instagram Automation — Football Content System for @11.line.up</h3><span class="badge">Digital Marketing</span></div>
-      <p class="desc">A content production system for European football news (top European leagues + Champions League), with occasional Persib coverage, for the professional Instagram account 11.line.up, aimed at an Indonesian audience.</p>
-      <div class="cols">
-        <div>
-          <h4>Scope &amp; Responsibilities</h4>
-          <ul class="clean">
-            <li>Managed the “European Football News” data source: editable keywords and categories, caption/description prompts, hashtag prompts, and image prompts</li>
-            <li>Curated news feeds into a ranked “Top 5 FYP Potential” selection with reasons — drafts may only be generated from the Top 5</li>
-            <li>Produced Feed posts and vertical 9:16 Reels (7–15 seconds) with Indonesian voice-over and royalty-free background music</li>
-            <li>Scheduled four publishing slots per day: 07.00, 12.00, 19.00, and 21.00 WIB</li>
-            <li>Applied engagement optimisation: scroll-stopping hooks, debate questions, share/save calls-to-action, and thumbnail-readable poster headlines</li>
-            <li>Wrote Indonesian captions for the local audience while news sourcing used English keywords and sources</li>
-            <li>Monitored real post performance and ran topic/format comparison tests (European football vs Persib) based on actual views and likes</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Technologies &amp; Concepts</h4>
-          <div class="tags"><span class="tag">Instagram Professional</span><span class="tag">Reels Production</span><span class="tag">News Curation</span><span class="tag">Content Scheduling</span><span class="tag">Indonesian Copywriting</span><span class="tag">Performance Monitoring</span></div>
-        </div>
-      </div>
-      <div class="result"><b>Outcome:</b> All four Saturday slots were verified live in one day — including the first end-to-end approved Reels publish — and a Persib transfer-rumour Reels was produced as a local-topic comparison test.</div>
-    </article>
-
-    <article class="project">
-      <div class="project-head"><h3>4. AI SOCIAL MEDIA STUDIO — Six-Agent Content Production Studio</h3><span class="badge teal">Production System</span></div>
-      <p class="desc">A content production studio with six specialist AI agents and four strictly separate platform configurations, with the owner as the sole final approval authority.</p>
-      <div class="cols">
-        <div>
-          <h4>Scope &amp; Responsibilities</h4>
-          <ul class="clean">
-            <li>Designed a nine-stage workflow: Owner Brief → Task Creation → Research → Strategy → Content Planning → Copywriting &amp; Design → Internal Review → Owner Approval → Approved Content Storage</li>
-            <li>Operated six agents — 01 Social Media Director, 02 Researcher, 03 Strategist, 04 Content Planner, 05 Copywriter, 06 Creative Designer — each task with a unique task_id</li>
-            <li>Managed four separate platform configurations: TIKTOK_SUBANG (Subang local info/entertainment, Indonesian with natural Sundanese), YOUTUBE_KIDS_GLOBAL (toddler/preschool education, simple English), PROFESSIONAL_BRANDING (professional branding: data analytics, AI engineering/automation, digital marketing, business transformation), FACEBOOK_ENTERTAINMENT (general Indonesian entertainment)</li>
-            <li>Enforced global rules: always read the active platform configuration, never mix audiences, never invent research or statistics (source URLs and dates recorded, facts separated from opinions)</li>
-            <li>Completed the TIKTOK_SUBANG content calendar for 12–18 Dec 2026: 21 slots (3 per day at 07.00, 12.00, 19.00 WIB), positive topics only, 8 research-required and 13 evergreen</li>
-            <li>Upgraded the renderer to 12 per-task style presets (News, Moving Poster, Kids Animation, Character Animation, Carousel, Opinion, Tutorial, Storytelling, SME Product, Sing-Along, Infographic, Footage + Narration) with frame comparison against the target style</li>
-            <li>Applied a fact gate: content that failed verification (e.g. CNT-202612-0015) was stopped — not rendered, not published</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Technologies &amp; Concepts</h4>
-          <div class="tags"><span class="tag">Multi-Agent Workflow</span><span class="tag">Remotion Rendering</span><span class="tag">1080×1920 Video</span><span class="tag">1080×1350 Carousel</span><span class="tag">Approval Governance</span><span class="tag">Fact Verification</span><span class="tag">Content Calendar</span></div>
-        </div>
-      </div>
-      <div class="result"><b>Outcome:</b> Professional carousel package CNT-202612-0003 was auto-rendered into 8 PNG slides at 1080×1350 plus a PDF carousel; TIKTOK_SUBANG video CNT-202612-0028 completed the full workflow, passed internal review, was owner-approved, and rendered at 49 seconds, 1080×1920, 30fps, with Indonesian male voice-over and synced subtitles.</div>
-    </article>
-
-    <article class="project">
-      <div class="project-head"><h3>5. 2D Animation Studio — Original Series “Peang, Didin, Yana &amp; Andi”</h3><span class="badge amber">2D Animation</span></div>
-      <p class="desc">An original 2D animation series set in Subang with four teenage lead characters and one supporting character, produced as a 16:9 web series (30 fps) with vertical 9:16 versions for Reels.</p>
-      <div class="cols">
-        <div>
-          <h4>Scope &amp; Responsibilities</h4>
-          <ul class="clean">
-            <li>Created and documented master character v1: Peang (blue hoodie), Didin (cheerful, red cap and shirt), Yana (glasses, green jacket), Andi (tall, yellow shirt), plus Pak RT (black peci, moustache, brown batik shirt)</li>
-            <li>Managed the Character Library (masters plus pose/expression sheets), Episode Manager, and three Subang backgrounds: Warung Kopi, Jalan Kampung, and Kebun Nanas (pineapple garden)</li>
-            <li>Wrote and produced Episode 1 “Nanas Terakhir di Warung” (3 scenes, Indonesian dialogue, 3 storyboard panels) and the episode “Podcast Warung Pak RT — Ngopi Heula” (45-second storyboard, six shot beats)</li>
-            <li>Directed per-character voice-over: teenage voices — Didin deepest, Peang cheerful, Yana calm, Andi firm; Pak RT as an adult voice</li>
-            <li>Set production standards: identical character artwork and size across frames, a still and stable camera within each scene, simple random mouth movement only while speaking, and large readable subtitles</li>
-            <li>Published a public view-only showcase so the work can be shared via WhatsApp and watched in any phone browser</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Technologies &amp; Concepts</h4>
-          <div class="tags"><span class="tag">Character Design</span><span class="tag">Storyboarding</span><span class="tag">Voice Direction</span><span class="tag">2D Animation</span><span class="tag">Subtitle Design</span><span class="tag">Quality Control</span><span class="tag">Public Showcase Publishing</span></div>
-        </div>
-      </div>
-      <div class="result"><b>Outcome:</b> The Episode 1 vertical preview (47 seconds, with subtitles and teenage voice-over) was completed, and a public view-only showcase was published for sharing. <b>Small sample work:</b> the 45-second episode “Podcast Warung Pak RT — Ngopi Heula” — a short storyboard-to-final sample of the production pipeline (character consistency, stable camera, voice-over, and subtitles), included here only as a minor portfolio example.</div>
-    </article>
-
-    <article class="project">
-      <div class="project-head"><h3>6. Video &amp; Personal Branding — AI Vehicle Counting &amp; Object Tracking</h3><span class="badge">Video AI</span></div>
-      <p class="desc">Video processing with moving-object tracking for traffic analytics, packaged as personal-branding content for Facebook.</p>
-      <div class="cols">
-        <div>
-          <h4>Scope &amp; Responsibilities</h4>
-          <ul class="clean">
-            <li>Applied object identification labels that follow moving objects — including fast-moving ones — with no bounding-box lines</li>
-            <li>Set the label visual standard: small futuristic Audiowide font, transparent white text, no background behind the text</li>
-            <li>Built a vehicle counter at the bottom-right of the frame: two white-text lines, “Motor : N” / “Mobil : N”, inside a yellow outline box, updating automatically as tracked vehicles pass</li>
-            <li>Applied automatic blurring of vehicle licence plates</li>
-            <li>Prepared the Facebook publishing package: personal-branding caption, hook cover, and a visual hook in the first 2.5 seconds of the video</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Technologies &amp; Concepts</h4>
-          <div class="tags"><span class="tag">Object Tracking</span><span class="tag">Vehicle Counting</span><span class="tag">Privacy Blurring</span><span class="tag">Video Editing</span><span class="tag">Facebook Content Package</span></div>
-        </div>
-      </div>
-      <div class="result"><b>Outcome:</b> A verified final example with the counter ending at Motor 4 / Mobil 3, with labels following objects to the visual standard set by the owner.</div>
-    </article>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services">
-    <h2>Services &amp; Engagement Packages</h2>
-    <p class="section-intro">What I can do for your team, brand, or business — remotely worldwide or on-site, based in Indonesia and open to opportunities wherever the work requires. Engagements are typically structured as a one-time setup project, a monthly operations retainer, an on-site assignment, or a consulting audit of your existing reporting and content systems. Every package is scoped from the work documented in this portfolio; pricing is discussed per scope — no fixed rates are published here.</p>
-    <div class="services">
-      <div class="service"><h3>Data Analysis, Sales Planning &amp; Commercial Excellence Consulting</h3><p>For FMCG, retail, and consumer brands that need sales data to drive decisions — from field execution to the executive dashboard.</p><ul><li>SFE incentive schemes tied to KPIs, from Salesmen to GM level</li><li>Trade Promotion Systems &amp; Cost-to-Sales control</li><li>Advanced sales forecasting &amp; demand planning (incl. machine-learning models)</li><li>Distributor performance, DOS &amp; inventory health management</li><li>Power BI executive dashboards: regional performance, promo efficiency, target achievement</li><li>Automated daily/regional reporting (Sheets, Telegram, WhatsApp-ready formats)</li></ul></div>
-      <div class="service"><h3>AI Automation &amp; Prompt Engineering</h3><p>Design AI systems that stay manageable after launch, not one-off prompts.</p><ul><li>Master prompt &amp; per-module prompt architecture</li><li>Versioned, dashboard-managed AI configuration</li><li>Multi-agent workflow design with approval governance</li><li>Execution logging and fact-gate rules</li></ul></div>
-      <div class="service"><h3>Digital Marketing &amp; Social Media Systems</h3><p>Structured, calendar-driven content operations across platforms.</p><ul><li>Instagram content systems with scheduled Feed &amp; Reels</li><li>Separate strategies for TikTok, YouTube, and Facebook</li><li>News/trend curation into ranked content selections</li><li>Captions, hooks, and hashtags per platform audience</li></ul></div>
-      <div class="service"><h3>Content, Video &amp; 2D Animation Production</h3><p>End-to-end short-form video and animation production.</p><ul><li>Storyboards, scripts, and content calendars</li><li>Original character design and master-based animation</li><li>Voice-over direction and subtitle production</li><li>Vertical video rendering and frame-by-frame QC</li><li>AI video analytics: object tracking &amp; vehicle counting</li></ul></div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section id="process">
-    <h2>Work Process</h2>
-    <p class="section-intro">The standard flow used in AI Social Media Studio and adapted to other content projects. Nothing is published without the owner's approval of the exact final version.</p>
-    <div class="flow">
-      <span class="step">Owner Brief</span><span class="arrow">→</span>
-      <span class="step">Task Creation</span><span class="arrow">→</span>
-      <span class="step">Research</span><span class="arrow">→</span>
-      <span class="step">Strategy</span><span class="arrow">→</span>
-      <span class="step">Content Planning</span><span class="arrow">→</span>
-      <span class="step">Copywriting &amp; Design</span><span class="arrow">→</span>
-      <span class="step">Internal Review</span><span class="arrow">→</span>
-      <span class="step">Owner Approval</span><span class="arrow">→</span>
-      <span class="step">Approved Storage / Publish</span>
-    </div>
-  </section>
-
-  <!-- TOOLS -->
-  <section id="tools">
-    <h2>Tools &amp; Platforms</h2>
-    <p class="section-intro">Platforms and services used across the work above.</p>
-    <div class="tags" style="gap:8px">
-      <span class="tag">Power BI</span><span class="tag">Microsoft Dynamics 365</span><span class="tag">Microsoft Excel</span><span class="tag">Machine Learning Forecasting</span><span class="tag">Google Sheets</span><span class="tag">Google Drive</span><span class="tag">Gmail</span><span class="tag">Instagram Professional</span><span class="tag">TikTok</span><span class="tag">YouTube</span><span class="tag">Facebook</span>
-      <span class="tag">WhatsApp Business App</span><span class="tag">Telegram Bot API</span><span class="tag">Meta Business / Accounts Center</span><span class="tag">Remotion</span><span class="tag">AI Prompt Systems</span><span class="tag">Scheduled Automation</span>
-    </div>
-  </section>
-
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-box">
-      <h2>Contact</h2>
-      <p><strong style="color:#fff">Yayan Mulyana</strong> — Data Analyst &amp; Sales Planning Consultant | Digital Marketing Strategist | AI Automation Engineer. Based in Indonesia, available for remote work worldwide and on-site opportunities, and experienced in collaborating across time zones with documented, asynchronous workflows as well as working directly on-site with teams. Working languages: English and Indonesian.</p>
-      <p>For project or consulting enquiries, contact me directly via WhatsApp or email:</p>
-      <p style="font-size:1.05rem"><strong style="color:#fff">WhatsApp:</strong> <a href="https://wa.me/628999054173" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline"><strong>+62 899-9054-173</strong></a><br><strong style="color:#fff">Email:</strong> <a href="mailto:Yayan.m@gmail.com" style="color:#fff;text-decoration:underline"><strong>Yayan.m@gmail.com</strong></a></p>
-      <p>For clients locally and internationally: engagements can start with a scoped setup project (for example, a sales-planning and dashboard build, a reporting-automation build, or an AI workflow audit) and continue as a monthly operations retainer or an on-site assignment. Whether remote or on-site, use this page as the portfolio link in your CV.</p>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="https://wa.me/628999054173" target="_blank" rel="noopener">Chat on WhatsApp</a>
-        <a class="btn btn-ghost" href="mailto:Yayan.m@gmail.com">Send Email</a>
-        <a class="btn btn-ghost" href="#commercial">Data &amp; Sales Planning Summary</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <p><strong style="color:var(--ink)">Yayan Mulyana</strong> — Personal branding &amp; portfolio page. Contact: WhatsApp +62 899-9054-173 • Yayan.m@gmail.com. Last updated: 13 December 2026.</p>
-    <p>Projects: AI CONNECT HUB • AI SOCIAL MEDIA STUDIO • 2D Animation Studio (Peang, Didin, Yana &amp; Andi) • @11.line.up</p>
-  </div>
-</footer>
-
+<script>
+var nav=document.getElementById('nav');
+addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40)},{passive:true});
+var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',function(){menu.classList.toggle('open')});
+menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+var secs=['home','about','services','projects','articles','contact'];
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){menu.querySelectorAll('a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
+</script>
 </body>
 </html>
