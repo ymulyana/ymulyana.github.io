@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine-Learning-Style Forecasting in Excel That Updates Itself — Yayan Mulyana</title>
+<meta name="description" content="Build a self-refreshing sales forecast in Excel with Power Query, dynamic Tables and FORECAST.ETS — and the FMCG business case for why a stale forecast costs money.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ymulyana.github.io/articles/forecasting-excel-power-query.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine-Learning-Style Forecasting in Excel That Updates Itself">
+<meta property="og:description" content="Power Query + dynamic Tables + FORECAST.ETS: a sales forecast that refreshes itself, with the FMCG business case behind it.">
+<meta property="og:url" content="https://ymulyana.github.io/articles/forecasting-excel-power-query.html">
+<meta property="og:image" content="https://ymulyana.github.io/assets/profile-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Machine-Learning-Style Forecasting in Excel That Updates Itself">
+<meta name="twitter:description" content="Power Query + dynamic Tables + FORECAST.ETS: a sales forecast that refreshes itself, with the FMCG business case behind it.">
+<meta name="twitter:image" content="https://ymulyana.github.io/assets/profile-photo.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Machine-Learning-Style Forecasting in Excel That Updates Itself","author":{"@type":"Person","name":"Yayan Mulyana","url":"https://ymulyana.github.io/"},"datePublished":"2026-12-19","mainEntityOfPage":"https://ymulyana.github.io/articles/forecasting-excel-power-query.html"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--navy:#0a1633;--navy2:#101f47;--blue:#2563eb;--cyan:#22d3ee;--gold:#f5b544;--ink:#16213d;--muted:#5b6b8c;--bg:#f6f8fc;--line:#e3e9f4;--radius:20px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.18;color:var(--navy)}a{color:var(--blue)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;background:rgba(10,22,51,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(10,22,51,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:#dbe6ff;font-weight:600;font-size:.94rem;text-decoration:none;position:relative;padding:4px 0}
+.menu a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}.menu a.cta::after{display:none}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#17306e);color:#eaf0ff;padding:150px 0 84px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--cyan);margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);max-width:860px;margin-bottom:18px}
+.hero p{color:#c3d2f5;font-size:1.1rem;max-width:720px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600}
+main{padding:64px 0 92px}
+.article{max-width:800px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,5vw,56px);box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.article h2{font-size:1.65rem;margin:38px 0 12px}.article h3{font-size:1.25rem;margin:28px 0 10px}
+.article p{margin-bottom:16px}.article ul,.article ol{margin:0 0 18px 22px}.article li{margin-bottom:8px}
+.article code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#eef4ff;color:var(--navy);padding:2px 7px;border-radius:6px}
+pre{background:var(--navy);color:#dbeafe;border-radius:14px;padding:20px 22px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;color:inherit;padding:0;font-size:.88rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:.94rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px}
+th:first-child{border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td{border-bottom:1px solid var(--line);padding:11px 14px;vertical-align:top}
+.callout{background:#fff8ec;border:1px solid #f3ddae;border-left:5px solid var(--gold);border-radius:14px;padding:18px 22px;margin:0 0 22px}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;font-weight:700;font-size:.92rem}
+.pipeline span{background:#eef4ff;color:var(--navy);padding:8px 14px;border-radius:999px}.pipeline i{color:var(--gold);font-style:normal}
+.cta-box{background:linear-gradient(150deg,var(--navy),#17306e);color:#eaf0ff;border-radius:var(--radius);padding:36px;text-align:center;margin-top:44px}
+.cta-box h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.cta-box p{color:#b9c9ee;max-width:560px;margin:0 auto 24px}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:.3s;margin:4px}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(245,181,68,.4)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
+@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex}.burger{display:block}.hero{padding:124px 0 64px}table{font-size:.86rem}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+<a class="logo" href="../index.html">Yayan <span>Mulyana</span></a>
+<button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')" aria-label="Menu">☰</button>
+<div class="menu">
+<a href="../index.html#home">Home</a>
+<a href="../index.html#about">About Me</a>
+<a href="../index.html#services">Services</a>
+<a href="../index.html#projects">Projects</a>
+<a href="../index.html#articles" class="active">Articles</a>
+<a href="../index.html#contact" class="cta">Contact</a>
+</div>
+</div></nav>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Articles · Excel · Power Query · Forecasting</p>
+<h1>Machine-Learning-Style Forecasting in Excel That Updates Itself</h1>
+<p>A self-refreshing sales forecast built with Power Query, dynamic Tables and FORECAST.ETS — and the FMCG business case for why a stale forecast quietly costs money.</p>
+<div class="meta"><span>By Yayan Mulyana</span><span>19 December 2026</span><span>Data Analyst &amp; Sales Planning</span></div>
+</div></header>
+<main><div class="wrap"><article class="article">
+<p>Forecasting in Excel is easy when the data sits still. The problem starts when the data keeps moving. Sales are added today, added again tomorrow, and the forecast you built last week quietly falls behind the business it is supposed to describe.</p>
+<p>At that point, what you need is not just a forecasting formula. You need a pipeline: build it once, then let it refresh itself.</p>
+<p>This article shows that pipeline — Power Query pulling and cleaning the data, a dynamic Excel Table holding it, and <code>FORECAST.ETS</code> reading the whole table so new rows are included automatically. It also explains the business case: why, in FMCG and distribution, a stale forecast is not a spreadsheet problem but a stock, promotion, and cash problem.</p>
+<h2>The business case first: what a stale forecast actually costs</h2>
+<p>In FMCG and distribution, a forecast is never just a number on a chart. It drives purchase orders, production runs, distributor targets, promotion funding, and warehouse space. When the forecast lags behind reality, the costs show up in very concrete places:</p>
+<ul><li><strong>Dead stock.</strong> You ordered for demand that already changed. Cash sits in the warehouse as slow-moving inventory, and days-of-supply (DOS) creeps up while nobody notices until the stock count.</li><li><strong>Stock-outs on the SKUs that matter.</strong> The fast movers run out while the slow movers pile up, because the forecast still reflects last month&#x27;s mix.</li><li><strong>Promotion money spent blind.</strong> Trade promotion is funded against expected uplift. If the baseline forecast is stale, you cannot tell whether the promotion worked or whether demand was already moving.</li><li><strong>Targets nobody trusts.</strong> When sales teams see targets built on old data, they stop believing the plan — and then every target discussion becomes a negotiation instead of an execution plan.</li><li><strong>Owner decisions made late.</strong> The owner asks &quot;are we on track?&quot; and the honest answer is &quot;let me rebuild the file first.&quot; By the time the file is rebuilt, the decision window has moved.</li></ul>
+<p>None of these problems is solved by a fancier model. They are solved by a forecast that is <strong>current</strong> — one that absorbs new data without someone rebuilding ranges, re-pasting exports, and re-checking formulas every week. That is what the rest of this article builds.</p>
+<div class="callout">Illustrative example (dummy data): a distributor tracks daily sales of one product family. Every Monday, someone exports transactions, pastes them into a workbook, extends the forecast range by hand, and sends a screenshot to the owner. It takes under an hour — but it only happens when that person has time, so the &quot;latest&quot; forecast is often two weeks old. The pipeline below removes the manual steps, so the forecast is as fresh as the last refresh.</div>
+<h2>Three levels of forecasting in Excel</h2>
+<table>
+<tr><th>Level</th><th>Approach</th><th>Fits when</th></tr>
+<tr><td>1. Forecast Sheet / ETS</td><td>Data &gt; Forecast Sheet, or the <code>FORECAST.ETS</code> function</td><td>You have date + value, with a seasonal pattern</td></tr>
+<tr><td>2. Regression + features</td><td><code>LINEST</code> or Data Analysis Regression, with lag and rolling features</td><td>Promotions, price, weekday, or other drivers matter</td></tr>
+<tr><td>3. Python in a cell</td><td><code>=PY()</code> with scikit-learn or statsmodels</td><td>Non-linear patterns and enough history to train on</td></tr>
+</table>
+<p>Level 1 is an automated statistical model. Level 3 is a machine-learning model you train yourself. Level 2 sits in between — and, as we will see, the feature engineering there is the most &quot;ML-like&quot; part of all.</p>
+<h2>Level 1: one click, seasonality read automatically</h2>
+<p>Prepare two columns: evenly spaced dates, and the historical values. Select the data, then <strong>Data &gt; Forecast Sheet</strong>, set the forecast end and the confidence interval (95% by default), and click <strong>Create</strong>. Excel builds a new sheet with the forecast, lower and upper bounds, and a chart.</p>
+<p>Under the hood is ETS — Exponential Triple Smoothing — which decomposes the series into level, trend, and seasonality, and weights recent data more heavily. Seasonality is detected automatically when the history covers at least two seasonal cycles.</p>
+<p>You can also call it directly as a formula:</p>
+<pre><code>=FORECAST.ETS(A25,$B$2:$B$24,$A$2:$A$24,12)</code></pre>
+<p>Here <code>A25</code> is the target date, <code>B2:B24</code> the historical values, <code>A2:A24</code> the timeline, and <code>12</code> the seasonal length — 12 for monthly data with a yearly pattern. For daily data with a weekly pattern, use <code>7</code>. Use <code>1</code> when there is no seasonality and only the trend should be read. (In Indonesian Excel the function is <code>PRAKIRAAN.ETS</code>, and the argument separator may be a semicolon depending on regional settings.)</p>
+<p>One warning: <code>FORECAST.LINEAR</code> and <code>TREND</code> draw a straight line. They are fine for very short horizons and misleading whenever the data is seasonal — which, in FMCG, is most of the time.</p>
+<h2>The real fix: a pipeline that refreshes itself</h2>
+<p>Do not treat the Forecast Sheet output as the final file. Its data range is fixed, so it falls behind the moment new data arrives. Instead, build the flow once:</p>
+<div class="pipeline"><span>Data source</span><i>→</i><span>Power Query</span><i>→</i><span>Clean Table</span><i>→</i><span>Forecast formulas</span><i>→</i><span>Chart</span></div>
+<ul><li><strong>Power Query</strong> cleans the data the same way on every refresh: group transactions into one row per date, sort by date, and fill missing dates with 0 when there genuinely were no sales.</li><li><strong>The clean Table</strong> is where Power Query loads its result — say, a table named <code>DataClean</code> with <code>Date</code> and <code>Sales</code> columns.</li><li><strong>The forecast formulas</strong> read entire Table columns, so new rows are picked up automatically with no range editing.</li><li><strong>The chart</strong> reads the forecast sheet, so it shifts on its own.</li></ul>
+<p>The forecast sheet itself looks like this:</p>
+<pre><code>A2: =MAX(DataClean[Date])+1
+A3: =A2+1
+B2: =FORECAST.ETS($A2,DataClean[Sales],DataClean[Date],7)
+C2: =FORECAST.ETS.CONFINT($A2,DataClean[Sales],DataClean[Date])</code></pre>
+<p>The first forecast date starts automatically from the last date in the data, so as soon as new data lands, the forecast moves forward by itself. The <code>7</code> is daily/weekly seasonality; for monthly data, step the dates with <code>EDATE</code> and use seasonality <code>12</code>. Column C is the confidence margin — subtract it for the lower bound, add it for the upper bound.</p>
+<h3>Automatic refresh</h3>
+<ol><li>Open <strong>Data &gt; Queries &amp; Connections</strong>.</li><li>Right-click the query, choose <strong>Properties</strong>, then the <strong>Usage</strong> tab.</li><li>Tick <strong>Refresh data when opening the file</strong>.</li><li>Tick <strong>Refresh every … minutes</strong> if you want periodic refresh (for example 30 or 60 minutes).</li></ol>
+<p>Be honest about the limit: periodic refresh only runs while the file is open on the desktop. If the file is closed but the data must still update on a schedule, you have outgrown Excel alone and need a script or gateway outside it. Manual refresh is always available: <strong>Refresh All</strong> (Ctrl+Alt+F5) pulls the latest data and updates the table and chart below it.</p>
+<h3>It depends where the data lives</h3>
+<table>
+<tr><th>Source</th><th>How to connect</th><th>Note</th></tr>
+<tr><td>Manual input / pasted export</td><td>Plain Table, or Data &gt; From Table/Range</td><td>Add rows at the bottom; the Table expands and the forecast follows</td></tr>
+<tr><td>Excel/CSV files in a folder</td><td>Data &gt; Get Data &gt; From File &gt; From Folder</td><td>New files in the folder are merged on refresh</td></tr>
+<tr><td>Google Sheets</td><td>Data &gt; Get Data &gt; From Web, using the CSV export link</td><td>A published link is accessible to anyone who has it — never for sensitive data</td></tr>
+<tr><td>MySQL</td><td>Data &gt; Get Data &gt; From Database</td><td>Needs an additional connector; the SQL query can aggregate per date directly</td></tr>
+</table>
+<h2>Level 2: ML-style, because you build the features</h2>
+<p>This is where it starts to feel like machine learning, even though the model is ordinary regression. The key is feature engineering:</p>
+<ul><li><strong>Lag_7</strong> — the value 7 days ago (or Lag_1 for monthly data)</li><li><strong>Rolling_30</strong> — the average of the last 30 periods</li><li><strong>Is_promo</strong> — 1 when a promotion is running, 0 when not</li><li><strong>Weekday or month</strong> — dummies for Monday–Sunday, or January–December</li><li><strong>Price and external factors</strong> — your price, competitor price, public holidays, and similar drivers</li></ul>
+<p>Then split the data <strong>by time</strong> — for example the first 80% for training, the last 20% for testing. Never shuffle a time series: shuffling leaks the future into training and flatters the model.</p>
+<p>Train with <strong>Data &gt; Data Analysis &gt; Regression</strong>, and measure accuracy on the test set with MAPE or RMSE. MAPE (mean absolute percentage error) is simply the average of |actual − forecast| ÷ actual, expressed as a percentage — a method for judging a model, not a number to quote without your own test data behind it. If you want something closer to real training, the smoothing parameters or feature weights can be optimized with Solver, minimizing MAPE on the training window.</p>
+<p>The business payoff of Level 2 is the promo question. With <code>Is_promo</code> in the model, the forecast separates baseline demand from promotion uplift — which is exactly what you need to judge whether trade promotion money is paying back, instead of guessing from total sales.</p>
+<h2>Level 3: real ML inside a cell</h2>
+<p>With a paid Microsoft 365 subscription, Python in Excel is available through the <code>=PY()</code> function, with pandas, scikit-learn, and statsmodels for regression, time series, and forecasting. It requires the paid licence — not a perpetual licence or the free version.</p>
+<p>A typical pattern:</p>
+<pre><code>from sklearn.ensemble import RandomForestRegressor
+
+df = xl(&quot;Data[#All]&quot;, headers=True)
+X = df[[&quot;lag_7&quot;, &quot;rolling_30&quot;, &quot;is_promo&quot;, &quot;weekday&quot;]]
+y = df[&quot;sales&quot;]
+
+model = RandomForestRegressor(n_estimators=300, random_state=42)
+model.fit(X[:-30], y[:-30])
+model.predict(X[-30:])</code></pre>
+<p>The Python code runs in the cloud and the library set is limited to the provided Anaconda packages — you cannot freely <code>pip install</code>.</p>
+<p>And one honest limitation: Random Forest is weak at extrapolating a trend that keeps rising, because its predictions tend to stay inside the historical range. For a strong trend, ETS, regression, or SARIMAX from statsmodels is often the more sensible choice. The fanciest model is not automatically the best forecast.</p>
+<h2>Which level should you pick?</h2>
+<ul><li>Start at <strong>Level 1</strong> when the data is just date + sales, especially with a weekly or yearly pattern.</li><li>Move to <strong>Level 2</strong> when promotions, price, or other drivers move the number.</li><li>Use <strong>Level 3</strong> when the pattern is non-linear, features are many, and history is long enough to validate properly.</li><li>Whatever the level: pull the data through Power Query, so refresh replaces copy-paste and the forecast never quietly goes stale.</li></ul>
+<h2>Honest about the label</h2>
+<p>ETS is not really machine learning, which is why &quot;machine-learning-style&quot; in the title is deliberate. Levels 1 and 2 are statistics and regression, neatly automated; Level 3 is ML you train yourself.</p>
+<p>That honesty matters. A good forecast is not the one with the fanciest label — it is the one whose pipeline runs, whose data is clean, whose error is measured on a test set, and whose number reaches the person making the decision while the decision can still change.</p>
+<h2>Where this series goes next</h2>
+<ol><li>Part 1 — ETS forecasting, and why Forecast Sheet output falls behind new data.</li><li>Part 2 — Power Query and automatic refresh, in depth.</li><li>Part 3 — Python in Excel with scikit-learn, and its limits.</li><li>Part 4 — Pulling data from MySQL or Google Sheets.</li><li>Part 5 — Summarizing the forecast and sending it automatically to WhatsApp or Telegram.</li></ol>
+<p>Because in the end, a forecast that never reaches the decision-maker is just a nice chart in a file nobody opens.</p>
+<div class="callout" style="text-align:center;padding:28px 22px">
+<h3 style="margin:0 0 8px">Try it yourself: free Excel demo</h3>
+<p style="margin-bottom:18px">Download the working demo workbook — 180 days of clearly labelled dummy sales data in a dynamic Excel Table, a 30-day <code>FORECAST.ETS</code> forecast with 95% confidence bounds, a history-vs-forecast chart, and a README showing how to connect your own data with Power Query. Add a row of new data and the forecast moves forward by itself.</p>
+<a class="btn btn-gold" href="forecasting-demo-dummy.xlsx" download>Download the Excel demo (.xlsx)</a>
+</div>
+<div class="cta-box">
+<h3>Want a forecast that stays current?</h3>
+<p>I help FMCG, retail, and distribution owners turn sales data into clearer forecasts, fairer targets, healthier inventory, and promotions that pay back — project-based, delivered remotely. Start with a free 30-minute audit.</p>
+<a class="btn btn-gold" href="https://wa.me/628999054173?text=Hi%20Yayan%2C%20I%20read%20your%20forecasting%20article%20and%20would%20like%20a%20free%2030-minute%20audit.">Book a free 30-min audit</a>
+<a class="btn btn-ghost" href="mailto:yayan.m@gmail.com">Email me</a>
+</div>
+</article></div></main>
+<footer><div class="wrap">Yayan Mulyana — Data Analyst &amp; Sales Planning · WhatsApp +62 899-9054-173 · yayan.m@gmail.com<br>Project-based services, remote worldwide.</div></footer>
+</body>
+</html>
