@@ -1,14 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XQ3V1YBWLW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XQ3V1YBWLW');
-</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KNB6XG4J');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yayan Mulyana — Data Analyst &amp; Sales Planning</title>
@@ -140,6 +139,11 @@ nav.scrolled{background:rgba(10,22,51,.92);backdrop-filter:blur(12px);padding:11
 .abody small{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}
 .abody h3{font-size:1.2rem;margin:8px 0}
 .abody p{color:var(--muted);font-size:.94rem}
+
+.atag-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.atag-chip{display:inline-block;background:#eef4ff;color:var(--blue);border:1px solid #c9d9fb;font-size:.74rem;font-weight:700;letter-spacing:.02em;padding:4px 11px;border-radius:999px;text-decoration:none;transition:.2s}
+.atag-chip:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.atag-chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
 /* contact */
 .contact{background:radial-gradient(700px 400px at 90% 0%,rgba(34,211,238,.3),transparent 60%),linear-gradient(150deg,var(--navy),#17306e);color:#eaf0ff;text-align:center}
 .contact h2{color:#fff}
@@ -186,9 +190,22 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
 @keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 @media(max-width:560px){#chatFab{right:16px;bottom:16px;gap:8px}#chatFab .chat-label{font-size:.85rem;padding:10px 14px}#chatFab .chat-icon{width:56px;height:56px;font-size:25px}#chatPanel{right:16px;bottom:84px}}
+
+/* back to top */
+#backToTop{position:fixed;right:29px;bottom:96px;z-index:1190;width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,181,68,.65);background:linear-gradient(135deg,var(--navy),#17306e);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(10,22,51,.32);opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s,background .25s}
+#backToTop.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#backToTop:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--blue),#17306e)}
+#backToTop:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#backToTop svg{width:22px;height:22px;display:block}
+@media(max-width:560px){#backToTop{right:22px;bottom:84px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#backToTop{transition:none}#backToTop:hover{transform:none}}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNB6XG4J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <nav id="nav"><div class="wrap nav-in">
 <a class="logo" href="#home">Yayan Mulyana<span>.</span></a>
@@ -286,13 +303,10 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 <section id="articles"><div class="wrap">
 <div class="eyebrow reveal">Articles / Insights</div>
 <h2 class="reveal">Notes from the field</h2>
-<p class="lead reveal">Short essays from my Data Analyst series — how commercial data work actually happens inside FMCG and retail teams.</p>
-<div class="cards">
-<article class="acard reveal"><a href="articles/forecasting-excel-power-query.html" style="text-decoration:none;color:inherit;display:block"><div class="acover a1">FX</div><div class="abody"><small>Excel · Power Query · Forecasting</small><h3>Machine-Learning-Style Forecasting in Excel That Updates Itself</h3><p>A self-refreshing sales forecast with Power Query, dynamic Tables and FORECAST.ETS — plus a free downloadable Excel demo and the FMCG business case behind it.</p><p style="color:var(--blue);font-weight:700;margin-top:10px">Read the article &amp; download the demo →</p></div></a></article>
-<article class="acard reveal"><div class="acover a1">01</div><div class="abody"><small>Data Analyst Series</small><h3>A Data Analyst Is Not a Chart-Making Machine</h3><p>Why the job is not producing graphs on request, but framing the decision, questioning the data, and telling leadership what the numbers actually mean.</p></div></article>
-<article class="acard reveal d1"><div class="acover a2">02</div><div class="abody"><small>Data Analyst Series</small><h3>One Dashboard That Changed a Decision</h3><p>How a single well-built view of sell-in, sell-out and stock health can end weeks of debate — when it is designed around the decision, not the data.</p></div></article>
-<article class="acard reveal d2"><div class="acover a3">03</div><div class="abody"><small>Data Analyst Series</small><h3>When the Data Is a Mess, Whose Fault Is It?</h3><p>Messy data is rarely one person's failure. On ownership, definitions, and building reporting habits a whole commercial team can sustain.</p></div></article>
-</div>
+<p class="lead reveal">Practical essays on sales planning, forecasting and data automation — how commercial data work actually happens inside FMCG and retail teams. Showing the 5 latest articles.</p>
+<div class="cards" id="latestArticles"></div>
+<noscript><p style="margin-top:24px"><a href="articles/" style="color:var(--blue);font-weight:700">Browse all articles →</a></p></noscript>
+<div class="reveal" style="margin-top:34px;text-align:center"><a class="btn" href="articles/" style="background:var(--navy);color:#fff">See all articles →</a></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
@@ -320,6 +334,29 @@ var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 secs.forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
 </script>
 
+<script src="articles/articles-data.js"></script>
+<script>
+(function(){
+  var box=document.getElementById('latestArticles');
+  if(!box||!window.ARTICLES)return;
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var latest=window.ARTICLES.slice().sort(function(a,b){return b.date.localeCompare(a.date)}).slice(0,5);
+  function chips(a){
+    return '<div class="atag-chips">'+(a.tags||[]).map(function(t){
+      return '<a class="atag-chip" href="articles/?tag='+encodeURIComponent(t)+'" title="See articles tagged '+esc(t)+'">'+esc(t)+'</a>';
+    }).join('')+'</div>';
+  }
+  box.innerHTML=latest.map(function(a){
+    return '<article class="acard reveal in">'
+      +'<a href="'+esc(a.url)+'" style="text-decoration:none;color:inherit;display:block" aria-label="'+esc(a.title)+'">'
+      +'<div class="acover '+esc(a.coverClass||'a1')+'">'+esc(a.cover||'\u270e')+'</div></a>'
+      +'<div class="abody">'+chips(a)
+      +'<h3><a href="'+esc(a.url)+'" style="text-decoration:none;color:inherit">'+esc(a.title)+'</a></h3><p>'+esc(a.description)+'</p>'
+      +'<p style="margin-top:10px"><a href="'+esc(a.url)+'" style="color:var(--blue);font-weight:700;text-decoration:none">Read the article \u2192</a></p></div></article>';
+  }).join('');
+})();
+</script>
+
 <!-- chatbot otomatis -->
 <button id="chatFab" aria-label="Open Fast Chat" aria-expanded="false"><span class="chat-label">Fast Chat</span><span class="chat-icon" aria-hidden="true">💬<span class="dot"></span></span></button>
 <div id="chatPanel" role="dialog" aria-label="Chat with Yayan Mulyana">
@@ -345,6 +382,22 @@ function closeChat(){panel.classList.remove('open');fab.setAttribute('aria-expan
 fab.onclick=function(){panel.classList.contains('open')?closeChat():openChat()};
 document.getElementById('chatClose').onclick=closeChat;
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeChat()});
+})();
+</script>
+
+<!-- back to top -->
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var btn=document.getElementById('backToTop');
+  if(!btn)return;
+  function toggle(){btn.classList.toggle('show',window.scrollY>400)}
+  window.addEventListener('scroll',toggle,{passive:true});
+  toggle();
+  btn.addEventListener('click',function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
 })();
 </script>
 </body>
