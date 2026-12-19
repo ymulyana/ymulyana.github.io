@@ -150,8 +150,11 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 @media(max-width:860px){.hero-grid,.about-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex}.burger{display:block}section{padding:64px 0}.hero{padding:140px 0 100px}}
 
 /* chatbot */
-#chatFab{position:fixed;right:22px;bottom:22px;z-index:1200;width:62px;height:62px;border:none;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--navy),#17306e);color:var(--gold);font-size:28px;box-shadow:0 16px 38px rgba(10,22,51,.38);display:grid;place-items:center;transition:.3s}
-#chatFab:hover{transform:translateY(-3px) scale(1.04)}
+#chatFab{position:fixed;right:22px;bottom:22px;z-index:1200;border:none;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;gap:10px;font:inherit;transition:.3s}
+#chatFab:hover{transform:translateY(-3px)}
+#chatFab:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:999px}
+#chatFab .chat-label{background:#fff;color:var(--navy);font-size:.95rem;font-weight:800;letter-spacing:.01em;line-height:1;white-space:nowrap;padding:12px 18px;border:1px solid var(--line);border-radius:999px;box-shadow:0 14px 34px rgba(10,22,51,.28)}
+#chatFab .chat-icon{position:relative;flex:0 0 auto;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#17306e);color:var(--gold);font-size:28px;box-shadow:0 16px 38px rgba(10,22,51,.38);display:grid;place-items:center}
 #chatFab .dot{position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid #fff;animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,181,68,.55)}70%{box-shadow:0 0 0 10px rgba(245,181,68,0)}100%{box-shadow:0 0 0 0 rgba(245,181,68,0)}}
 #chatPanel{position:fixed;right:22px;bottom:96px;z-index:1200;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100dvh - 130px));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px rgba(10,22,51,.35);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(18px) scale(.97);pointer-events:none;transition:.32s cubic-bezier(.2,.9,.3,1.2)}
@@ -182,7 +185,7 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
 .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
 @keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
-@media(max-width:560px){#chatFab{right:16px;bottom:16px;width:58px;height:58px}#chatPanel{right:16px;bottom:86px}}
+@media(max-width:560px){#chatFab{right:16px;bottom:16px;gap:8px}#chatFab .chat-label{font-size:.85rem;padding:10px 14px}#chatFab .chat-icon{width:56px;height:56px;font-size:25px}#chatPanel{right:16px;bottom:84px}}
 </style>
 </head>
 <body>
@@ -318,7 +321,7 @@ secs.forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el
 </script>
 
 <!-- chatbot otomatis -->
-<button id="chatFab" aria-label="Open chat" aria-expanded="false">💬<span class="dot"></span></button>
+<button id="chatFab" aria-label="Open Fast Chat" aria-expanded="false"><span class="chat-label">Fast Chat</span><span class="chat-icon" aria-hidden="true">💬<span class="dot"></span></span></button>
 <div id="chatPanel" role="dialog" aria-label="Chat with Yayan Mulyana">
 <div class="chat-head"><img src="assets/profile-photo.jpg" alt="Yayan Mulyana"><div><b>Yayan Mulyana</b><small><i>●</i> Data Analyst &amp; Sales Planning</small></div><button id="chatClose" aria-label="Close chat">✕</button></div>
 <div id="chatBody"></div>
