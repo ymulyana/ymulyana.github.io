@@ -139,6 +139,41 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .tools span{background:#fff;border:1px solid var(--line);font-weight:600;font-size:.88rem;padding:8px 16px;border-radius:999px}
 @media(max-width:860px){.hero-grid,.about-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex}.burger{display:block}section{padding:64px 0}.hero{padding:140px 0 100px}}
+
+/* chatbot */
+#chatFab{position:fixed;right:22px;bottom:22px;z-index:1200;width:62px;height:62px;border:none;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--navy),#17306e);color:var(--gold);font-size:28px;box-shadow:0 16px 38px rgba(10,22,51,.38);display:grid;place-items:center;transition:.3s}
+#chatFab:hover{transform:translateY(-3px) scale(1.04)}
+#chatFab .dot{position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid #fff;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,181,68,.55)}70%{box-shadow:0 0 0 10px rgba(245,181,68,0)}100%{box-shadow:0 0 0 0 rgba(245,181,68,0)}}
+#chatPanel{position:fixed;right:22px;bottom:96px;z-index:1200;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100dvh - 130px));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px rgba(10,22,51,.35);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(18px) scale(.97);pointer-events:none;transition:.32s cubic-bezier(.2,.9,.3,1.2)}
+#chatPanel.open{opacity:1;transform:none;pointer-events:auto}
+.chat-head{background:linear-gradient(140deg,var(--navy),#17306e);color:#eaf0ff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.chat-head img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.chat-head b{display:block;font-size:1rem;line-height:1.25}
+.chat-head small{color:#b9c8ee;font-size:.8rem}
+.chat-head small i{color:#4ade80;font-style:normal}
+#chatClose{margin-left:auto;background:rgba(255,255,255,.12);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;transition:.25s}
+#chatClose:hover{background:rgba(255,255,255,.28);transform:rotate(90deg)}
+#chatBody{flex:1;overflow-y:auto;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:.92rem;line-height:1.55;animation:msgin .3s ease}
+@keyframes msgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start;color:var(--ink)}
+.msg.user{background:linear-gradient(135deg,var(--blue),#17306e);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg ul{margin:6px 0 2px 18px}
+.msg a{color:var(--blue);font-weight:700}
+.chat-opts{padding:12px 14px;background:#fff;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+.chat-opts button{background:#eef4ff;border:1.5px solid #c9d9fb;color:var(--navy);font:inherit;font-size:.85rem;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;transition:.25s}
+.chat-opts button:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+.chat-cta{display:flex;gap:8px;padding:0 14px 14px;background:#fff}
+.chat-cta a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:.88rem;padding:12px 8px;border-radius:12px;transition:.25s}
+.chat-cta a.wa{background:#25d366;color:#fff}
+.chat-cta a.em{background:var(--navy);color:#fff}
+.chat-cta a:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(10,22,51,.25)}
+.typing{display:inline-flex;gap:4px;padding:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:560px){#chatFab{right:16px;bottom:16px;width:58px;height:58px}#chatPanel{right:16px;bottom:86px}}
 </style>
 </head>
 <body>
@@ -270,6 +305,34 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 var secs=['home','about','services','projects','articles','contact'];
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){menu.querySelectorAll('a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
 secs.forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
+</script>
+
+<!-- chatbot otomatis -->
+<button id="chatFab" aria-label="Open chat" aria-expanded="false">💬<span class="dot"></span></button>
+<div id="chatPanel" role="dialog" aria-label="Chat with Yayan Mulyana">
+<div class="chat-head"><img src="assets/profile-photo.jpg" alt="Yayan Mulyana"><div><b>Yayan Mulyana</b><small><i>●</i> Data Analyst &amp; Sales Planning</small></div><button id="chatClose" aria-label="Close chat">✕</button></div>
+<div id="chatBody"></div>
+<div class="chat-opts" id="chatOpts"></div>
+<div class="chat-cta"><a class="wa" href="https://wa.me/628999054173?text=Hello%20Yayan%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp Yayan</a><a class="em" href="mailto:yayan.m@gmail.com?subject=Project%20enquiry%20—%20Yayan%20Mulyana">Email</a></div>
+</div>
+<script>
+(function(){
+var fab=document.getElementById('chatFab'),panel=document.getElementById('chatPanel'),body=document.getElementById('chatBody'),opts=document.getElementById('chatOpts'),started=false;
+var answers={
+services:{q:'What services do you offer?',a:'I work project-based, remotely, for FMCG, retail and distribution teams. Five core services:<ul><li><b>Sales Forecasting &amp; Target Setting</b></li><li><b>Power BI / Excel Dashboards</b></li><li><b>Inventory &amp; Days-of-Supply Optimization</b></li><li><b>Trade Promotion &amp; Cost-to-Sales Analysis</b></li><li><b>AI Automation for Business</b></li></ul>Each project has a fixed scope and a deliverable your team keeps. Details are in the <a href="#services">Services section</a>.'},
+start:{q:'How do we start?',a:'Simple, in three steps:<ul><li><b>1. Free 30-minute audit call</b> — we look at your sales data and find where it leaks.</li><li><b>2. Fixed-scope proposal</b> — clear deliverable, timeline and price before any work begins.</li><li><b>3. Remote delivery</b> — I build it, your team keeps the files and the know-how.</li></ul>'},
+cost:{q:'How much does a project cost?',a:'Projects are priced per deliverable, not per hour — so you know the full cost before we start. The exact price depends on scope: data size, number of regions or channels, and how much automation you need. That is why we begin with the free 30-minute audit; afterwards you receive a fixed-scope proposal with the price in writing. No surprises.'},
+audit:{q:'Book a free 30-min audit',a:'Great — the audit is free and takes 30 minutes. Message me on WhatsApp with a sentence about your business and your sales-data problem, and we will find a time across time zones. Prefer email? <a href="mailto:yayan.m@gmail.com?subject=Free%2030-min%20audit">yayan.m@gmail.com</a> works too.'}
+};
+function addMsg(html,who){var d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
+function botSay(html){var t=addMsg('<span class="typing"><i></i><i></i><i></i></span>','bot');setTimeout(function(){t.innerHTML=html;body.scrollTop=body.scrollHeight},650)}
+function renderOpts(){opts.innerHTML='';Object.keys(answers).forEach(function(k){var b=document.createElement('button');b.textContent=answers[k].q;b.onclick=function(){addMsg(answers[k].q,'user');botSay(answers[k].a)};opts.appendChild(b)})}
+function openChat(){panel.classList.add('open');fab.setAttribute('aria-expanded','true');fab.querySelector('.dot').style.display='none';if(!started){started=true;botSay('Hello, I\'m Yayan Mulyana — Data Analyst &amp; Sales Planning, 15+ years in FMCG, retail and distribution. I help owners turn sales data into better decisions, project by project, remotely worldwide.<br><br>Tap a question below, or reach me directly on WhatsApp.');renderOpts()}}
+function closeChat(){panel.classList.remove('open');fab.setAttribute('aria-expanded','false')}
+fab.onclick=function(){panel.classList.contains('open')?closeChat():openChat()};
+document.getElementById('chatClose').onclick=closeChat;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeChat()});
+})();
 </script>
 </body>
 </html>
