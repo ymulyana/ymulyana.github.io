@@ -134,7 +134,7 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 </div>
 </div></nav>
 <header class="hero"><div class="wrap">
-<p class="eyebrow">Articles · Sales Planning · FMCG · Excel</p>
+<p class="eyebrow">Articles · Sales Planning · FMCG · Distribution · Excel · Data Analytics</p>
 <h1>Many Sales Visits, Flat Revenue: Turn Activity Data into a Revenue Diagnosis</h1>
 <p>When sales visits rise but revenue stays flat, do not push for more activity first. Build a visit-to-order funnel, find where orders leak, validate in the field, and fix the right cause — with a free Excel demo.</p>
 <div class="meta"><span>By Yayan Mulyana</span><span>20 December 2026</span><span>Data Analyst &amp; Sales Planning</span></div>
@@ -182,7 +182,7 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 <tr><td><code>Date</code>, <code>Salesperson</code>, <code>Account</code>, <code>Segment</code></td><td>Lets you cut the funnel by time, person, outlet, and potential</td></tr>
 <tr><td><code>OrderPlaced</code> (1/0)</td><td>The funnel outcome — no ambiguity, no free text</td></tr>
 <tr><td><code>OrderValue</code></td><td>Separates “more orders” from “more revenue”; exposes shrinking basket size</td></tr>
-<tr><td><code>NoOrderReason</code></td><td>A short fixed list (for example: out of stock, price, decision-maker absent, still has stock, competitor offer) — fixed lists can be counted, free text cannot</td></tr>
+<tr><td><code>NoOrderReason</code></td><td>A short fixed list (for example: out of stock, price, decision-maker absent, still has stock, competitor offer, follow-up pending) — fixed lists can be counted, free text cannot</td></tr>
 </table>
 <p>Load that table into Excel as a proper Table — call it <code>Visits</code> — and the whole funnel becomes a handful of formulas that keep working as new rows are added:</p>
 <pre><code>Total visits        =ROWS(Visits[#Data])
@@ -240,7 +240,7 @@ No-order visits for one reason:
 <h2>Try it yourself: free Excel demo</h2>
 <div class="callout" style="text-align:center;padding:28px 22px">
 <h3 style="margin:0 0 8px">Sales-visit funnel demo (.xlsx)</h3>
-<p style="margin-bottom:18px">Download the working demo workbook — 30 days of clearly labelled dummy visit data in an Excel Table, a visit-to-order funnel with leakage by no-order reason, conversion by salesperson and by account, daily trend and charts, a weighted KPI Scorecard SFE with rating and ranking, and a dummy tiered Incentive simulation — all driven by live formulas from the raw visit data and editable targets, plus a README to connect your own visit data.</p>
+<p style="margin-bottom:18px">Download the working demo workbook — the same method at team scale: 30 days and 505 clearly labelled dummy visits across 45 accounts (284 orders, 56.2% conversion in the dummy data, versus the smaller 120-visit illustration above) in an Excel Table, editable targets on Input_Target, a visit-to-order funnel with leakage by no-order reason, a Summary SFE by salesman, conversion by salesperson and by account, daily trend and charts, a weighted KPI Scorecard SFE with rating and ranking, and a dummy tiered Incentive simulation — all driven by live formulas from the raw visit data and editable targets, plus a README to connect your own visit data.</p>
 <a class="btn btn-gold" href="sales-visit-funnel-demo-dummy.xlsx" download>Download the Excel demo (.xlsx)</a>
 </div>
 
@@ -272,6 +272,7 @@ No-order visits for one reason:
 <script>
 (function(){
   var CURRENT_URL='articles/sales-visits-flat-revenue.html';
+var CURRENT_TAGS=['Sales Planning','FMCG','Distribution','Excel','Data Analytics'];
   var box=document.getElementById('relatedArticles'),list=document.getElementById('relatedList');
   if(!box||!list||!window.ARTICLES)return;
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
