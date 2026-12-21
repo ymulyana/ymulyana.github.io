@@ -22,7 +22,7 @@ window.ARTICLES = [
     coverClass: "a2"
   },
   {
-    title: "Machine-Learning-Style Forecasting in Excel That Updates Itself",
+    title: "Excel Forecasting Template That Updates Itself (Power Query + FORECAST.ETS)",
     description: "A self-refreshing sales forecast with Power Query, dynamic Tables and FORECAST.ETS \u2014 plus a free downloadable Excel demo and the FMCG business case behind it.",
     url: "articles/forecasting-excel-power-query.html",
     date: "2026-12-06",

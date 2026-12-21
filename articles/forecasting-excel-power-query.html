@@ -10,21 +10,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Machine-Learning-Style Forecasting in Excel That Updates Itself — Yayan Mulyana</title>
-<meta name="description" content="Build a self-refreshing sales forecast in Excel with Power Query, dynamic Tables and FORECAST.ETS — and the FMCG business case for why a stale forecast costs money.">
+<title>Excel Forecasting Template with Power Query That Updates Itself — Yayan Mulyana</title>
+<meta name="description" content="Download a free Excel forecasting template demo: a self-refreshing sales forecast with Power Query, dynamic Tables and FORECAST.ETS — plus the FMCG business case for why a stale forecast costs money.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ymulyana.github.io/articles/forecasting-excel-power-query.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Machine-Learning-Style Forecasting in Excel That Updates Itself">
+<meta property="og:title" content="Excel Forecasting Template with Power Query That Updates Itself">
 <meta property="og:description" content="Power Query + dynamic Tables + FORECAST.ETS: a sales forecast that refreshes itself, with the FMCG business case behind it.">
 <meta property="og:url" content="https://ymulyana.github.io/articles/forecasting-excel-power-query.html">
 <meta property="og:image" content="https://ymulyana.github.io/assets/profile-photo.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Machine-Learning-Style Forecasting in Excel That Updates Itself">
+<meta name="twitter:title" content="Excel Forecasting Template with Power Query That Updates Itself">
 <meta name="twitter:description" content="Power Query + dynamic Tables + FORECAST.ETS: a sales forecast that refreshes itself, with the FMCG business case behind it.">
 <meta name="twitter:image" content="https://ymulyana.github.io/assets/profile-photo.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Machine-Learning-Style Forecasting in Excel That Updates Itself","author":{"@type":"Person","name":"Yayan Mulyana","url":"https://ymulyana.github.io/"},"datePublished":"2026-12-06","mainEntityOfPage":"https://ymulyana.github.io/articles/forecasting-excel-power-query.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"Excel Forecasting Template with Power Query That Updates Itself","author":{"@type":"Person","name":"Yayan Mulyana","url":"https://ymulyana.github.io/"},"datePublished":"2026-12-06","mainEntityOfPage":"https://ymulyana.github.io/articles/forecasting-excel-power-query.html"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,12 +126,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></nav>
 <header class="hero"><div class="wrap">
 <p class="eyebrow">Articles · Excel · Power Query · Forecasting</p>
-<h1>Machine-Learning-Style Forecasting in Excel That Updates Itself</h1>
+<h1>Excel Forecasting Template That Updates Itself (Power Query + FORECAST.ETS)</h1>
 <p>A self-refreshing sales forecast built with Power Query, dynamic Tables and FORECAST.ETS — and the FMCG business case for why a stale forecast quietly costs money.</p>
 <div class="meta"><span>By Yayan Mulyana</span><span>6 December 2026</span><span>Data Analyst &amp; Sales Planning</span></div>
 </div></header>
-<main><div class="wrap"><article class="article"><div class="audio-summary" style="background:#eef4ff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:24px"><p style="font-weight:700;color:var(--navy);margin-bottom:10px">🎧 Listen to the audio summary</p><audio controls preload="metadata" style="width:100%"><source src="../assets/forecasting-audio-summary.mp3" type="audio/mpeg">Your browser does not support the audio element. <a href="../assets/forecasting-audio-summary.mp3">Download the audio summary (MP3)</a>.</audio></div>
-<p>Forecasting in Excel is easy when the data sits still. The problem starts when the data keeps moving. Sales are added today, added again tomorrow, and the forecast you built last week quietly falls behind the business it is supposed to describe.</p>
+<main><div class="wrap"><article class="article">
+<p>This article walks through an excel forecasting template you can download as a free demo below. Forecasting in Excel is easy when the data sits still. The problem starts when the data keeps moving. Sales are added today, added again tomorrow, and the forecast you built last week quietly falls behind the business it is supposed to describe.</p>
 <p>At that point, what you need is not just a forecasting formula. You need a pipeline: build it once, then let it refresh itself.</p>
 <p>This article shows that pipeline — Power Query pulling and cleaning the data, a dynamic Excel Table holding it, and <code>FORECAST.ETS</code> reading the whole table so new rows are included automatically. It also explains the business case: why, in FMCG and distribution, a stale forecast is not a spreadsheet problem but a stock, promotion, and cash problem.</p>
 <h2>The business case first: what a stale forecast actually costs</h2>
