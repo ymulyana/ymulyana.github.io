@@ -29,5 +29,14 @@ window.ARTICLES = [
     tags: ["Excel", "Power Query", "Forecasting", "Data Automation"],
     cover: "FX",
     coverClass: "a1"
+  },
+  {
+    title: "Planogram Excel Template: Space-to-Sales Ratio and 7-Day Moving Average",
+    description: "A full shelf is not always a healthy shelf: space share vs sales share, 7-day moving average, Days of Supply and facing recommendations — plus the free full Excel template.",
+    url: "articles/planogram-excel-template.html",
+    date: "2026-11-29",
+    tags: ["Excel", "Retail", "FMCG", "Data Analytics", "Distribution"],
+    cover: "PG",
+    coverClass: "a2"
   }
 ];
