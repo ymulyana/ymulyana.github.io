@@ -170,6 +170,51 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 <li><strong>Reviewing too rarely.</strong> Fast movers can cross from comfortable to critical inside a weekly cycle. Match review frequency to sales velocity and lead time, not to meeting convenience.</li>
 </ol>
 <p>None of these need new software to fix. They need clean demand history, two honest forecast measures, a reorder point per SKU-area, and a review rhythm that happens before the shelf empties — not after.</p>
+<h2>7. Inside the Excel template: the actual formulas</h2>
+<p>The free workbook below is not a set of pasted values. It has eight linked sheets — <code>README</code>, <code>Master_SKU</code>, <code>Master_Area</code>, <code>Sales_History</code>, <code>Demand_Plan</code>, <code>Replenishment_Calc</code>, <code>KPI_Summary</code>, and <code>Dashboard</code> — and every calculated cell is a live, editable formula. Pale-yellow cells are the only inputs. These are the exact formulas from the first data row of the template; copy them down and they work for every SKU-area combination.</p>
+<h3>Step 1 — Flag clean days in Sales_History</h3>
+<p>Each daily sales row carries a promotion flag (column H) and an out-of-stock flag (column I). A day only counts toward the baseline when neither flag is set:</p>
+<pre><code>J5  Clean day?      =IF(OR($H5="Y",$I5="Y"),"N","Y")
+K5  Cleaned sales   =IF($J5="Y",$G5,"")</code></pre>
+<h3>Step 2 — Baseline average daily sales, variability, and forecast quality in Demand_Plan</h3>
+<p>The combo key in column A (for example <code>SKU-001|Area A</code>) links every sheet. Baseline ADS averages only clean days; raw ADS is kept beside it so the cost of dirty history stays visible:</p>
+<pre><code>A5  Combo key       =$B5&amp;"|"&amp;$D5
+I5  Raw ADS         =IFERROR(AVERAGEIF(Sales_History!$F$5:$F$452,$A5,Sales_History!$G$5:$G$452),"")
+J5  Baseline ADS    =IFERROR(AVERAGEIFS(Sales_History!$G$5:$G$452,Sales_History!$F$5:$F$452,$A5,Sales_History!$J$5:$J$452,"Y"),"")
+K5  σ daily         =IF($F5&gt;1,SQRT(SUMIF(Sales_History!$F$5:$F$452,$A5,Sales_History!$L$5:$L$452)/($F5-1)),"")
+L5  CV (σ/ADS)      =IFERROR($K5/$J5,"")</code></pre>
+<p>The 7-day forecast keeps baseline and promotional uplift on separate lines, then measures error, bias, and accuracy against actuals:</p>
+<pre><code>P5  Baseline forecast (7 days)  =$J5*7
+Q5  Promo uplift units          =$J5*$N5*$O5
+R5  Total forecast (7 days)     =$P5+$Q5
+T5  Error (Actual − Forecast)   =$S5-$R5
+U5  Bias %                      =IFERROR($T5/$R5,"")
+V5  Forecast accuracy           =IF($S5&gt;0,MAX(0,1-ABS($T5)/$S5),"")
+W5  Status                      =IF(ABS($U5)&lt;=0.1,"On track",IF(ABS($U5)&lt;=0.2,"Watch","Review"))</code></pre>
+<p>Here <code>N5</code> is the planned promo uplift percentage and <code>O5</code> the planned promo days — both inputs, both visible assumptions. In the dummy example, Area A forecasts 4,200 and actual demand is 4,620, so bias reads +10.0%: demand ran above forecast.</p>
+<h3>Step 3 — Safety stock, reorder point, and order need in Replenishment_Calc</h3>
+<p>Lead time, review period, safety cover, and service level are looked up from <code>Master_Area</code>; ADS and σ link straight from <code>Demand_Plan</code>. One formula switches between the two safety-stock methods discussed above:</p>
+<pre><code>E5  Baseline ADS    =Demand_Plan!J5
+F5  Lead time       =INDEX(Master_Area!$C$5:$C$8,MATCH($D5,Master_Area!$A$5:$A$8,0))
+N5  Safety stock    =IF($H5="Statistical",$L5*$M5*SQRT($F5+$G5),$E5*$J5)
+O5  Reorder point   =$E5*$F5+$N5
+P5  Order-up-to     =$E5*($F5+$G5)+$N5</code></pre>
+<p><code>H5</code> is the method switch: <code>Days cover</code> gives safety stock = ADS × safety-cover days (<code>E5×J5</code>); <code>Statistical</code> gives z × σ × √(lead time + review period). The order-up-to level covers lead time plus the review period, plus safety stock — for Area A that is 600 × (2 + 4) + 600 = 4,200 cartons, the same seven days of cover as the worked example.</p>
+<pre><code>S5  Inventory position  =$Q5+$R5
+T5  DOS on hand         =IFERROR($Q5/$E5,"")
+U5  Need to order-up-to =MAX(0,$P5-$S5)
+V5  Rounded order       =IF($U5=0,0,CEILING($U5,$X5))
+W5  Order (cases)       =IFERROR($V5/$X5,0)
+Z5  Status              =IF($T5&lt;$F5,"CRITICAL",IF($S5&lt;=$O5,"ORDER NOW",IF($Q5&lt;=$O5,"WATCH — in transit",IF($T5&gt;1.5*($F5+$G5+$J5),"EXCESS","OK"))))</code></pre>
+<p><code>Q5</code> is stock on hand and <code>R5</code> stock in transit — both inputs. Need is measured against inventory position (on hand + in transit), never against on hand alone, then rounded up to the case pack in <code>X5</code>. The status formula is the exception list: <strong>CRITICAL</strong> when days of supply fall below lead time, <strong>ORDER NOW</strong> at or below the reorder point, <strong>WATCH — in transit</strong> when only inbound stock keeps the position safe, <strong>EXCESS</strong> beyond 1.5× the cover cycle, otherwise <strong>OK</strong>.</p>
+<h3>Step 4 — KPI_Summary and Dashboard read the same formulas</h3>
+<p>Nothing on the summary sheets is typed in. Overall bias, WAPE-based accuracy, weighted DOS, and the count of combinations needing action are all live formulas over the calculation sheets:</p>
+<pre><code>Overall bias        =IFERROR((SUM(Demand_Plan!S5:S12)-SUM(Demand_Plan!R5:R12))/SUM(Demand_Plan!R5:R12),"")
+Forecast accuracy   =IFERROR(1-SUMPRODUCT(ABS(Demand_Plan!T5:T12))/SUM(Demand_Plan!S5:S12),"")
+Weighted DOS        =IFERROR(SUM(Replenishment_Calc!Q5:Q12)/SUM(Replenishment_Calc!E5:E12),"")
+Critical + Order    =COUNTIF(Replenishment_Calc!Z5:Z12,"CRITICAL")+COUNTIF(Replenishment_Calc!Z5:Z12,"ORDER NOW")
+Total rounded need  =SUM(Replenishment_Calc!V5:V12)</code></pre>
+<p>Change any yellow input — a lead time in <code>Master_Area</code>, a promo flag in <code>Sales_History</code>, on hand in <code>Replenishment_Calc</code> — and the baseline, reorder point, exception status, KPI summary, and dashboard all move together. That linkage, not any single formula, is the template.</p>
 <h2>Key Insights</h2>
 <ol>
 <li><strong>Sales history is not demand.</strong> Out-of-stock days, promotions, and one-off bulk orders must be separated from the baseline before history becomes a forecast.</li>
