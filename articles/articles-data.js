@@ -7,7 +7,7 @@ window.ARTICLES = [
     title: "Demand Planning and Replenishment Excel Template: Forecast Bias, Safety Stock and Reorder Point for FMCG Distributors",
     description: "The shelf empties days before it looks empty: clean demand history, measure forecast accuracy and bias, set safety stock and a reorder point per SKU-area \u2014 plus the free full Excel template.",
     url: "articles/demand-planning-replenishment-excel-template.html",
-    date: "2026-12-27",
+    date: "2026-11-22",
     tags: ["Supply Chain", "Distribution", "FMCG", "Excel", "Demand Planning"],
     cover: "DR",
     coverClass: "a1",
