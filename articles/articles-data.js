@@ -4,6 +4,16 @@
    tags (array), cover (short label), coverClass (a1/a2/a3), image (root-relative featured image). */
 window.ARTICLES = [
   {
+    title: "Sales Target Breakdown Excel Template: Historical Contribution and Adjustment from RSM to SKU",
+    description: "The national target arrived — why does every salesman still call it unfair? Break it down by historical contribution from RSM to SKU, adjust month by month with sibling absorption, and keep every level balanced — plus the free full Excel template.",
+    url: "articles/sales-target-breakdown-excel-template.html",
+    date: "2026-11-12",
+    tags: ["Sales Planning", "FMCG", "Distribution", "Excel", "Data Analytics"],
+    cover: "ST",
+    coverClass: "a2",
+    image: "/assets/og-sales-target-breakdown.jpg"
+  },
+  {
     title: "Demand Planning and Replenishment Excel Template: Forecast Bias, Safety Stock and Reorder Point for FMCG Distributors",
     description: "The shelf empties days before it looks empty: clean demand history, measure forecast accuracy and bias, set safety stock and a reorder point per SKU-area \u2014 plus the free full Excel template.",
     url: "articles/demand-planning-replenishment-excel-template.html",
