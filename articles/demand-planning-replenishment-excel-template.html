@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNB6XG4J');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand Planning and Replenishment Excel Template: Forecast Bias, Safety Stock and Reorder Point for FMCG Distributors — Yayan Mulyana</title>
+<meta name="description" content="Free full demand planning and replenishment Excel template for FMCG distributors: forecast accuracy and bias, safety stock, reorder point and order-up-to level, with dummy data.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ymulyana.github.io/articles/demand-planning-replenishment-excel-template.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Demand Planning and Replenishment Excel Template: Forecast Bias, Safety Stock and Reorder Point for FMCG Distributors">
+<meta property="og:description" content="Free full demand planning and replenishment Excel template for FMCG distributors: forecast accuracy and bias, safety stock, reorder point and order-up-to level, with dummy data.">
+<meta property="og:url" content="https://ymulyana.github.io/articles/demand-planning-replenishment-excel-template.html">
+<meta property="og:image" content="https://ymulyana.github.io/assets/og-demand-planning-replenishment.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Demand Planning and Replenishment Excel Template: Forecast Bias, Safety Stock and Reorder Point for FMCG Distributors">
+<meta name="twitter:description" content="Free full demand planning and replenishment Excel template for FMCG distributors: forecast accuracy and bias, safety stock, reorder point and order-up-to level, with dummy data.">
+<meta name="twitter:image" content="https://ymulyana.github.io/assets/og-demand-planning-replenishment.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Demand Planning and Replenishment Excel Template: Forecast Bias, Safety Stock and Reorder Point for FMCG Distributors", "author": {"@type": "Person", "name": "Yayan Mulyana", "url": "https://ymulyana.github.io/"}, "datePublished": "2026-12-27", "image": "https://ymulyana.github.io/assets/og-demand-planning-replenishment.jpg", "mainEntityOfPage": "https://ymulyana.github.io/articles/demand-planning-replenishment-excel-template.html"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--navy:#0a1633;--navy2:#101f47;--blue:#2563eb;--cyan:#22d3ee;--gold:#f5b544;--ink:#16213d;--muted:#5b6b8c;--bg:#f6f8fc;--line:#e3e9f4;--radius:20px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.18;color:var(--navy)}a{color:var(--blue)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;background:rgba(10,22,51,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(10,22,51,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:#dbe6ff;font-weight:600;font-size:.94rem;text-decoration:none;position:relative;padding:4px 0}
+.menu a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}.menu a.cta::after{display:none}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#17306e);color:#eaf0ff;padding:150px 0 84px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--cyan);margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);max-width:860px;margin-bottom:18px}
+.hero p{color:#c3d2f5;font-size:1.1rem;max-width:720px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600}
+main{padding:64px 0 92px}
+.article{max-width:800px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,5vw,56px);box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.article h2{font-size:1.65rem;margin:38px 0 12px}.article h3{font-size:1.25rem;margin:28px 0 10px}
+.article p{margin-bottom:16px}.article ul,.article ol{margin:0 0 18px 22px}.article li{margin-bottom:8px}
+.article code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#eef4ff;color:var(--navy);padding:2px 7px;border-radius:6px}
+pre{background:var(--navy);color:#dbeafe;border-radius:14px;padding:20px 22px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;color:inherit;padding:0;font-size:.88rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:.94rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px}
+th:first-child{border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td{border-bottom:1px solid var(--line);padding:11px 14px;vertical-align:top}
+.callout{background:#fff8ec;border:1px solid #f3ddae;border-left:5px solid var(--gold);border-radius:14px;padding:18px 22px;margin:0 0 22px}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;font-weight:700;font-size:.92rem}
+.pipeline span{background:#eef4ff;color:var(--navy);padding:8px 14px;border-radius:999px}.pipeline i{color:var(--gold);font-style:normal}
+.cta-box{background:linear-gradient(150deg,var(--navy),#17306e);color:#eaf0ff;border-radius:var(--radius);padding:36px;text-align:center;margin-top:44px}
+.cta-box h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.cta-box p{color:#b9c9ee;max-width:560px;margin:0 auto 24px}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:.3s;margin:4px}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(245,181,68,.4)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+
+.atag-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.atag-chip{display:inline-block;background:#eef4ff;color:var(--blue);border:1px solid #c9d9fb;font-size:.74rem;font-weight:700;padding:4px 11px;border-radius:999px;text-decoration:none;transition:.2s}
+.atag-chip:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.share-box{max-width:800px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;text-align:center;box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.share-box h3{font-size:1.25rem;margin-bottom:6px}
+.share-box p{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.share-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;padding:12px 22px;border-radius:999px;text-decoration:none;color:#fff;transition:.25s}
+.share-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(16,31,71,.25)}
+.share-btn.linkedin{background:#0a66c2}.share-btn.whatsapp{background:#25d366}.share-btn.x{background:#000}
+.related{max-width:1000px;margin:56px auto 0}
+.related[hidden]{display:none}
+.related .eyebrow{color:var(--blue)}
+.related h2{font-size:1.9rem;margin-bottom:24px}
+.related .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.35s}
+.rcard:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(16,31,71,.14)}
+.rcover{height:120px;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:2.2rem;color:#fff;font-weight:700}
+.a1{background:linear-gradient(135deg,#2563eb,#22d3ee)}.a2{background:linear-gradient(135deg,#7c3aed,#2563eb)}.a3{background:linear-gradient(135deg,#0f766e,#22d3ee)}
+.rbody{padding:22px}
+.rbody h3{font-size:1.12rem;margin:4px 0 8px}
+.rbody h3 a{color:var(--navy);text-decoration:none}
+.rbody p{color:var(--muted);font-size:.92rem;line-height:1.6}
+.rbody .date{margin-top:12px;font-size:.85rem;font-weight:600;color:var(--ink)}
+footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
+@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex}.burger{display:block}.hero{padding:124px 0 64px}table{font-size:.86rem}}
+
+/* back to top */
+#backToTop{position:fixed;right:29px;bottom:22px;z-index:1190;width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,181,68,.65);background:linear-gradient(135deg,var(--navy),#17306e);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(10,22,51,.32);opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s,background .25s}
+#backToTop.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#backToTop:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--blue),#17306e)}
+#backToTop:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#backToTop svg{width:22px;height:22px;display:block}
+@media(max-width:560px){#backToTop{right:22px;bottom:16px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#backToTop{transition:none}#backToTop:hover{transform:none}}
+</style>
+</head><body>
+<nav><div class="wrap nav-in"><a class="logo" href="../index.html">Yayan <span>Mulyana</span></a>
+<button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')" aria-label="Menu">☰</button>
+<div class="menu"><a href="../index.html#home">Home</a><a href="../index.html#about">About Me</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="../index.html#articles" class="active">Articles</a><a href="../index.html#contact" class="cta">Contact</a></div></div></nav>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Articles · Excel · Supply Chain · Demand Planning</p>
+<h1>The Shelf Empties Days Before It Looks Empty: Demand Planning and Replenishment for FMCG Distributors</h1>
+<p>Clean the demand history, measure forecast accuracy and bias, then set safety stock and a reorder point per SKU-area — so replenishment is decided on Monday, before the shelf empties on Wednesday. Full Excel template free to download.</p>
+<div class="meta"><span>By Yayan Mulyana</span><span>27 December 2026</span><span>Data Analyst &amp; Sales Planning</span></div>
+</div></header>
+<main><div class="wrap"><article class="article">
+<img src="../assets/og-demand-planning-replenishment.jpg" alt="Demand Planning and Replenishment Excel Template — forecast bias, safety stock and reorder point for FMCG distributors" width="1200" height="630" style="width:100%;height:auto;border-radius:16px;margin:0 0 28px;display:block">
+<div style="background:linear-gradient(150deg,#0a1633,#17306e);border-radius:16px;padding:22px 24px;margin:0 0 28px;color:#eaf0ff">
+<p style="margin:0 0 4px;font-weight:800;color:#fff">🎧 Listen to the audio summary (6:25)</p>
+<p style="margin:0 0 14px;color:#b9c9ee;font-size:.94rem">A short podcast summary of this article — also on Spotify, <a href="https://open.spotify.com/show/3J1O5b87JuEIHxaZL2Rte0" target="_blank" rel="noopener" style="color:#f5b544;font-weight:700">Sales, Data &amp; Distribution</a>.</p>
+<audio controls preload="metadata" style="width:100%" src="../assets/demand-replenishment-audio-summary.mp3"></audio>
+</div>
+<p><em>Part 1 of an end-to-end FMCG supply chain series: demand and replenishment → inventory and available-to-promise → allocation and dispatch → perfect order and KPI dashboard.</em></p>
+<p>On Monday morning, the shelf still looks fine. There are cartons in the area warehouse, the sales team is taking orders, and nobody is worried.</p>
+<p>By Wednesday, the same SKU is out of stock — and the replenishment that should have prevented it needed to be decided on Monday, when everything still looked calm.</p>
+<p>That is the nature of replenishment. It is a decision about the future made with today&#x27;s numbers. If the demand number behind it is weak, the decision is late before it is even taken. This first part of the series covers the two decisions that start the whole chain: <strong>what demand should we plan for</strong>, and <strong>when must supply move so the shelf never finds out</strong>.</p>
+<h2>1. Demand planning: history is not demand until you clean it</h2>
+<p>Most distributor forecasts begin as last month&#x27;s sales copied forward. The problem is that recorded sales are not the same as demand. Sales are what the system managed to sell; demand is what the market wanted to buy. The gap between the two is where stockouts are born.</p>
+<p>Before history becomes a forecast, four distortions need to be separated from the repeatable baseline:</p>
+<ul>
+<li><strong>Out-of-stock days.</strong> A zero-sales day may mean zero demand — or an empty shelf and demand that was never recorded. If those days are averaged in as zeros without a flag, average daily sales falls, the reorder point falls with it, and the SKU stocks out again next cycle. It is a quiet loop: empty shelf, lower average, later replenishment, empty shelf.</li>
+<li><strong>Promotion weeks.</strong> A promotion can double volume for one week and borrow demand from the week after. If promo volume is folded into the baseline average, the distributor over-stocks in normal weeks and still under-plans the next promotion.</li>
+<li><strong>One-off bulk orders.</strong> A single institutional or project order can lift a monthly average for weeks. It belongs in the plan as a named event, not as permanent demand.</li>
+<li><strong>Seasonality and calendar effects.</strong> Payday weeks, religious holidays, school terms, and weather move FMCG demand in patterns that a flat average cannot see. Even a simple week-of-month or event flag beats pretending every week is identical.</li>
+</ul>
+<p>The output is a demand plan by SKU, area, and week with two lines kept apart: <strong>baseline demand</strong> and <strong>promotional uplift</strong>. Baseline is what replenishment protects every cycle. Uplift is a named assumption — mechanic, discount depth, display support, expected response based on similar past promotions — that can be reviewed honestly after the promotion ends.</p>
+<h2>2. Forecast accuracy and bias: the two numbers that keep planning honest</h2>
+<p>A forecast that is never measured becomes an opinion with decimals. Two measures, calculated at SKU-area level, keep it accountable:</p>
+<ul>
+<li><strong>Forecast accuracy</strong> asks how close the forecast was to actual demand, commonly summarized as an absolute percentage error. Measure it at SKU-area level, because accuracy at total-company level hides large offsetting errors: one area over-forecast and another under-forecast cancel out in the total while both areas suffer.</li>
+<li><strong>Forecast bias</strong> asks whether the forecast is systematically too high or too low. Bias is the more dangerous error. Random error averages out; bias repeats every cycle in the same direction, building overstock in one area and stockout in another from the same forecast.</li>
+</ul>
+<p>A small dummy example shows why both matter. Suppose Area A was forecast at 4,200 cartons for the week — 600 a day — and actual demand came in at 4,620 cartons. The forecast missed by 420 cartons, and the direction matters: actual demand was 10% above forecast (420 ÷ 4,200). One week of that is noise. Four weeks of it is bias, and it means every replenishment decision for Area A started 10% light.</p>
+<p>The practical rule: review accuracy to improve the method, review bias to correct the direction. If bias persists for a SKU-area, adjust the baseline deliberately and record why — do not let each planner quietly add a personal safety margin on top of an already biased number.</p>
+<h2>3. Replenishment planning: two questions, answered on a fixed cycle</h2>
+<p>Replenishment planning answers two questions for every SKU and location: <strong>when</strong> should more stock be ordered or requested, and <strong>how much</strong> should arrive?</p>
+<p>The &quot;when&quot; is the reorder point:</p>
+<div class="callout"><p><strong>Reorder Point = (Average daily sales × Lead time in days) + Safety stock</strong></p></div>
+<p>Average daily sales comes from the cleaned baseline demand, not raw shipments. Lead time is the full time from decision to stock being available to sell — production or packaging queue, transport, receiving, and put-away — not just the truck&#x27;s travel time. Safety stock is the buffer for demand spikes and late supply, covered in the next section.</p>
+<p>The &quot;how much&quot; is usually set by an order-up-to level:</p>
+<div class="callout"><p><strong>Order-up-to level = Target days of supply × Average daily sales</strong></p><p><strong>Replenishment need = Order-up-to level − Stock on hand − Stock in transit</strong></p></div>
+<p>Two disciplines make these formulas work in practice. First, review on a fixed cycle matched to speed: daily for fast movers, weekly for the long tail. A reorder point checked once a month is decoration. Second, always subtract stock in transit. Forgetting inbound stock is how an area receives the same rescue twice and then sits on excess while another area starves.</p>
+<h2>4. Safety stock: state the assumption, whichever method you choose</h2>
+<p>Safety stock is where planning honesty is tested, because it is easy to present an assumption as a calculation. There are two legitimate approaches:</p>
+<ul>
+<li><strong>Simplified approach — days of cover.</strong> Safety stock is expressed as extra days of average sales: one day for a stable fast mover, more for a volatile or far-supplied SKU. It is easy to explain, easy to run in a spreadsheet, and transparent — as long as everyone understands the number of days is a management assumption, not a statistical result.</li>
+<li><strong>Statistical approach — variability and service level.</strong> Safety stock is calculated from demand variability, lead-time variability, and a target service level. In its common form: safety stock = Z × √(lead time × demand variance + average daily demand² × lead-time variance), where Z reflects the chosen service level. This puts more buffer where demand or supply is genuinely unstable and less where both are predictable — but it needs reliable history, and garbage history produces precisely calculated garbage.</li>
+</ul>
+<p>Either approach beats the common third method: a round number nobody remembers choosing. The rule for this series is simple — whichever method sets the buffer, the assumption is written next to the number, so a one-day cover is never mistaken for a service-level calculation.</p>
+<h2>5. A worked dummy example: Area A crosses the line</h2>
+<p>Take one SKU in one area, with dummy numbers that continue through this series. Area A sells a baseline average of 600 cartons a day. Replenishment lead time is two days. Safety stock is set at one day of cover under the simplified approach — an assumption for illustration, not a statistical output. Target cover is seven days.</p>
+<ul>
+<li>Reorder point = (600 × 2) + 600 = <strong>1,800 cartons</strong></li>
+<li>Stock on hand today = <strong>1,200 cartons</strong></li>
+<li>Days of supply today = 1,200 ÷ 600 = <strong>2.0 days</strong></li>
+<li>Order-up-to level = 7 × 600 = <strong>4,200 cartons</strong></li>
+<li>Replenishment need = 4,200 − 1,200 = <strong>3,000 cartons</strong> (assuming nothing in transit)</li>
+</ul>
+<p>Read the situation, not just the arithmetic. Area A holds two days of stock and replenishment takes two days. Even if the decision is taken this morning, the new stock arrives as the shelf reaches the safety buffer — and any delay, demand spike, or promotion turns that into a stockout. Area A crossed its reorder point when stock fell below 1,800 cartons, roughly a day ago. The shelf did not become a problem today; the decision became late yesterday.</p>
+<p>That is what the reorder point is for. It converts &quot;who feels short of stock?&quot; into a short exception list: which SKU-area combinations are below reorder point, how many days remain before stockout, and what quantity restores target cover. Reviewed every cycle, replenishment stops being an emergency and becomes routine.</p>
+<h2>6. Where demand and replenishment usually break</h2>
+<p>Five failure patterns account for most of the damage:</p>
+<ol>
+<li><strong>Averaging over stockout days.</strong> Zero-sales days caused by empty shelves drag average daily sales down, lower the reorder point, and guarantee the next stockout. Flag out-of-stock days and exclude or adjust them when estimating demand.</li>
+<li><strong>Planning promotions inside the baseline.</strong> Promo uplift folded into average daily sales over-stocks normal weeks and still fails the promotion week. Plan uplift separately, as a named assumption.</li>
+<li><strong>Lead time that stops at the truck.</strong> If receiving and put-away take a day, that day belongs in lead time. A reorder point built on transport time alone triggers one day late, every cycle.</li>
+<li><strong>Bias nobody corrects.</strong> A forecast 10% light for four straight weeks is not bad luck; it is a setting. Measure bias by SKU-area and adjust the baseline openly.</li>
+<li><strong>Reviewing too rarely.</strong> Fast movers can cross from comfortable to critical inside a weekly cycle. Match review frequency to sales velocity and lead time, not to meeting convenience.</li>
+</ol>
+<p>None of these need new software to fix. They need clean demand history, two honest forecast measures, a reorder point per SKU-area, and a review rhythm that happens before the shelf empties — not after.</p>
+<h2>Key Insights</h2>
+<ol>
+<li><strong>Sales history is not demand.</strong> Out-of-stock days, promotions, and one-off bulk orders must be separated from the baseline before history becomes a forecast.</li>
+<li><strong>Keep baseline and promotional uplift apart.</strong> Baseline is what replenishment protects every cycle; uplift is a named, reviewable assumption.</li>
+<li><strong>Measure accuracy and bias separately, by SKU and area.</strong> Accuracy improves the method; bias corrects the direction — and persistent bias creates overstock and stockout at the same time.</li>
+<li><strong>The reorder point is a timing decision.</strong> Average daily sales × lead time + safety stock tells you when a supply decision is already late.</li>
+<li><strong>State the safety stock assumption.</strong> Days of cover is a management choice; the statistical method prices variability and service level. Never present one as the other.</li>
+<li><strong>Lead time ends at sellable stock.</strong> Packaging queue, transport, receiving, and put-away all count — not just the truck.</li>
+<li><strong>Subtract stock in transit, every time.</strong> It is the simplest protection against double rescue and artificial excess.</li>
+</ol>
+<h2>30-Day Action Plan</h2>
+<table>
+<tr><th>Week</th><th>Action</th><th>Owner</th><th>Target</th></tr>
+<tr><td>Week 1</td><td>Clean demand history for top SKUs: flag out-of-stock days, promotion weeks, and one-off bulk orders; split baseline demand from promotional uplift</td><td>Sales Planning / Business Analyst</td><td>Baseline average daily sales by SKU-area that planners can defend</td></tr>
+<tr><td>Week 2</td><td>Start measuring forecast accuracy and bias by SKU-area; correct persistent bias in the baseline and record the reason</td><td>Sales Planning</td><td>Accuracy and bias reported every cycle; no SKU-area biased the same direction four weeks running without an adjustment</td></tr>
+<tr><td>Week 3</td><td>Set lead time (decision to sellable stock), safety stock method and assumption, target days of supply, and reorder point per SKU-area; publish the below-reorder-point exception list</td><td>Business Analyst + Warehouse/Logistics</td><td>Every fast mover has a reorder point; exceptions reviewed daily, long tail weekly</td></tr>
+<tr><td>Week 4</td><td>Run the full replenishment cycle from the exception list: need calculated to order-up-to level, minus on hand and in transit; review stockouts and excess against the decisions taken</td><td>Sales Planning + Operations</td><td>No stockout that crossed its reorder point unnoticed; replenishment decisions traceable to numbers</td></tr>
+</table>
+<h2>Closing</h2>
+<p>Demand planning and replenishment are where the supply chain is won quietly. Get the demand number honest — baseline separated from promotion, accuracy and bias measured — and the reorder point turns replenishment into a routine exception list instead of a weekly emergency.</p>
+<p>But a correct replenishment decision only creates stock. It does not yet decide what can be promised to sales, or which area receives scarce cartons first. That is Part 2: inventory control and available-to-promise — knowing what can actually be promised.</p>
+
+<p><em>All figures in this article are clearly labelled dummy data, shown to demonstrate the method — replace them with your own SKU, area, lead time, and stock numbers before making a replenishment decision.</em></p>
+<p>Related reading: build the forecast behind the baseline with the <a href="forecasting-excel-power-query.html">Excel Forecasting Template with Power Query</a>, and see how shelf space should follow sales in the <a href="planogram-excel-template.html">Planogram Excel Template</a>.</p>
+<div class="callout" style="text-align:center;padding:28px 22px">
+<h3 style="margin:0 0 8px">Download the free full version</h3>
+<p style="margin-bottom:18px">The complete demand planning and replenishment workbook — cleaned baseline demand, forecast accuracy and bias, safety stock, reorder point, order-up-to level, and the below-reorder-point exception list, with dummy data. Full version, free, every formula editable.</p>
+<a class="btn btn-gold" href="demand-planning-replenishment-excel-template-free-full.xlsx" download>Download Free Full Version (.xlsx)</a>
+</div>
+<div class="cta-box">
+<h3>Want replenishment decided before the shelf empties?</h3>
+<p>I help FMCG, retail, and distribution owners turn sales data into honest demand plans, healthier inventory, and replenishment routines that protect availability every cycle — project-based, delivered remotely. Start with a free 30-minute audit.</p>
+<a class="btn btn-gold" href="https://wa.me/628999054173?text=Hi%20Yayan%2C%20I%20read%20your%20demand%20planning%20and%20replenishment%20article%20and%20would%20like%20a%20free%2030-minute%20audit.">Book a free 30-min audit</a>
+<a class="btn btn-ghost" href="mailto:yayan.m@gmail.com">Email me</a>
+</div>
+
+</article>
+<section class="share-box"><h3>Found this useful? Share it</h3><p>Send it to a distributor whose shelf empties before anyone notices.</p>
+<div class="share-btns">
+<a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Fdemand-planning-replenishment-excel-template.html" target="_blank" rel="noopener">in&nbsp; Share on LinkedIn</a>
+<a class="share-btn whatsapp" href="https://wa.me/?text=Demand%20Planning%20and%20Replenishment%20Excel%20Template%3A%20Forecast%20Bias%2C%20Safety%20Stock%20and%20Reorder%20Point%20for%20FMCG%20Distributors%20%E2%80%94%20https%3A//ymulyana.github.io/articles/demand-planning-replenishment-excel-template.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a class="share-btn x" href="https://twitter.com/intent/tweet?text=Demand%20Planning%20and%20Replenishment%20Excel%20Template%3A%20Forecast%20Bias%2C%20Safety%20Stock%20and%20Reorder%20Point%20for%20FMCG%20Distributors&amp;url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Fdemand-planning-replenishment-excel-template.html" target="_blank" rel="noopener">𝕏&nbsp; Share on X</a>
+</div></section>
+<section class="related" id="relatedArticles" hidden aria-label="Related articles"><div class="eyebrow">Keep reading</div><h2>Related articles</h2><div class="cards" id="relatedList"></div></section>
+</div></main>
+<footer><div class="wrap">Yayan Mulyana — Data Analyst &amp; Sales Planning · WhatsApp +62 899-9054-173 · yayan.m@gmail.com<br>Project-based services, remote worldwide.</div></footer>
+<script src="articles-data.js"></script>
+<script>
+(function(){
+  var CURRENT_URL='articles/demand-planning-replenishment-excel-template.html';
+  var CURRENT_TAGS=['Supply Chain','Distribution','FMCG','Excel','Demand Planning'];
+  var box=document.getElementById('relatedArticles'),list=document.getElementById('relatedList');
+  if(!box||!list||!window.ARTICLES)return;
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function relUrl(u){return u.indexOf('articles/')===0?u.slice('articles/'.length):u}
+  function fmtDate(d){var dt=new Date(d+'T00:00:00');return isNaN(dt)?d:dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+  var current=null;
+  window.ARTICLES.forEach(function(a){if(a.url===CURRENT_URL)current=a});
+  if(!current)current={url:CURRENT_URL,tags:CURRENT_TAGS};
+  var myTags=(current.tags||[]).map(function(t){return t.toLowerCase()});
+  var related=window.ARTICLES.filter(function(a){
+    if(a.url===CURRENT_URL)return false;
+    return (a.tags||[]).some(function(t){return myTags.indexOf(t.toLowerCase())>-1});
+  }).map(function(a){
+    var shared=(a.tags||[]).filter(function(t){return myTags.indexOf(t.toLowerCase())>-1}).length;
+    return {a:a,shared:shared};
+  }).sort(function(x,y){return y.shared-x.shared||y.a.date.localeCompare(x.a.date)})
+    .slice(0,3).map(function(x){return x.a});
+  if(!related.length)return;
+  list.innerHTML=related.map(function(a){
+    var chips='<div class="atag-chips">'+(a.tags||[]).map(function(t){
+      return '<a class="atag-chip" href="./?tag='+encodeURIComponent(t)+'" title="See articles tagged '+esc(t)+'">'+esc(t)+'</a>';
+    }).join('')+'</div>';
+    var cover=a.image?'<img src="..'+esc(a.image)+'" alt="'+esc(a.title)+'" style="width:100%;height:120px;object-fit:cover;display:block">':'<div class="rcover '+esc(a.coverClass||'a1')+'">'+esc(a.cover||'✎')+'</div>';
+    return '<article class="rcard">'
+      +'<a href="'+esc(relUrl(a.url))+'" style="text-decoration:none;color:inherit;display:block" aria-label="'+esc(a.title)+'">'+cover+'</a>'
+      +'<div class="rbody">'+chips
+      +'<h3><a href="'+esc(relUrl(a.url))+'">'+esc(a.title)+'</a></h3><p>'+esc(a.description)+'</p>'
+      +'<p class="date">'+esc(fmtDate(a.date))+'</p>'
+      +'<p style="margin-top:10px"><a href="'+esc(relUrl(a.url))+'" style="color:var(--blue);font-weight:700;text-decoration:none">Read the article →</a></p></div></article>';
+  }).join('');
+  box.hidden=false;
+})();
+</script>
+<!-- back to top -->
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var btn=document.getElementById('backToTop');
+  if(!btn)return;
+  function toggle(){btn.classList.toggle('show',window.scrollY>400)}
+  window.addEventListener('scroll',toggle,{passive:true});
+  toggle();
+  btn.addEventListener('click',function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
+})();
+</script>
+</body></html>
