@@ -4,7 +4,7 @@
    tags (array), cover (short label), coverClass (a1/a2/a3). */
 window.ARTICLES = [
   {
-    title: "Supply Chain Delivery Planner: From Store Stock to the Right Truck at the Right Time",
+    title: "Supply Chain Delivery Planner Excel Template: Days of Supply, Load Planning & Route Cost",
     description: "Plan deliveries in Excel: days of supply, fast/slow movers, replacement orders, warehouse replenishment, box-truck load planning, route arrival times and delivery cost — plus a free dummy demo.",
     url: "articles/supply-chain-delivery-planner.html",
     date: "2026-12-20",
@@ -13,7 +13,7 @@ window.ARTICLES = [
     coverClass: "a3"
   },
   {
-    title: "Many Sales Visits, Flat Revenue: Turn Activity Data into a Revenue Diagnosis",
+    title: "Sales Force Effectiveness (SFE) Scorecard Excel Template: Why Visits Rise but Revenue Stays Flat",
     description: "When sales visits rise but revenue stays flat, build a visit-to-order funnel, find where orders leak, score sales force effectiveness to incentive \u2014 plus a free Excel demo.",
     url: "articles/sales-visits-flat-revenue.html",
     date: "2026-12-13",
