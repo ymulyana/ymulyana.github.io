@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNB6XG4J');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Promotion ROI Excel Template: Trade Spend, Incrementality and Cost-to-Sales by Salesman — Yayan Mulyana</title>
+<meta name="description" content="Measure whether FMCG promotions actually make money: classify trade spend, set an honest baseline, calculate incremental profit, ROI and cost-to-sales, and read two years of history by salesman — free full Excel template, dummy data.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ymulyana.github.io/articles/trade-promotion-roi-excel-template.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Trade Promotion ROI Excel Template: Trade Spend, Incrementality and Cost-to-Sales by Salesman">
+<meta property="og:description" content="Measure whether FMCG promotions actually make money: classify trade spend, set an honest baseline, calculate incremental profit, ROI and cost-to-sales, and read two years of history by salesman — free full Excel template, dummy data.">
+<meta property="og:url" content="https://ymulyana.github.io/articles/trade-promotion-roi-excel-template.html">
+<meta property="og:image" content="https://ymulyana.github.io/assets/og-trade-promotion-roi.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Trade Promotion ROI Excel Template: Trade Spend, Incrementality and Cost-to-Sales by Salesman">
+<meta name="twitter:description" content="Measure whether FMCG promotions actually make money: classify trade spend, set an honest baseline, calculate incremental profit, ROI and cost-to-sales, and read two years of history by salesman — free full Excel template, dummy data.">
+<meta name="twitter:image" content="https://ymulyana.github.io/assets/og-trade-promotion-roi.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Trade Promotion ROI Excel Template: Trade Spend, Incrementality and Cost-to-Sales by Salesman", "author": {"@type": "Person", "name": "Yayan Mulyana", "url": "https://ymulyana.github.io/"}, "datePublished": "2026-10-23", "image": "https://ymulyana.github.io/assets/og-trade-promotion-roi.jpg", "mainEntityOfPage": "https://ymulyana.github.io/articles/trade-promotion-roi-excel-template.html"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--navy:#0a1633;--navy2:#101f47;--blue:#2563eb;--cyan:#22d3ee;--gold:#f5b544;--ink:#16213d;--muted:#5b6b8c;--bg:#f6f8fc;--line:#e3e9f4;--radius:20px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.18;color:var(--navy)}a{color:var(--blue)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;background:rgba(10,22,51,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(10,22,51,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:#dbe6ff;font-weight:600;font-size:.94rem;text-decoration:none;position:relative;padding:4px 0}
+.menu a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}.menu a.cta::after{display:none}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#17306e);color:#eaf0ff;padding:150px 0 84px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--cyan);margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);max-width:860px;margin-bottom:18px}
+.hero p{color:#c3d2f5;font-size:1.1rem;max-width:720px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600}
+main{padding:64px 0 92px}
+.article{max-width:800px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,5vw,56px);box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.article h2{font-size:1.65rem;margin:38px 0 12px}.article h3{font-size:1.25rem;margin:28px 0 10px}
+.article p{margin-bottom:16px}.article ul,.article ol{margin:0 0 18px 22px}.article li{margin-bottom:8px}
+.article code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#eef4ff;color:var(--navy);padding:2px 7px;border-radius:6px}
+pre{background:var(--navy);color:#dbeafe;border-radius:14px;padding:20px 22px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;color:inherit;padding:0;font-size:.88rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:.94rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px}
+th:first-child{border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td{border-bottom:1px solid var(--line);padding:11px 14px;vertical-align:top}
+.callout{background:#fff8ec;border:1px solid #f3ddae;border-left:5px solid var(--gold);border-radius:14px;padding:18px 22px;margin:0 0 22px}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;font-weight:700;font-size:.92rem}
+.pipeline span{background:#eef4ff;color:var(--navy);padding:8px 14px;border-radius:999px}.pipeline i{color:var(--gold);font-style:normal}
+.cta-box{background:linear-gradient(150deg,var(--navy),#17306e);color:#eaf0ff;border-radius:var(--radius);padding:36px;text-align:center;margin-top:44px}
+.cta-box h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.cta-box p{color:#b9c9ee;max-width:560px;margin:0 auto 24px}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:.3s;margin:4px}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(245,181,68,.4)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+
+.atag-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.atag-chip{display:inline-block;background:#eef4ff;color:var(--blue);border:1px solid #c9d9fb;font-size:.74rem;font-weight:700;padding:4px 11px;border-radius:999px;text-decoration:none;transition:.2s}
+.atag-chip:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.share-box{max-width:800px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;text-align:center;box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.share-box h3{font-size:1.25rem;margin-bottom:6px}
+.share-box p{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.share-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;padding:12px 22px;border-radius:999px;text-decoration:none;color:#fff;transition:.25s}
+.share-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(16,31,71,.25)}
+.share-btn.linkedin{background:#0a66c2}.share-btn.whatsapp{background:#25d366}.share-btn.x{background:#000}
+.related{max-width:1000px;margin:56px auto 0}
+.related[hidden]{display:none}
+.related .eyebrow{color:var(--blue)}
+.related h2{font-size:1.9rem;margin-bottom:24px}
+.related .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.35s}
+.rcard:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(16,31,71,.14)}
+.rcover{height:120px;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:2.2rem;color:#fff;font-weight:700}
+.a1{background:linear-gradient(135deg,#2563eb,#22d3ee)}.a2{background:linear-gradient(135deg,#7c3aed,#2563eb)}.a3{background:linear-gradient(135deg,#0f766e,#22d3ee)}
+.rbody{padding:22px}
+.rbody h3{font-size:1.12rem;margin:4px 0 8px}
+.rbody h3 a{color:var(--navy);text-decoration:none}
+.rbody p{color:var(--muted);font-size:.92rem;line-height:1.6}
+.rbody .date{margin-top:12px;font-size:.85rem;font-weight:600;color:var(--ink)}
+footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
+@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex}.burger{display:block}.hero{padding:124px 0 64px}table{font-size:.86rem}}
+
+/* back to top */
+#backToTop{position:fixed;right:29px;bottom:22px;z-index:1190;width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,181,68,.65);background:linear-gradient(135deg,var(--navy),#17306e);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(10,22,51,.32);opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s,background .25s}
+#backToTop.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#backToTop:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--blue),#17306e)}
+#backToTop:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#backToTop svg{width:22px;height:22px;display:block}
+@media(max-width:560px){#backToTop{right:22px;bottom:16px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#backToTop{transition:none}#backToTop:hover{transform:none}}
+</style>
+</head><body>
+<nav><div class="wrap nav-in"><a class="logo" href="../index.html">Yayan <span>Mulyana</span></a>
+<button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')" aria-label="Menu">☰</button>
+<div class="menu"><a href="../index.html#home">Home</a><a href="../index.html#about">About Me</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="../index.html#articles" class="active">Articles</a><a href="../index.html#contact" class="cta">Contact</a></div></div></nav>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Articles · Excel · Trade Promotion · FMCG</p>
+<h1>The Promotion Hit Target. So Why Did the Money Disappear?</h1>
+<p>Volume rose, the display was photographed, and the target was almost reached. Then finance asked what the extra volume cost. Classify trade spend, measure incrementality honestly, and read two years of promotion, sales and target history by salesman — full Excel template free to download.</p>
+<div class="meta"><span>By Yayan Mulyana</span><span>23 October 2026</span><span>Data Analyst &amp; Sales Planning</span></div>
+</div></header>
+<main><div class="wrap"><article class="article">
+<img src="../assets/og-trade-promotion-roi.jpg" alt="Trade Promotion ROI Excel Template — trade spend, incrementality and cost-to-sales by salesman" width="1200" height="630" style="width:100%;height:auto;border-radius:16px;margin:0 0 28px;display:block">
+<div style="background:linear-gradient(150deg,#0a1633,#17306e);border-radius:16px;padding:22px 24px;margin:0 0 28px;color:#eaf0ff">
+<p style="margin:0 0 4px;font-weight:800;color:#fff">🎧 Listen to the audio summary (6:23)</p>
+<p style="margin:0 0 14px;color:#b9c9ee;font-size:.94rem">A short podcast summary of this article — also on Spotify, <a href="https://open.spotify.com/show/3J1O5b87JuEIHxaZL2Rte0" target="_blank" rel="noopener" style="color:#f5b544;font-weight:700">Sales, Data &amp; Distribution</a>.</p>
+<audio controls preload="metadata" style="width:100%" src="../assets/trade-promotion-roi-audio-summary.mp3"></audio>
+</div>
+<p>A promotion can look successful in the sales meeting and still lose money in the finance review. Volume went up. The target was almost reached. The display was photographed, the discount was approved, the salesman reported a good month.</p>
+<p>Then someone asks the uncomfortable question: how much of that volume would have happened anyway, and what did the extra volume actually cost?</p>
+<p>That is the difference between sales achievement and promotion return. Achievement compares actual sales with target. Promotion ROI compares the <em>incremental</em> profit created by the promotion with the trade spend used to buy it. A team can hit 96% of target and still destroy margin — or miss target and run the most profitable promotion of the year.</p>
+<p>This article sets out a practical Trade Promotion &amp; Spend framework for FMCG distributors and brand teams: how to classify spend, plan and allocate the budget, measure incrementality honestly, and read two years of history by salesman, customer, channel and SKU before approving the next promotion.</p>
+<div class="callout"><p>All figures in the worked examples are dummy data, created to show the calculations. They are not results from a real company.</p></div>
+<h2>1. Start with classification: not every dollar of spend is the same</h2>
+<p>Most promotion reviews fail before the first formula, because every cost is dumped into one bucket called &quot;promo&quot;. A price discount, a listing fee and a salesman&#x27;s incentive behave differently, are approved by different people, and should not be judged with the same expectation.</p>
+<p>A workable trade spend classification separates at least:</p>
+<ul>
+<li><strong>Price investment</strong> — discount, rebate, cashback, buy-one-get-one cost.</li>
+<li><strong>Visibility investment</strong> — display fee, gondola end, secondary placement, point-of-sale material.</li>
+<li><strong>Listing and access fees</strong> — listing fee, assortment fee, new-outlet opening support.</li>
+<li><strong>Volume incentives</strong> — customer rebate tiers, salesman incentive tied to the promotion.</li>
+<li><strong>Execution support</strong> — sampling, promoter/SPG cost, delivery or handling support.</li>
+</ul>
+<p>Classification matters because only some spend is expected to create immediate incremental volume. A listing fee buys distribution that may pay back over many months; judging it only on the launch month makes it look like a failure. A price discount, by contrast, should pay back now or not at all.</p>
+<h2>2. Budget planning and allocation: give every salesman a spend envelope</h2>
+<p>Trade spend should be planned the way sales targets are planned: top-down envelope, bottom-up allocation, and a reconciliation that both sides sign.</p>
+<ol>
+<li>Set the national trade spend envelope as a percentage of planned sales (cost-to-sales ceiling).</li>
+<li>Allocate it by salesman area, based on sales potential, target growth and historical return — not simply last year&#x27;s spend plus inflation.</li>
+<li>Inside each area, split the envelope by customer, channel and SKU group.</li>
+<li>Keep a small unallocated reserve for competitive response, released only with approval.</li>
+</ol>
+<p>The allocation conversation changes completely when each salesman owns both a sales target <em>and</em> a spend budget. The question is no longer &quot;can I get more promo budget?&quot; but &quot;which customer and SKU will return the most incremental profit from the budget I already have?&quot;</p>
+<h2>3. The KPI set and the formulas behind it</h2>
+<p>Six calculations carry most of the decision weight:</p>
+<ul>
+<li><strong>Incremental sales</strong> = actual sales during promotion − baseline sales (what would have sold without the promotion)</li>
+<li><strong>Uplift %</strong> = incremental sales ÷ baseline sales</li>
+<li><strong>Achievement vs target</strong> = actual sales ÷ promotion target</li>
+<li><strong>Incremental gross profit</strong> = incremental units × margin per unit</li>
+<li><strong>Promotion ROI</strong> = (incremental gross profit − trade spend) ÷ trade spend</li>
+<li><strong>Cost-to-sales</strong> = trade spend ÷ sales value during the promotion</li>
+<li><strong>Break-even incremental units</strong> = trade spend ÷ margin per unit</li>
+</ul>
+<p>Break-even is the most underused number in the room. Before a promotion is approved, it states plainly: &quot;this activity must create at least X extra units, above baseline, before it earns anything.&quot; If the salesman cannot explain where those units will come from, the promotion is a hope, not a plan.</p>
+<h3>A worked dummy example</h3>
+<p>Baseline 10,000 cartons, promotion target 14,000 cartons, actual 13,500 cartons, margin $2 per carton, trade spend $4,200, selling price $10 per carton.</p>
+<ul>
+<li>Incremental sales: 13,500 − 10,000 = <strong>3,500 cartons</strong> (uplift <strong>+35.0%</strong>)</li>
+<li>Achievement vs target: 13,500 ÷ 14,000 = <strong>96.4%</strong></li>
+<li>Incremental gross profit: 3,500 × $2 = <strong>$7,000</strong></li>
+<li>Promotion ROI: ($7,000 − $4,200) ÷ $4,200 = <strong>+66.7%</strong></li>
+<li>Cost-to-sales: $4,200 ÷ $135,000 = <strong>3.1%</strong></li>
+<li>Break-even incremental: $4,200 ÷ $2 = <strong>2,100 cartons</strong> — the promotion created 3,500, so it cleared break-even with room to spare.</li>
+</ul>
+<p>Note the story the numbers tell together: the promotion <em>missed</em> its target (96.4%) and was still clearly profitable. Judged on achievement alone, it would have been reported as a shortfall.</p>
+<h2>4. Incrementality: the baseline is where honesty lives</h2>
+<p>Every ROI figure stands or falls on the baseline. Inflate the baseline and every promotion looks weak; deflate it and every promotion looks brilliant. Three practical baseline methods, in order of effort:</p>
+<ol>
+<li><strong>Pre-promotion average</strong> — average weekly sales in the 4–8 weeks before the promotion, cleaned of stock-outs and one-off bulk orders.</li>
+<li><strong>Same period last year</strong> — useful for seasonal categories, adjusted for distribution and price changes.</li>
+<li><strong>Control comparison</strong> — similar outlets or areas that did not run the promotion.</li>
+</ol>
+<p>Whichever method is chosen, write it down in the template and use it consistently. A consistent, slightly imperfect baseline beats a perfect method that changes every month — because consistency is what makes two years of history comparable.</p>
+<p>Also watch for <strong>forward buying</strong>: customers stocking up during the discount and buying nothing afterwards. A promotion that borrows next month&#x27;s volume has not created incrementality; it has only moved it. Reading the 2–4 weeks after the promotion is part of measuring the promotion.</p>
+<h2>5. Two years of history, read by salesman</h2>
+<p>One promotion is an anecdote. Two years of promotions, sales and targets — read by salesman area — is a management system. The history table needs three linked series per salesman: trade promotion spend, actual sales, and sales target, month by month for 24 months.</p>
+<p>Dummy illustration, summarised by year:</p>
+<table>
+<tr><th>Salesman area</th><th>Year</th><th>Sales</th><th>Target</th><th>Achievement</th><th>Trade spend</th><th>Cost-to-sales</th><th>Incremental gross profit</th><th>Promotion ROI</th></tr>
+<tr><td>A</td><td>2024</td><td>$120,000</td><td>$125,000</td><td>96.0%</td><td>$6,000</td><td>5.0%</td><td>$9,000</td><td>+50.0%</td></tr>
+<tr><td>B</td><td>2024</td><td>$100,000</td><td>$105,000</td><td>95.2%</td><td>$7,000</td><td>7.0%</td><td>$6,000</td><td>−14.3%</td></tr>
+<tr><td>C</td><td>2024</td><td>$80,000</td><td>$82,000</td><td>97.6%</td><td>$3,200</td><td>4.0%</td><td>$5,200</td><td>+62.5%</td></tr>
+<tr><td>A</td><td>2025</td><td>$132,000</td><td>$130,000</td><td>101.5%</td><td>$6,600</td><td>5.0%</td><td>$10,500</td><td>+59.1%</td></tr>
+<tr><td>B</td><td>2025</td><td>$108,000</td><td>$115,000</td><td>93.9%</td><td>$8,100</td><td>7.5%</td><td>$6,500</td><td>−19.8%</td></tr>
+<tr><td>C</td><td>2025</td><td>$88,000</td><td>$86,000</td><td>102.3%</td><td>$3,520</td><td>4.0%</td><td>$5,800</td><td>+64.8%</td></tr>
+</table>
+<p>Total sales grew from $300,000 to $328,000 and total achievement improved from 96.2% to 99.1%. But the salesman view tells the real story:</p>
+<ul>
+<li><strong>Salesman C</strong> spends the least (4.0% cost-to-sales), beats target, and returns the highest ROI two years running. His mechanics and customer choices are the ones to copy.</li>
+<li><strong>Salesman B</strong> spends the most (7.0%, rising to 7.5%), misses target both years, and loses money on promotion both years. More budget will not fix B&#x27;s problem; the spend itself is the problem.</li>
+<li><strong>Salesman A</strong> is stable and profitable at 5.0% cost-to-sales — a sound area that may deserve the next increment of budget before B does.</li>
+</ul>
+<p>Without the two-year, by-salesman view, B&#x27;s request for &quot;more promo support to hit target&quot; sounds reasonable. With it, the conversation becomes coaching, mechanic redesign, or budget reallocation to A and C.</p>
+<h2>6. Customer, channel, SKU and regional analysis</h2>
+<p>The same history should pivot four ways before any budget is renewed:</p>
+<ul>
+<li><strong>By customer</strong> — which accounts return incremental profit, and which absorb spend because they always ask?</li>
+<li><strong>By channel</strong> — modern trade, general trade, wholesale and e-commerce have different margin structures and different promotion mechanics; one ROI hurdle for all channels misleads.</li>
+<li><strong>By SKU</strong> — hero SKUs often need less discount depth than slow movers; promoting the wrong SKU trains customers to wait for deals.</li>
+<li><strong>By region / salesman area</strong> — the accountability view, as shown above.</li>
+</ul>
+<p>A promotion that is profitable nationally can hide one channel or one salesman area where it loses money every time. The pivot is where the reallocation decisions come from.</p>
+<h2>7. Spend leakage and governance</h2>
+<p>Leakage is spend that leaves the company without ever reaching the shelf: discounts claimed but not passed to the consumer price, display fees for displays that were never built, rebates paid on volume that would have happened anyway, duplicate claims across periods.</p>
+<p>Governance that actually works is boring and specific:</p>
+<ul>
+<li>Every promotion has one owner (the salesman), one approved budget, one mechanic, one period.</li>
+<li>Claims are matched to proof: photos of display, price checks, customer sell-out data where available.</li>
+<li>Spend is accrued in the month of the promotion, not the month the claim arrives — otherwise ROI by period is fiction.</li>
+<li>Post-promotion review within two weeks: baseline, actual, incremental, ROI, and one sentence on what will change next time.</li>
+<li>Approval limits by value, with Finance sign-off above the threshold.</li>
+</ul>
+<h2>8. Dashboard and Excel data structure</h2>
+<p>The template structure that supports all of the above, formula-driven with no macros:</p>
+<ul>
+<li><strong>README</strong> — purpose, baseline method, how to read ROI and cost-to-sales.</li>
+<li><strong>Master_Promo</strong> — one row per promotion: salesman, customer, channel, SKU, period, mechanic, spend classification.</li>
+<li><strong>History_24M</strong> — 24 months of trade promotion spend, sales history and target history by salesman.</li>
+<li><strong>Calc_ROI</strong> — baseline, incremental, uplift, achievement, incremental gross profit, ROI, cost-to-sales, break-even.</li>
+<li><strong>KPI_Summary</strong> — ROI and cost-to-sales by salesman, customer, channel, SKU and mechanic; ranking of profitable vs loss-making promotions.</li>
+<li><strong>Dashboard</strong> — spend envelope vs used, ROI trend over 24 months, salesman league table, top and bottom promotions.</li>
+</ul>
+<p>Input cells are separated from formula cells, dummy data is labelled, and every KPI can be traced back to its inputs.</p>
+<h2>9. Integration: SFE, RGM, Finance and Supply Chain</h2>
+<p>Trade promotion does not live alone:</p>
+<ul>
+<li><strong>SFE (Sales Force Effectiveness)</strong> — promotion ROI by salesman belongs in the scorecard beside call rate, coverage and achievement; otherwise salesmen are rewarded for volume bought at any cost.</li>
+<li><strong>RGM (Revenue Growth Management)</strong> — promotion depth, price-pack architecture and mix decisions need the same incrementality data.</li>
+<li><strong>Finance</strong> — accrual discipline, cost-to-sales ceiling and ROI hurdle rates are finance-owned guardrails, not sales preferences.</li>
+<li><strong>Supply Chain</strong> — a successful promotion is a demand spike; forecast uplift must reach inventory planning, or the promotion creates stock-outs instead of sales.</li>
+</ul>
+<h2>10. The 12-area roadmap</h2>
+<p>For teams building this capability step by step:</p>
+<ol>
+<li>Trade spend classification</li>
+<li>Budget planning and allocation by salesman area</li>
+<li>Promotion master data discipline</li>
+<li>Baseline and incrementality method</li>
+<li>KPI and formula standard (ROI, cost-to-sales, break-even)</li>
+<li>Two-year history: promotion, sales and target</li>
+<li>Customer profitability view</li>
+<li>Channel and SKU analysis</li>
+<li>Spend leakage control and claim governance</li>
+<li>Dashboard and monthly review rhythm</li>
+<li>Integration with SFE scorecard and incentive</li>
+<li>Integration with RGM, Finance and Supply Chain planning</li>
+</ol>
+<h2>Key Insights</h2>
+<ul>
+<li>Achievement vs target and promotion ROI answer different questions; a promotion can miss target and still make money, or hit target and lose it.</li>
+<li>Break-even incremental units should be stated before approval, not discovered after the claim arrives.</li>
+<li>Two years of promotion, sales and target history by salesman separates a budget problem from an execution problem — in the dummy data, the highest spender had the lowest achievement and negative ROI both years.</li>
+<li>Baseline consistency matters more than baseline sophistication; forward buying must be read in the weeks after the promotion.</li>
+<li>Spend classification prevents listing fees and price discounts from being judged by the same expectation.</li>
+</ul>
+<h2>30-Day Action Plan</h2>
+<ul>
+<li><strong>Days 1–7:</strong> Classify the last 12 months of trade spend into price, visibility, listing, incentive and execution buckets; assign every promotion to a salesman owner.</li>
+<li><strong>Days 8–14:</strong> Build the 24-month history by salesman — promotion spend, sales, target — and calculate cost-to-sales and achievement per area.</li>
+<li><strong>Days 15–21:</strong> Agree one baseline method, calculate ROI for the top 20 promotions by spend, and identify loss-making mechanics and customers.</li>
+<li><strong>Days 22–30:</strong> Set next quarter&#x27;s spend envelope and allocation by salesman area, add break-even to the approval form, and schedule the first post-promotion review.</li>
+</ul>
+<h2>Closing</h2>
+<p>Promotions will always be part of FMCG. The question is whether they are investments with a measured return or a tax the company pays for volume it might have received anyway. Two years of honest history, read by salesman, is usually enough to tell the difference — and to move budget from the promotions that only look busy to the ones that actually make money.</p>
+<p><em>All figures in this article are clearly labelled dummy data, shown to demonstrate the method — replace them with your own promotion, sales and target history before approving real trade spend.</em></p>
+<p>Related reading: put promotion return beside field execution in the <a href="sales-visits-flat-revenue.html">Sales Force Effectiveness (SFE) Scorecard Excel Template</a>, and set the targets those promotions must support with the <a href="sales-target-breakdown-excel-template.html">Sales Target Breakdown Excel Template</a>.</p>
+<div class="callout" style="text-align:center;padding:28px 22px">
+<h3 style="margin:0 0 8px">Download the free full version</h3>
+<p style="margin-bottom:18px">The complete Trade Promotion ROI workbook — README, Master_Promo, History_24M with two years of promotion spend, sales and target history by salesman, Calc_ROI, KPI_Summary and Dashboard, with dummy data. Full version, free, every formula editable, no VBA.</p>
+<a class="btn btn-gold" href="trade-promotion-roi-excel-template-free-full.xlsx" download>Download Free Full Version (.xlsx)</a>
+</div>
+<div class="cta-box">
+<h3>Want promotions judged on profit, not just volume?</h3>
+<p>I help FMCG, retail, and distribution owners turn sales, stock and promotion data into decisions — forecasting, target breakdowns, SFE scorecards and trade promotion ROI, project-based and delivered remotely. Start with a free 30-minute audit.</p>
+<a class="btn btn-gold" href="https://wa.me/628999054173?text=Hi%20Yayan%2C%20I%20read%20your%20trade%20promotion%20ROI%20article%20and%20would%20like%20a%20free%2030-minute%20audit.">Book a free 30-min audit</a>
+<a class="btn btn-ghost" href="mailto:yayan.m@gmail.com">Email me</a>
+</div>
+</article>
+<section class="share-box"><h3>Found this useful? Share it</h3><p>Send it to a sales manager who approves promotions without a break-even number.</p>
+<div class="share-btns">
+<a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Ftrade-promotion-roi-excel-template.html" target="_blank" rel="noopener">in&nbsp; Share on LinkedIn</a>
+<a class="share-btn whatsapp" href="https://wa.me/?text=Trade%20Promotion%20ROI%20Excel%20Template%3A%20Trade%20Spend%2C%20Incrementality%20and%20Cost-to-Sales%20by%20Salesman%20%E2%80%94%20https%3A//ymulyana.github.io/articles/trade-promotion-roi-excel-template.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a class="share-btn x" href="https://twitter.com/intent/tweet?text=Trade%20Promotion%20ROI%20Excel%20Template%3A%20Trade%20Spend%2C%20Incrementality%20and%20Cost-to-Sales%20by%20Salesman&amp;url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Ftrade-promotion-roi-excel-template.html" target="_blank" rel="noopener">𝕏&nbsp; Share on X</a>
+</div></section>
+<section class="related" id="relatedArticles" hidden aria-label="Related articles"><div class="eyebrow">Keep reading</div><h2>Related articles</h2><div class="cards" id="relatedList"></div></section>
+</div></main>
+<footer><div class="wrap">Yayan Mulyana — Data Analyst &amp; Sales Planning · WhatsApp +62 899-9054-173 · yayan.m@gmail.com<br>Project-based services, remote worldwide.</div></footer>
+<script src="articles-data.js"></script>
+<script>
+(function(){
+  var CURRENT_URL='articles/trade-promotion-roi-excel-template.html';
+  var CURRENT_TAGS=['Sales Planning','FMCG','Distribution','Excel','Trade Promotion'];
+  var box=document.getElementById('relatedArticles'),list=document.getElementById('relatedList');
+  if(!box||!list||!window.ARTICLES)return;
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function relUrl(u){return u.indexOf('articles/')===0?u.slice('articles/'.length):u}
+  function fmtDate(d){var dt=new Date(d+'T00:00:00');return isNaN(dt)?d:dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+  var current=null;
+  window.ARTICLES.forEach(function(a){if(a.url===CURRENT_URL)current=a});
+  if(!current)current={url:CURRENT_URL,tags:CURRENT_TAGS};
+  var myTags=(current.tags||[]).map(function(t){return t.toLowerCase()});
+  var related=window.ARTICLES.filter(function(a){
+    if(a.url===CURRENT_URL)return false;
+    return (a.tags||[]).some(function(t){return myTags.indexOf(t.toLowerCase())>-1});
+  }).map(function(a){
+    var shared=(a.tags||[]).filter(function(t){return myTags.indexOf(t.toLowerCase())>-1}).length;
+    return {a:a,shared:shared};
+  }).sort(function(x,y){return y.shared-x.shared||y.a.date.localeCompare(x.a.date)})
+    .slice(0,3).map(function(x){return x.a});
+  if(!related.length)return;
+  list.innerHTML=related.map(function(a){
+    var chips='<div class="atag-chips">'+(a.tags||[]).map(function(t){
+      return '<a class="atag-chip" href="./?tag='+encodeURIComponent(t)+'" title="See articles tagged '+esc(t)+'">'+esc(t)+'</a>';
+    }).join('')+'</div>';
+    var cover=a.image?'<img src="..'+esc(a.image)+'" alt="'+esc(a.title)+'" style="width:100%;height:120px;object-fit:cover;display:block">':'<div class="rcover '+esc(a.coverClass||'a1')+'">'+esc(a.cover||'✎')+'</div>';
+    return '<article class="rcard">'
+      +'<a href="'+esc(relUrl(a.url))+'" style="text-decoration:none;color:inherit;display:block" aria-label="'+esc(a.title)+'">'+cover+'</a>'
+      +'<div class="rbody">'+chips
+      +'<h3><a href="'+esc(relUrl(a.url))+'">'+esc(a.title)+'</a></h3><p>'+esc(a.description)+'</p>'
+      +'<p class="date">'+esc(fmtDate(a.date))+'</p>'
+      +'<p style="margin-top:10px"><a href="'+esc(relUrl(a.url))+'" style="color:var(--blue);font-weight:700;text-decoration:none">Read the article →</a></p></div></article>';
+  }).join('');
+  box.hidden=false;
+})();
+</script>
+<!-- back to top -->
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var btn=document.getElementById('backToTop');
+  if(!btn)return;
+  function toggle(){btn.classList.toggle('show',window.scrollY>400)}
+  window.addEventListener('scroll',toggle,{passive:true});
+  toggle();
+  btn.addEventListener('click',function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
+})();
+</script>
+</body></html>
