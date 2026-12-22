@@ -62,5 +62,14 @@ window.ARTICLES = [
     cover: "PG",
     coverClass: "a2",
     image: "/assets/og-planogram-excel-template.jpg"
-  }
-];
+  },
+  {
+    title: "Trade Promotion ROI Excel Template: Trade Spend, Incrementality and Cost-to-Sales by Salesman",
+    description: "Measure whether FMCG promotions actually make money: classify trade spend, set an honest baseline, calculate incremental profit, ROI and cost-to-sales, and read two years of history in Excel \u2014 plus the free full Excel template.",
+    url: "articles/trade-promotion-roi-excel-template.html",
+    date: "2026-10-23",
+    tags: ["Trade Marketing", "FMCG", "Distribution", "Excel", "Data Analytics"],
+    cover: "TP",
+    coverClass: "a3",
+    image: "/assets/og-trade-promotion-roi.jpg"
+  }];
