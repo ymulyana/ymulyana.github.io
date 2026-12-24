@@ -4,6 +4,26 @@
    tags (array), cover (short label), coverClass (a1/a2/a3), image (root-relative featured image). */
 window.ARTICLES = [
   {
+    title: "Excel Copilot Clean Data: Fix Messy Distributor Sell-Out Data Before It Breaks Your Report",
+    description: "Mixed currencies, duplicate outlets, text dates: Microsoft's clean data skill flags them and proposes fixes for your approval — what it means for distributor sell-out reporting, and where its limits are.",
+    url: "articles/excel-copilot-clean-data-distributor-sell-out.html",
+    date: "2026-12-24",
+    tags: ["Excel", "Data Analytics", "Distribution", "FMCG", "AI"],
+    cover: "CD",
+    coverClass: "a1",
+    image: "/assets/og-excel-copilot-clean-data.jpg"
+  },
+  {
+    title: "Trade Promotion ROI Excel Template: Trade Spend, Incrementality and Cost-to-Sales by Salesman",
+    description: "The promotion hit target — so why did the money disappear? Classify trade spend, set an honest baseline, calculate incremental profit, ROI and cost-to-sales, and read two years of history by salesman — plus the free full Excel template.",
+    url: "articles/trade-promotion-roi-excel-template.html",
+    date: "2026-10-23",
+    tags: ["Sales Planning", "FMCG", "Distribution", "Excel", "Trade Promotion"],
+    cover: "TP",
+    coverClass: "a3",
+    image: "/assets/og-trade-promotion-roi.jpg"
+  },
+  {
     title: "Sales Target Breakdown Excel Template: Historical Contribution and Adjustment from RSM to SKU",
     description: "The national target arrived — why does every salesman still call it unfair? Break it down by historical contribution from RSM to SKU, adjust month by month with sibling absorption, and keep every level balanced — plus the free full Excel template.",
     url: "articles/sales-target-breakdown-excel-template.html",
@@ -62,14 +82,5 @@ window.ARTICLES = [
     cover: "PG",
     coverClass: "a2",
     image: "/assets/og-planogram-excel-template.jpg"
-  },
-  {
-    title: "Trade Promotion ROI Excel Template: Trade Spend, Incrementality and Cost-to-Sales by Salesman",
-    description: "Measure whether FMCG promotions actually make money: classify trade spend, set an honest baseline, calculate incremental profit, ROI and cost-to-sales, and read two years of history in Excel \u2014 plus the free full Excel template.",
-    url: "articles/trade-promotion-roi-excel-template.html",
-    date: "2026-10-23",
-    tags: ["Trade Marketing", "FMCG", "Distribution", "Excel", "Data Analytics"],
-    cover: "TP",
-    coverClass: "a3",
-    image: "/assets/og-trade-promotion-roi.jpg"
-  }];
+  }
+];
