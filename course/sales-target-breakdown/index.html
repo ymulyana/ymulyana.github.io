@@ -25,7 +25,8 @@ nav{padding:14px 0;background:rgba(10,22,51,.97)}
 .menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}
 .burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;-webkit-appearance:none;appearance:none;flex:0 0 44px}.burger span{display:block;flex:0 0 3px;width:26px;min-width:26px;height:3px;background:#fff;border-radius:2px}
 nav{position:relative}
-@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px;z-index:50}.menu.open{display:flex!important}.burger{display:flex!important}}
+@media(max-width:1100px){.menu{gap:18px}.menu a{font-size:.88rem;white-space:nowrap}.logo{white-space:nowrap}}
+@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;align-items:flex-start;padding:22px;gap:18px;z-index:50}.menu.open{display:flex!important}.burger{display:flex!important}}
 .hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#17306e);color:#eaf0ff;padding:84px 0}
 .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--cyan);margin-bottom:14px}
 .hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);max-width:860px;margin-bottom:18px}
@@ -73,7 +74,7 @@ pre{max-width:100%;overflow-x:auto}
 <nav><div class="wrap nav-in">
 <a class="logo" href="/">Yayan <span>Mulyana</span></a>
 <button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
-<div class="menu"><a href="/">Home</a><a href="/articles/">Articles</a><a href="/course/sales-target-breakdown/" class="active" aria-current="page">Course</a><a href="/#contact">Contact</a><a class="cta" href="https://yayanova4.gumroad.com/l/egjps">Buy Full Editable</a></div>
+<div class="menu"><a href="/#home">Home</a><a href="/#about">About Me</a><a href="/#services">Services</a><a href="/#projects">Projects</a><a href="/articles/">Articles</a><a href="/course/sales-target-breakdown/" class="active" aria-current="page">Course</a><a href="/#contact">Contact</a><a class="cta" href="https://yayanova4.gumroad.com/l/egjps">Buy Full Editable</a></div>
 </div></nav>
 <header class="hero"><div class="wrap">
 <p class="eyebrow">Excel Pro Bundle — Guide + Workbook</p>
