@@ -29,7 +29,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;background:rgba(10
 .menu a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
 .menu a:hover::after,.menu a.active::after{width:100%}
 .menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}.menu a.cta::after{display:none}
-.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;-webkit-appearance:none;appearance:none}.burger span{display:block;flex:0 0 3px;width:26px;min-width:26px;height:3px;background:#fff;border-radius:2px}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;-webkit-appearance:none;appearance:none;flex:0 0 44px}.burger span{display:block;flex:0 0 3px;width:26px;min-width:26px;height:3px;background:#fff;border-radius:2px}
 .hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#17306e);color:#eaf0ff;padding:150px 0 84px}
 .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--cyan);margin-bottom:14px}
 .hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);max-width:860px;margin-bottom:18px}
@@ -82,7 +82,7 @@ td{border-bottom:1px solid var(--line);padding:11px 14px;vertical-align:top}
 .rbody p{color:var(--muted);font-size:.92rem;line-height:1.6}
 .rbody .date{margin-top:12px;font-size:.85rem;font-weight:600;color:var(--ink)}
 footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
-@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex}.burger{display:flex}.hero{padding:124px 0 64px}table{font-size:.86rem}}
+@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex!important}.burger{display:flex!important}.hero{padding:124px 0 64px}table{font-size:.86rem}}
 
 /* back to top */
 #backToTop{position:fixed;right:29px;bottom:22px;z-index:1190;width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,181,68,.65);background:linear-gradient(135deg,var(--navy),#17306e);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(10,22,51,.32);opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s,background .25s}
@@ -108,6 +108,15 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 .article-cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
 @media(max-width:640px){.hero-cta-row,.article-cta-row{flex-direction:column;align-items:stretch}.hero-cta-row .btn-pill,.article-cta-row .btn-pill{width:100%;padding:17px 24px}}
 @media(prefers-reduced-motion:reduce){.btn-pill{transition:none}.btn-pill:hover{transform:none}}
+
+/* Mobile overflow guard: wide tables/code must never expand layout viewport (burger off-screen) */
+html,body{overflow-x:clip;max-width:100%}
+img,video,audio,iframe{max-width:100%}
+table{max-width:100%}
+th,td{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+.article code,code{overflow-wrap:anywhere;word-break:break-word}
+.article,.card,main{overflow-wrap:break-word}
 </style>
 </head><body>
 <nav><div class="wrap nav-in"><a class="logo" href="../index.html">Yayan <span>Mulyana</span></a>
