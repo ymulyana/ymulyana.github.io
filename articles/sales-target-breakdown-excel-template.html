@@ -94,6 +94,22 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 #backToTop svg{width:22px;height:22px;display:block}
 @media(max-width:560px){#backToTop{right:22px;bottom:16px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){#backToTop{transition:none}#backToTop:hover{transform:none}}
+
+/* Hero + bottom CTA buttons (Coursera-like pill) */
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.btn-pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:1.02rem;line-height:1.2;padding:16px 34px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+.btn-pill:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn-pill-primary{background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(245,181,68,.35)}
+.btn-pill-primary:hover{background:#ffc65c;box-shadow:0 14px 30px rgba(245,181,68,.45);transform:translateY(-1px)}
+.btn-pill-primary:active{transform:translateY(0);box-shadow:0 6px 16px rgba(245,181,68,.35)}
+.btn-pill-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.btn-pill-secondary:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-1px)}
+.btn-pill-secondary-light{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn-pill-secondary-light:hover{background:#eef4ff;border-color:#1d4ed8;color:#1d4ed8;transform:translateY(-1px)}
+.hero-cta-note{color:#9db4e2;font-size:.88rem;margin-top:14px}
+.article-cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+@media(max-width:640px){.hero-cta-row,.article-cta-row{flex-direction:column;align-items:stretch}.hero-cta-row .btn-pill,.article-cta-row .btn-pill{width:100%;padding:17px 24px}}
+@media(prefers-reduced-motion:reduce){.btn-pill{transition:none}.btn-pill:hover{transform:none}}
 </style>
 </head><body>
 <nav><div class="wrap nav-in"><a class="logo" href="../index.html">Yayan <span>Mulyana</span></a>
@@ -102,7 +118,8 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 <header class="hero"><div class="wrap">
 <p class="eyebrow">Articles · Excel · Sales Planning · FMCG</p>
 <h1>The National Target Arrived. Why Does Every Salesman Still Call It Unfair?</h1>
-<p>A national number is easy to announce and hard to divide. Break it down by historical contribution from RSM to SKU, adjust it month by month with rules everyone can see, and keep every level balanced — full Excel template free to download.</p>
+<p>A national number is easy to announce and hard to divide. Break it down by historical contribution from RSM to SKU, adjust it month by month with rules everyone can see, and keep every level balanced — free Excel demo, with the full editable version available to buy.</p>
+<div class="hero-cta-row"><a class="btn-pill btn-pill-primary" href="https://yayanova4.gumroad.com/l/sales-target-breakdown-excel-template" target="_blank" rel="noopener">Buy Full Editable</a><a class="btn-pill btn-pill-secondary" href="sales-target-breakdown-demo-dummy.xlsx" download>Download Free Demo</a></div><p class="hero-cta-note">$24 one-time on Gumroad · free demo with dummy data, full version with every formula editable</p>
 <div class="meta"><span>By Yayan Mulyana</span><span>12 November 2026</span><span>Data Analyst &amp; Sales Planning</span></div>
 </div></header>
 <main><div class="wrap"><article class="article">
@@ -254,8 +271,7 @@ Status                                 =IF(ABS(B2114)&lt;0.01,"OK","WARNING")</c
 <div class="callout" style="text-align:center;padding:28px 22px">
 <h3 style="margin:0 0 8px">Try it yourself: free Excel demo</h3>
 <p style="margin-bottom:18px">Download the demo workbook — national target to RSM, ASM, Supervisor, Salesman, and SKU by historical contribution, monthly adjustments with sibling absorption, lock and WARNING rules, January–December plus YTD, with clearly labelled dummy data. The demo is values-only; the full version on Gumroad has every formula editable, no VBA, plus a PDF guide.</p>
-<a class="btn btn-gold" href="sales-target-breakdown-demo-dummy.xlsx" download>Download the Excel demo (.xlsx)</a>
-<a class="btn" style="background:var(--navy);color:#fff" href="https://yayanova4.gumroad.com/l/sales-target-breakdown-excel-template" target="_blank" rel="noopener">Buy Full Version — $24</a>
+<div class="article-cta-row"><a class="btn-pill btn-pill-primary" href="https://yayanova4.gumroad.com/l/sales-target-breakdown-excel-template" target="_blank" rel="noopener">Buy Full Editable</a><a class="btn-pill btn-pill-secondary-light" href="sales-target-breakdown-demo-dummy.xlsx" download>Download Free Demo</a></div>
 </div>
 <div class="cta-box">
 <h3>Want targets your sales team can explain — and accept?</h3>

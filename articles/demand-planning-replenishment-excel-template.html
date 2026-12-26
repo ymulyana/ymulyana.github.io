@@ -94,6 +94,22 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 #backToTop svg{width:22px;height:22px;display:block}
 @media(max-width:560px){#backToTop{right:22px;bottom:16px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){#backToTop{transition:none}#backToTop:hover{transform:none}}
+
+/* Hero + bottom CTA buttons (Coursera-like pill) */
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.btn-pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:1.02rem;line-height:1.2;padding:16px 34px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+.btn-pill:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn-pill-primary{background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(245,181,68,.35)}
+.btn-pill-primary:hover{background:#ffc65c;box-shadow:0 14px 30px rgba(245,181,68,.45);transform:translateY(-1px)}
+.btn-pill-primary:active{transform:translateY(0);box-shadow:0 6px 16px rgba(245,181,68,.35)}
+.btn-pill-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.btn-pill-secondary:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-1px)}
+.btn-pill-secondary-light{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn-pill-secondary-light:hover{background:#eef4ff;border-color:#1d4ed8;color:#1d4ed8;transform:translateY(-1px)}
+.hero-cta-note{color:#9db4e2;font-size:.88rem;margin-top:14px}
+.article-cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+@media(max-width:640px){.hero-cta-row,.article-cta-row{flex-direction:column;align-items:stretch}.hero-cta-row .btn-pill,.article-cta-row .btn-pill{width:100%;padding:17px 24px}}
+@media(prefers-reduced-motion:reduce){.btn-pill{transition:none}.btn-pill:hover{transform:none}}
 </style>
 </head><body>
 <nav><div class="wrap nav-in"><a class="logo" href="../index.html">Yayan <span>Mulyana</span></a>
@@ -103,6 +119,7 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 <p class="eyebrow">Articles · Excel · Supply Chain · Demand Planning</p>
 <h1>The Shelf Empties Days Before It Looks Empty: Demand Planning and Replenishment for FMCG Distributors</h1>
 <p>Clean the demand history, measure forecast accuracy and bias, then set safety stock and a reorder point per SKU-area — so replenishment is decided on Monday, before the shelf empties on Wednesday. Full Excel template free to download.</p>
+<div class="hero-cta-row"><a class="btn-pill btn-pill-primary" href="demand-planning-replenishment-excel-template-free-full.xlsx" download>Download Free Full Version</a></div><p class="hero-cta-note">Full version free · every formula editable · clearly labelled dummy data</p>
 <div class="meta"><span>By Yayan Mulyana</span><span>22 November 2026</span><span>Data Analyst &amp; Sales Planning</span></div>
 </div></header>
 <main><div class="wrap"><article class="article">
@@ -242,7 +259,7 @@ Total rounded need  =SUM(Replenishment_Calc!V5:V12)</code></pre>
 <div class="callout" style="text-align:center;padding:28px 22px">
 <h3 style="margin:0 0 8px">Download the free full version</h3>
 <p style="margin-bottom:18px">The complete demand planning and replenishment workbook — cleaned baseline demand, forecast accuracy and bias, safety stock, reorder point, order-up-to level, and the below-reorder-point exception list, with dummy data. Full version, free, every formula editable.</p>
-<a class="btn btn-gold" href="demand-planning-replenishment-excel-template-free-full.xlsx" download>Download Free Full Version (.xlsx)</a>
+<div class="article-cta-row"><a class="btn-pill btn-pill-primary" href="demand-planning-replenishment-excel-template-free-full.xlsx" download>Download Free Full Version</a></div>
 </div>
 <div class="cta-box">
 <h3>Want replenishment decided before the shelf empties?</h3>
