@@ -21,6 +21,7 @@ nav{padding:14px 0;background:rgba(10,22,51,.97)}
 .logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
 .menu{display:flex;gap:28px;align-items:center}
 .menu a{color:#dbe6ff;font-weight:600;font-size:.94rem;text-decoration:none}
+.menu a.active{color:var(--gold)}
 .menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}
 .burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;-webkit-appearance:none;appearance:none;flex:0 0 44px}.burger span{display:block;flex:0 0 3px;width:26px;min-width:26px;height:3px;background:#fff;border-radius:2px}
 nav{position:relative}
@@ -72,7 +73,7 @@ pre{max-width:100%;overflow-x:auto}
 <nav><div class="wrap nav-in">
 <a class="logo" href="/">Yayan <span>Mulyana</span></a>
 <button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
-<div class="menu"><a href="/">Home</a><a href="/articles/">Articles</a><a class="cta" href="https://yayanova4.gumroad.com/l/egjps">Buy Full Editable</a></div>
+<div class="menu"><a href="/">Home</a><a href="/articles/">Articles</a><a href="/course/sales-target-breakdown/" class="active" aria-current="page">Course</a><a href="/#contact">Contact</a><a class="cta" href="https://yayanova4.gumroad.com/l/egjps">Buy Full Editable</a></div>
 </div></nav>
 <header class="hero"><div class="wrap">
 <p class="eyebrow">Excel Pro Bundle — Guide + Workbook</p>
