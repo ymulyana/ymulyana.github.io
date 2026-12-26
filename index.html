@@ -114,6 +114,15 @@ nav.scrolled{background:rgba(10,22,51,.92);backdrop-filter:blur(12px);padding:11
 .card p{color:var(--muted);font-size:.96rem}
 .deliver{margin-top:16px;background:#eef4ff;border-radius:12px;padding:12px 14px;font-size:.9rem}
 .deliver b{color:var(--blue)}
+.pilot{margin-top:40px;background:linear-gradient(150deg,var(--navy),#17306e);color:#eaf0ff;border-radius:var(--radius);padding:38px;text-align:center;box-shadow:0 26px 50px rgba(16,31,71,.18)}
+.pilot .tag{margin-bottom:12px}
+.pilot h3{color:#fff;font-family:'Fraunces',serif;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15;margin-bottom:14px}
+.pilot p{color:#b9c9ee;max-width:760px;margin:0 auto 16px}
+.pilot .price{font-family:'Fraunces',serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:700;color:var(--gold);line-height:1;margin:18px 0 6px}
+.pilot .terms{color:#dbe6ff;font-weight:600;margin-bottom:24px}
+.pilot .btns{justify-content:center}
+.pilot .note{font-size:.88rem;color:#8fa3cc;margin:18px auto 0}
+@media(max-width:560px){.pilot{padding:28px 20px}.pilot .btns{flex-direction:column;align-items:center}.pilot .btn{width:100%;max-width:340px}}
 /* projects */
 .proj{background:var(--navy);color:#dbe6ff}
 .proj h2{color:#fff}.proj .lead{color:#a9bde8}
@@ -281,8 +290,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section id="services"><div class="wrap">
 <div class="eyebrow reveal">Services</div>
-<h2 class="reveal">Project-based services,<br>defined deliverables</h2>
-<p class="lead reveal">No open-ended retainers to start. Each engagement is a fixed-scope project with a deliverable your team keeps — then, if useful, a monthly retainer for updates and insight.</p>
+<h2 class="reveal">Start with one report.<br>Prove it on your data.</h2>
+<p class="lead reveal">I am Yayan Mulyana, Data Analyst &amp; Sales Planning. I work project by project, remotely — no open-ended retainer to start. Each engagement is a fixed-scope deliverable your team keeps.</p>
+<div class="pilot reveal">
+<span class="tag">Pilot Project</span>
+<h3>One report, built on your data —<br>target breakdown, SFE, or forecast by level to SKU</h3>
+<p>Adjust the target at any level — National to RSM, ASM, Supervisor, Salesman, Product, and SKU — and the total stays balanced all the way up. The same logic drives the SFE scorecard (each component capped at 120%, so one strong number cannot hide weak execution) and the 30-day forecast by SKU.</p>
+<div class="price">USD 500 fixed</div>
+<p class="terms">One report · 50% upfront, 50% on delivery · delivered in 1–2 weeks · one small revision included</p>
+<div class="btns">
+<a class="btn btn-gold" href="https://wa.me/628999054173?text=Hello%20Yayan%2C%20I%27d%20like%20a%20free%2030-minute%20audit%20call." target="_blank" rel="noopener">Book a free 30-min audit</a>
+<a class="btn btn-ghost" href="/course/sales-target-breakdown/">See the Pro Bundle</a>
+</div>
+<p class="note">No system change needed — I work from the Excel files you already have. The public samples use clearly labelled dummy data; your pilot is built on your actual data, and the full editable workbook is yours to keep.</p>
+</div>
 <div class="cards">
 <article class="card reveal"><div class="num">01</div><h3>Sales Forecasting &amp; Target Setting</h3><p>Demand and sales forecasting with target breakdown by region, channel (MT/GT) and distributor — built from trends, seasonality and real absorption.</p><div class="deliver"><b>Deliverable:</b> forecast model + target table, assumptions documented.</div></article>
 <article class="card reveal d1"><div class="num">02</div><h3>Power BI / Excel Dashboards</h3><p>Executive dashboards for sell-in, sell-out, regional and product performance that leadership can act on quickly.</p><div class="deliver"><b>Deliverable:</b> working dashboard + data template your team can refresh.</div></article>
@@ -294,8 +315,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="steps">
 <div class="step reveal"><b>1</b><h3>Free 30-minute audit call</h3><p>We look at your data and the decision you need to make. No pitch deck, no obligation.</p></div>
-<div class="step reveal d1"><b>2</b><h3>Fixed-scope proposal</h3><p>Deliverable, timeline and price agreed before work starts. You know exactly what you get.</p></div>
-<div class="step reveal d2"><b>3</b><h3>Remote delivery</h3><p>Files, dashboard and a walkthrough call — with optional monthly retainer for updates and insight.</p></div>
+<div class="step reveal d1"><b>2</b><h3>Fixed-scope pilot</h3><p>One report for USD 500 fixed — 50% upfront, 50% on delivery. Scope agreed in writing before work starts.</p></div>
+<div class="step reveal d2"><b>3</b><h3>Remote delivery in 1–2 weeks</h3><p>The full editable workbook, a walkthrough call, and one small revision. Expand to more reports only if the pilot earns it.</p></div>
 </div>
 </div></section>
 
@@ -383,7 +404,7 @@ var fab=document.getElementById('chatFab'),panel=document.getElementById('chatPa
 var answers={
 services:{q:'What services do you offer?',a:'I work project-based, remotely, for FMCG, retail and distribution teams. Five core services:<ul><li><b>Sales Forecasting &amp; Target Setting</b></li><li><b>Power BI / Excel Dashboards</b></li><li><b>Inventory &amp; Days-of-Supply Optimization</b></li><li><b>Trade Promotion &amp; Cost-to-Sales Analysis</b></li><li><b>AI Automation for Business</b></li></ul>Each project has a fixed scope and a deliverable your team keeps. Details are in the <a href="#services">Services section</a>.'},
 start:{q:'How do we start?',a:'Simple, in three steps:<ul><li><b>1. Free 30-minute audit call</b> — we look at your sales data and find where it leaks.</li><li><b>2. Fixed-scope proposal</b> — clear deliverable, timeline and price before any work begins.</li><li><b>3. Remote delivery</b> — I build it, your team keeps the files and the know-how.</li></ul>'},
-cost:{q:'How much does a project cost?',a:'Projects are priced per deliverable, not per hour — so you know the full cost before we start. The exact price depends on scope: data size, number of regions or channels, and how much automation you need. That is why we begin with the free 30-minute audit; afterwards you receive a fixed-scope proposal with the price in writing. No surprises.'},
+cost:{q:'How much does a project cost?',a:'Start with a pilot: one report — target breakdown, SFE, or forecast by level to SKU — for <b>USD 500 fixed</b>, 50% upfront and 50% on delivery, in 1–2 weeks. No system change needed; I work from the Excel files you already have. Larger projects are priced per deliverable after the free 30-minute audit, with the price in writing before work starts.'},
 audit:{q:'Book a free 30-min audit',a:'Great — the audit is free and takes 30 minutes. Message me on WhatsApp with a sentence about your business and your sales-data problem, and we will find a time across time zones. Prefer email? <a href="mailto:yayan.m@gmail.com?subject=Free%2030-min%20audit">yayan.m@gmail.com</a> works too.'}
 };
 function addMsg(html,who){var d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
