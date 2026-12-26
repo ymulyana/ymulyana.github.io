@@ -37,10 +37,25 @@ main{padding:64px 0 92px}
 .module b{color:var(--navy)}
 .module .num{font-family:'JetBrains Mono',monospace;color:var(--blue);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
 .price{font-family:'Fraunces',serif;font-size:2.6rem;color:var(--navy)}
-.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;padding:14px 30px;border-radius:999px;text-decoration:none;margin-top:10px}
+/* Coursera-style pill CTAs: clear primary / secondary hierarchy */
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:1.02rem;line-height:1.2;padding:16px 34px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn-primary{background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(245,181,68,.35)}
+.btn-primary:hover{background:#ffc65c;box-shadow:0 14px 30px rgba(245,181,68,.45);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0);box-shadow:0 6px 16px rgba(245,181,68,.35)}
+.btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.btn-secondary:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-1px)}
+.card .btn-secondary{color:var(--blue);border-color:var(--blue)}
+.card .btn-secondary:hover{background:#eef4ff;border-color:#1d4ed8;color:#1d4ed8}
+.hero-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-price .amount{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:700;color:#fff}
+.hero-price .per{color:#c3d2f5;font-size:.95rem;font-weight:600}
+.cta-note{color:#9db4e2;font-size:.88rem;margin-top:14px}
+.card .cta-note{color:var(--muted)}
 .note{color:var(--muted);font-size:.92rem}
 footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
-@media(max-width:640px){.menu a:not(.cta){display:none}}
+@media(max-width:640px){.menu a:not(.cta){display:none}.cta-row{flex-direction:column;align-items:stretch}.btn{width:100%;padding:17px 24px}}
 </style></head>
 <body>
 <div class="mockbar">MOCKUP / DRAFT — course page preview, not a final product listing yet</div>
@@ -52,6 +67,12 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 <p class="eyebrow">Excel Course — Mockup</p>
 <h1>Sales Target Breakdown by Level to SKU</h1>
 <p>Adjust at any level — National to SKU — and the totals stay balanced all the way up. Built from 15+ years of FMCG distribution practice, not from generic Excel tutorials.</p>
+<div class="hero-price"><span class="amount">USD 49</span><span class="per">one-time · full editable Excel + PDF guide</span></div>
+<div class="cta-row">
+<a class="btn btn-primary" href="https://yayanova4.gumroad.com/l/sales-target-breakdown-excel-template">Buy Full Version</a>
+<a class="btn btn-secondary" href="/articles/sales-target-breakdown-demo-dummy.xlsx" download>Download Free Demo</a>
+</div>
+<p class="cta-note">Instant download via Gumroad. The free demo is values-only — it proves the SKU adjustment works; the full version does the work.</p>
 <div class="meta"><span>8 modules</span><span>Full editable Excel</span><span>Dummy data included</span><span>English</span></div>
 </div></header>
 <main><div class="wrap">
@@ -90,7 +111,10 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 <h2>Price</h2>
 <p class="price">USD 49</p>
 <p class="note">Mockup price for the full course bundle. The current live product on Gumroad is the Sales Target Breakdown Excel template; the course bundle will replace this link when it launches.</p>
-<a class="btn" href="https://yayanova4.gumroad.com/l/sales-target-breakdown-excel-template">Buy on Gumroad — Sales Target Breakdown template</a>
+<div class="cta-row">
+<a class="btn btn-primary" href="https://yayanova4.gumroad.com/l/sales-target-breakdown-excel-template">Buy Full Version — USD 49</a>
+<a class="btn btn-secondary" href="/articles/sales-target-breakdown-demo-dummy.xlsx" download>Download Free Demo</a>
+</div>
 </section>
 <section class="card">
 <h2>FAQ</h2>
@@ -102,6 +126,16 @@ footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-si
 <p>Everything ships with dummy data. You paste in your own history locally; nothing is uploaded anywhere.</p>
 <h3>Is this the final course?</h3>
 <p>Not yet — this page is a mockup. The template is live on Gumroad today; video lessons and the course bundle follow.</p>
+</section>
+<section class="card">
+<h2>Ready to set targets that stay balanced?</h2>
+<p class="price">USD 49</p>
+<p class="note">One-time payment. Full editable Excel workbook, PDF guide, and dummy practice case. Mockup price — the current live Gumroad product is the Sales Target Breakdown Excel template.</p>
+<div class="cta-row">
+<a class="btn btn-primary" href="https://yayanova4.gumroad.com/l/sales-target-breakdown-excel-template">Buy Full Version</a>
+<a class="btn btn-secondary" href="/articles/sales-target-breakdown-demo-dummy.xlsx" download>Download Free Demo</a>
+</div>
+<p class="cta-note">Not sure yet? Start with the free values-only demo, then upgrade when you need the live formulas.</p>
 </section>
 </div></main>
 <footer>© Yayan Mulyana — Data Analyst &amp; Sales Planning · Mockup course page · Dummy data only</footer>
