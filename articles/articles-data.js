@@ -4,6 +4,16 @@
    tags (array), cover (short label), coverClass (a1/a2/a3), image (root-relative featured image). */
 window.ARTICLES = [
   {
+    title: "Excel ENTITY and Dot Functions: One Cell Holds One Store or SKU Record",
+    description: "One cell holds a whole store or SKU record \u2014 region, channel, supplier and price behind the name. What ENTITY and dot functions mean for master data and lookup tables, and why they are still Insider Beta.",
+    url: "articles/excel-entity-dot-functions-store-sku-master-data.html",
+    date: "2026-12-28",
+    tags: ["Excel", "Data Analytics", "Distribution", "FMCG", "Master Data"],
+    cover: "EN",
+    coverClass: "a2",
+    image: "/assets/og-excel-entity-dot-functions.jpg"
+  },
+  {
     title: "Excel Copilot Clean Data: Fix Messy Distributor Sell-Out Data Before It Breaks Your Report",
     description: "Mixed currencies, duplicate outlets, text dates: Microsoft's clean data skill flags them and proposes fixes for your approval — what it means for distributor sell-out reporting, and where its limits are.",
     url: "articles/excel-copilot-clean-data-distributor-sell-out.html",
