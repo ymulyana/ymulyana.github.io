@@ -92,21 +92,15 @@ nav.scrolled{background:rgba(10,22,51,.92);backdrop-filter:blur(12px);padding:11
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-/* selected experience */
+/* industry experience */
 #experience{padding:72px 0 8px}
-.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
-.exp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.35s}
-.exp-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(16,31,71,.12)}
-.exp-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.exp-years{background:#eef4ff;color:var(--blue);font-weight:800;font-size:.85rem;padding:4px 13px;border-radius:999px}
-.exp-industry{color:var(--muted);font-weight:700;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
-.exp-card h3{font-size:1.3rem;margin-bottom:2px}
-.exp-role{color:var(--ink);font-weight:500;margin-bottom:14px}
-.exp-scope{color:var(--blue);font-weight:700;font-size:.95rem}
-.exp-earlier{margin-top:18px;background:#eaf1fe;border:1px solid #d7e5fc;border-radius:var(--radius);padding:22px 26px}
-.exp-earlier b{color:var(--blue)}
-.exp-note{color:var(--muted);font-size:.92rem;margin-top:18px;max-width:860px}
-@media(max-width:860px){.exp-grid{grid-template-columns:1fr}#experience{padding:56px 0 0}}
+.industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.industry-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.35s}
+.industry-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(16,31,71,.12)}
+.industry-card h3{font-size:1.18rem;margin-bottom:8px}
+.industry-card h3 i{color:var(--blue);font-style:normal;margin-right:8px}
+.industry-card p{color:var(--muted);font-size:.96rem}
+@media(max-width:860px){.industry-grid{grid-template-columns:1fr}#experience{padding:56px 0 0}}
 /* about */
 .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;margin-top:36px}
 .pillars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
@@ -273,16 +267,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></div>
 
 <section id="experience"><div class="wrap">
-<div class="eyebrow reveal">Selected Experience</div>
-<p class="lead reveal">Selected employment history most relevant to forecasting, target setting and sales performance. Company names in text only — no logos.</p>
-<div class="exp-grid">
-<article class="exp-card reveal"><div class="exp-meta"><span class="exp-years">2025 – 2026</span><span class="exp-industry">Consumer Goods &amp; Distribution</span></div><h3>Musim Mas Group</h3><p class="exp-role">Data Analyst and Sales Planning Manager</p><p class="exp-scope">Forecasting • target breakdown • sales planning</p></article>
-<article class="exp-card reveal d1"><div class="exp-meta"><span class="exp-years">2023 – 2025</span><span class="exp-industry">Retail &amp; Modern Trade</span></div><h3>MAP Aktif Adiperkasa</h3><p class="exp-role">Senior Data Analyst Manager</p><p class="exp-scope">Retail sales analytics • performance reporting</p></article>
-<article class="exp-card reveal"><div class="exp-meta"><span class="exp-years">2020 – 2023</span><span class="exp-industry">Agriculture &amp; Seed</span></div><h3>East-West Seed Indonesia</h3><p class="exp-role">Senior Demand / Sales Data Analyst</p><p class="exp-scope">Demand planning • sales data analysis</p></article>
-<article class="exp-card reveal d1"><div class="exp-meta"><span class="exp-years">2018 – 2020</span><span class="exp-industry">Food &amp; Beverage</span></div><h3>The Arnott's Group</h3><p class="exp-role">SFE and Business Analyst Manager</p><p class="exp-scope">Sales force effectiveness • business analysis</p></article>
+<div class="eyebrow reveal">Industry Experience</div>
+<h2 class="reveal">Experience across commercial industries</h2>
+<p class="lead reveal">15+ years working with sales, distribution and commercial data across consumer-facing industries — described by industry and function, without company logos.</p>
+<div class="industry-grid">
+<article class="industry-card reveal"><h3><i>◆</i>FMCG &amp; Consumer Goods</h3><p>Forecasting, target setting, trade promotion</p></article>
+<article class="industry-card reveal d1"><h3><i>◆</i>Retail &amp; Modern Trade</h3><p>Category, planogram and store performance</p></article>
+<article class="industry-card reveal d2"><h3><i>◆</i>Distribution</h3><p>Route to market, distributor performance, DOS</p></article>
+<article class="industry-card reveal"><h3><i>◆</i>Food &amp; Beverage</h3><p>Sales planning and field execution</p></article>
+<article class="industry-card reveal d1"><h3><i>◆</i>Consumer Healthcare</h3><p>Market analysis and business intelligence</p></article>
+<article class="industry-card reveal d2"><h3><i>◆</i>Agriculture &amp; Seed</h3><p>Demand planning and machine-learning forecasts</p></article>
 </div>
-<div class="exp-earlier reveal"><b>Earlier roles:</b> Anugerah Pharmindo Lestari (2013–2018) • Roche Diagnostics (2012–2013) • Wyeth / Pfizer Nutrition (2010–2012) • Johnson &amp; Johnson Indonesia (2007–2010) — market analysis, trade marketing and category management.</div>
-<p class="exp-note reveal">Employment history only. Company names are shown for identification; no partnership, client relationship or endorsement is implied.</p>
 </div></section>
 
 <section id="about"><div class="wrap">
