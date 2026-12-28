@@ -4,6 +4,16 @@
    tags (array), cover (short label), coverClass (a1/a2/a3), image (root-relative featured image). */
 window.ARTICLES = [
   {
+    title: "Inventory Days of Supply: How to Read Distributor Stock Before It Becomes Dead Stock",
+    description: "Calculate Days of Supply from distributor stock and sell-out, spot fast, slow, and dead stock by SKU, and turn the number into replenishment and sales actions.",
+    url: "articles/inventory-days-of-supply-distributor-stock.html",
+    date: "2026-12-28",
+    tags: ["Inventory", "Days of Supply", "Distribution", "Supply Chain", "Excel"],
+    cover: "DOS",
+    coverClass: "a3",
+    image: "/assets/og-inventory-days-of-supply.jpg"
+  },
+  {
     title: "Excel ENTITY and Dot Functions: One Cell Holds One Store or SKU Record",
     description: "One cell holds a whole store or SKU record \u2014 region, channel, supplier and price behind the name. What ENTITY and dot functions mean for master data and lookup tables, and why they are still Insider Beta.",
     url: "articles/excel-entity-dot-functions-store-sku-master-data.html",
