@@ -4,6 +4,16 @@
    tags (array), cover (short label), coverClass (a1/a2/a3), image (root-relative featured image). */
 window.ARTICLES = [
   {
+    title: "Excel Copilot Change History: Who Changed the Sales Target — and How to Undo Only That Edit",
+    description: "Ask who changed a sales target or forecast assumption, separate human edits from AI edits, and undo only the edit you reject — what Microsoft announced, and where the audit trail stops.",
+    url: "articles/excel-copilot-change-history-sales-target-audit.html",
+    date: "2026-12-29",
+    tags: ["Excel", "Data Analytics", "Distribution", "FMCG", "AI"],
+    cover: "CH",
+    coverClass: "a3",
+    image: "/assets/og-excel-copilot-change-history.jpg"
+  },
+  {
     title: "Inventory Days of Supply: How to Read Distributor Stock Before It Becomes Dead Stock",
     description: "Calculate Days of Supply from distributor stock and sell-out, spot fast, slow, and dead stock by SKU, and turn the number into replenishment and sales actions.",
     url: "articles/inventory-days-of-supply-distributor-stock.html",

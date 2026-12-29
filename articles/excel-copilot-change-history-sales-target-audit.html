@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KNB6XG4J');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Copilot Change History: Who Changed the Sales Target — and How to Undo Only That Edit — Yayan Mulyana</title>
+<meta name="description" content="Excel Copilot change history lets you ask who changed a sales target or forecast assumption, separate human edits from AI edits, and undo only the edit you do not want. What Microsoft announced, and where the audit trail stops.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ymulyana.github.io/articles/excel-copilot-change-history-sales-target-audit.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel Copilot Change History: Who Changed the Sales Target — and How to Undo Only That Edit">
+<meta property="og:description" content="Excel Copilot change history lets you ask who changed a sales target or forecast assumption, separate human edits from AI edits, and undo only the edit you do not want. What Microsoft announced, and where the audit trail stops.">
+<meta property="og:url" content="https://ymulyana.github.io/articles/excel-copilot-change-history-sales-target-audit.html">
+<meta property="og:image" content="https://ymulyana.github.io/assets/og-excel-copilot-change-history.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Excel Copilot Change History: Who Changed the Sales Target — and How to Undo Only That Edit">
+<meta name="twitter:description" content="Excel Copilot change history lets you ask who changed a sales target or forecast assumption, separate human edits from AI edits, and undo only the edit you do not want. What Microsoft announced, and where the audit trail stops.">
+<meta name="twitter:image" content="https://ymulyana.github.io/assets/og-excel-copilot-change-history.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Excel Copilot Change History: Who Changed the Sales Target — and How to Undo Only That Edit","author":{"@type":"Person","name":"Yayan Mulyana","url":"https://ymulyana.github.io/"},"datePublished":"2026-12-29","mainEntityOfPage":"https://ymulyana.github.io/articles/excel-copilot-change-history-sales-target-audit.html"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--navy:#0a1633;--navy2:#101f47;--blue:#2563eb;--cyan:#22d3ee;--gold:#f5b544;--ink:#16213d;--muted:#5b6b8c;--bg:#f6f8fc;--line:#e3e9f4;--radius:20px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.18;color:var(--navy)}a{color:var(--blue)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;background:rgba(10,22,51,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(10,22,51,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:#dbe6ff;font-weight:600;font-size:.94rem;text-decoration:none;position:relative;padding:4px 0}
+.menu a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}.menu a.cta::after{display:none}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;-webkit-appearance:none;appearance:none;flex:0 0 44px}.burger span{display:block;flex:0 0 3px;width:26px;min-width:26px;height:3px;background:#fff;border-radius:2px}
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#17306e);color:#eaf0ff;padding:150px 0 84px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--cyan);margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);max-width:860px;margin-bottom:18px}
+.hero p{color:#c3d2f5;font-size:1.1rem;max-width:720px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600}
+main{padding:64px 0 92px}
+.article{max-width:800px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,5vw,56px);box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.article h2{font-size:1.65rem;margin:38px 0 12px}.article h3{font-size:1.25rem;margin:28px 0 10px}
+.article p{margin-bottom:16px}.article ul,.article ol{margin:0 0 18px 22px}.article li{margin-bottom:8px}
+.article code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#eef4ff;color:var(--navy);padding:2px 7px;border-radius:6px}
+pre{background:var(--navy);color:#dbeafe;border-radius:14px;padding:20px 22px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;color:inherit;padding:0;font-size:.88rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:.94rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px}
+th:first-child{border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td{border-bottom:1px solid var(--line);padding:11px 14px;vertical-align:top}
+.callout{background:#fff8ec;border:1px solid #f3ddae;border-left:5px solid var(--gold);border-radius:14px;padding:18px 22px;margin:0 0 22px}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;font-weight:700;font-size:.92rem}
+.pipeline span{background:#eef4ff;color:var(--navy);padding:8px 14px;border-radius:999px}.pipeline i{color:var(--gold);font-style:normal}
+.cta-box{background:linear-gradient(150deg,var(--navy),#17306e);color:#eaf0ff;border-radius:var(--radius);padding:36px;text-align:center;margin-top:44px}
+.cta-box h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.cta-box p{color:#b9c9ee;max-width:560px;margin:0 auto 24px}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:.3s;margin:4px}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(245,181,68,.4)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+
+.atag-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.atag-chip{display:inline-block;background:#eef4ff;color:var(--blue);border:1px solid #c9d9fb;font-size:.74rem;font-weight:700;padding:4px 11px;border-radius:999px;text-decoration:none;transition:.2s}
+.atag-chip:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.share-box{max-width:800px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;text-align:center;box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.share-box h3{font-size:1.25rem;margin-bottom:6px}
+.share-box p{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.share-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;padding:12px 22px;border-radius:999px;text-decoration:none;color:#fff;transition:.25s}
+.share-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(16,31,71,.25)}
+.share-btn.linkedin{background:#0a66c2}.share-btn.whatsapp{background:#25d366}.share-btn.x{background:#000}
+.related{max-width:1000px;margin:56px auto 0}
+.related[hidden]{display:none}
+.related .eyebrow{color:var(--blue)}
+.related h2{font-size:1.9rem;margin-bottom:24px}
+.related .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.35s}
+.rcard:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(16,31,71,.14)}
+.rcover{height:120px;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:2.2rem;color:#fff;font-weight:700}
+.a1{background:linear-gradient(135deg,#2563eb,#22d3ee)}.a2{background:linear-gradient(135deg,#7c3aed,#2563eb)}.a3{background:linear-gradient(135deg,#0f766e,#22d3ee)}
+.rbody{padding:22px}
+.rbody h3{font-size:1.12rem;margin:4px 0 8px}
+.rbody h3 a{color:var(--navy);text-decoration:none}
+.rbody p{color:var(--muted);font-size:.92rem;line-height:1.6}
+.rbody .date{margin-top:12px;font-size:.85rem;font-weight:600;color:var(--ink)}
+footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
+@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex!important}.burger{display:flex!important}.hero{padding:124px 0 64px}table{font-size:.86rem}}
+
+/* back to top */
+#backToTop{position:fixed;right:29px;bottom:22px;z-index:1190;width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,181,68,.65);background:linear-gradient(135deg,var(--navy),#17306e);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(10,22,51,.32);opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s,background .25s}
+#backToTop.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#backToTop:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--blue),#17306e)}
+#backToTop:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#backToTop svg{width:22px;height:22px;display:block}
+@media(max-width:560px){#backToTop{right:22px;bottom:16px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#backToTop{transition:none}#backToTop:hover{transform:none}}
+
+/* Hero download button */
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}.btn-pill{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.02rem;line-height:1.2;padding:16px 34px;border-radius:999px;text-decoration:none;border:2px solid transparent;transition:.18s}.btn-pill-primary{background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(245,181,68,.35)}.btn-pill-primary:hover{background:#ffc65c;transform:translateY(-1px)}.btn-pill:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}@media(max-width:640px){.hero-cta-row{flex-direction:column;align-items:stretch}.hero-cta-row .btn-pill{width:100%;padding:17px 24px}}
+
+/* Mobile overflow guard: wide tables/code must never expand layout viewport (burger off-screen) */
+html,body{overflow-x:clip;max-width:100%}
+img,video,audio,iframe{max-width:100%}
+table{max-width:100%}
+th,td{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+.article code,code{overflow-wrap:anywhere;word-break:break-word}
+.article,.card,main{overflow-wrap:break-word}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNB6XG4J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav><div class="wrap nav-in">
+<a class="logo" href="../index.html">Yayan <span>Mulyana</span></a>
+<button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="menu">
+<a href="../index.html#home">Home</a>
+<a href="../index.html#about">About Me</a>
+<a href="../index.html#services">Services</a>
+<a href="../index.html#projects">Projects</a>
+<a href="../index.html#articles" class="active">Articles</a>
+<a href="/course/sales-target-breakdown/">Course</a>
+<a href="../index.html#contact" class="cta">Contact</a>
+</div>
+</div></nav>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Articles · Excel · Data Analytics · Distribution</p>
+<h1>Excel Copilot Change History: Who Changed the Sales Target — and How to Undo Only That Edit</h1>
+<p>Microsoft&rsquo;s change history lets you ask who changed a target or forecast assumption &mdash; a person or Copilot &mdash; inspect the previous value, and undo only the edit you reject. Here is what was announced, and where the audit trail stops.</p>
+<div class="hero-cta-row"><a class="btn-pill btn-pill-primary" href="../assets/excel-copilot-change-history-audio-summary.mp3" download>Download Podcast (MP3)</a></div>
+<div class="meta"><span>By Yayan Mulyana</span><span>29 December 2026</span><span>Data Analyst &amp; Sales Planning</span></div>
+</div></header>
+<main><div class="wrap"><article class="article">
+<img src="../assets/og-excel-copilot-change-history.jpg" alt="Illustration of a change-history audit panel showing a target change, who edited it, and an undo-this-edit option" style="width:100%;border-radius:14px;margin-bottom:28px">
+
+<div style="background:linear-gradient(150deg,#0a1633,#17306e);border-radius:16px;padding:22px 24px;margin:0 0 28px;color:#eaf0ff">
+<p style="margin:0 0 4px;font-weight:800;color:#fff">🎧 Listen to the audio summary (5:29)</p>
+<p style="margin:0 0 14px;color:#b9c9ee;font-size:.94rem">A short podcast summary of this article — also on Spotify, <a href="https://open.spotify.com/show/3J1O5b87JuEIHxaZL2Rte0" target="_blank" rel="noopener" style="color:#f5b544;font-weight:700">Sales, Data &amp; Distribution</a>.</p>
+<audio controls preload="metadata" style="width:100%" src="../assets/excel-copilot-change-history-audio-summary.mp3"></audio>
+</div>
+<p>The monthly review starts in twenty minutes, and the target sheet does not match the number you approved last week. One territory target is lower. A forecast assumption &mdash; the growth rate everyone argued about &mdash; is higher. Achievement now looks better, incentive now costs more, and nobody in the room remembers agreeing to either change. Was it a colleague fixing a genuine error? Was it Copilot, asked to &ldquo;tidy up&rdquo; the workbook the night before? Or was it you, half asleep, and you have simply forgotten?</p>
+<p>That uncomfortable question &mdash; who changed what, and can I undo only that part? &mdash; is what Microsoft has been building an answer to all through the second half of 2026.</p>
+<h2>What Microsoft announced</h2>
+<p>There are three pieces, and it helps to keep them separate.</p>
+<p>First, the <strong>change history skill</strong> for Copilot in Excel. Microsoft introduced it in its August 2026 Excel update and announced on 1 September 2026 that it was generally available. The skill combines Excel&rsquo;s workbook history with Copilot&rsquo;s reasoning, so you can simply ask: summarize the important changes from the past week, highlight one teammate&rsquo;s changes, or explain what changed to break a formula. Microsoft&rsquo;s own scenarios include undoing only a person&rsquo;s Copilot-assisted changes from the past week while keeping that person&rsquo;s manual edits, and restoring a formula to its last working version.</p>
+<p>Second, Microsoft returned to the theme on 1 December 2026 in &ldquo;A more powerful Excel&rdquo;, under the heading &ldquo;Trust your collaborators, both human and AI&rdquo;: ask Copilot what changed, when, and by whom, and how those changes affected your workbook; review human and AI edits and undo specific changes without losing the work you want to keep.</p>
+<p>Third, on 16 December 2026, Microsoft added two controls in &ldquo;Your Workbook, Your Call: Review, Filter, and Undo&rdquo;. <strong>Review edits</strong> summarizes what Copilot changed in response to your latest request, lets you jump to the affected cells, ranges, and objects, and lets you undo individual changes or revert the full set &mdash; Microsoft&rsquo;s example is one request producing eleven edits, undoing two, and keeping the other nine. And <strong>Show Changes</strong>, Excel&rsquo;s detailed record of changes across the workbook, gained filters: Copilot or human user, date range, and activity type. Microsoft Support documents the fuller filter set as editor, AI assistance, activity type, sheet, range, and date.</p>
+<div class="callout"><strong>Availability, stated plainly:</strong> the change history skill is generally available according to Microsoft, and the Show Changes filters are generally available in Excel for the web and desktop. Review edits is different: available in Insiders Beta on desktop and beginning to roll out to general availability in Excel for the web, and Microsoft Support notes it is rolling out to production and may not be available for all customers. Copilot features also depend on your Microsoft 365 plan, tenant, region, and update channel. Check your own Excel before promising any of this to your team.</div>
+<h2>Three tools, three different questions</h2>
+<table>
+<tr><th>Tool</th><th>Question it answers</th><th>Undo</th></tr>
+<tr><td>Change history skill (ask Copilot)</td><td>&ldquo;What changed this week, who did it, and how did it affect the workbook?&rdquo;</td><td>Can help undo specific edits or restore a formula</td></tr>
+<tr><td>Show Changes (Review tab)</td><td>&ldquo;Show me the record: who, what, where, when &mdash; and the previous value.&rdquo;</td><td>No undo; it is the record you inspect</td></tr>
+<tr><td>Review edits (under Copilot&rsquo;s response)</td><td>&ldquo;What did Copilot just change for this request?&rdquo;</td><td>Undo this edit, or Undo all for that request</td></tr>
+</table>
+<p>The distinction matters in a sales review. The skill is for catching up. Show Changes is for evidence. Review edits is for the moment right after you ask Copilot to do something.</p>
+<h2>Why this matters for targets and forecasts</h2>
+<p>Shared sales workbooks fail in a specific way: the numbers that decide people&rsquo;s pay are also the numbers everyone can edit.</p>
+<ul>
+<li><strong>A sales target changed quietly</strong> rewrites achievement after the fact. A territory at 92% becomes a territory at 101% without selling one more case &mdash; and the incentive conversation changes with it.</li>
+<li><strong>A forecast assumption edited before a review</strong> &mdash; growth rate, price increase, distribution gain, return rate &mdash; moves the whole forecast while looking like a small cell edit. The meeting then debates a future nobody actually agreed to.</li>
+<li><strong>An SFE weighting adjusted mid-month</strong> changes who looks productive. Visits, productive calls, and numeric distribution only stay fair if the weights stay put, or change openly.</li>
+<li><strong>A discount or price cell overwritten by an AI tidy-up</strong> can flow into every margin calculation downstream before anyone notices.</li>
+</ul>
+<p>Until now, investigating any of these meant comparing file versions cell by cell, or asking around and hoping someone remembered. A history you can query in plain language &mdash; &ldquo;Who changed the values on the Forecast sheet, and what did they change?&rdquo; is Microsoft&rsquo;s own example prompt &mdash; turns that investigation into a two-minute check. The AI assistance filter answers the newer question too: which of these edits did a person make, and which did Copilot make on someone&rsquo;s behalf?</p>
+<p>That separation is the real accountability gain. &ldquo;The AI changed it&rdquo; and &ldquo;a person changed it&rdquo; lead to different conversations. One is about prompts and review habits. The other is about approval and ownership. You cannot have either conversation if the workbook cannot tell you which happened.</p>
+<h2>Selective undo is the part sales teams will actually feel</h2>
+<p>Rolling a whole file back to yesterday&rsquo;s version is a blunt instrument: it also deletes yesterday&rsquo;s good work. Selective undo is finer. Undo the two edits that moved the target, keep the nine that fixed the formatting and the broken references. Undo one person&rsquo;s Copilot-assisted changes from the past week, keep their manual corrections. Restore the one formula that broke, leave the rest of the model alone.</p>
+<p>Two honest qualifications from Microsoft Support. Review edits is specific to one request &mdash; it is not a complete history of changes by you, your collaborators, or Copilot. And not every review item can be undone; as the workbook keeps changing, undo options can become unavailable. An item can also bundle several related edits, so &ldquo;undo this edit&rdquo; sometimes undoes a small group, not a single cell. Review promptly, while the option still exists.</p>
+<h2>The honest limits</h2>
+<p>An audit trail is only as complete as what gets recorded, and Microsoft is explicit about the gaps.</p>
+<ul>
+<li>Copilot only reports changes available in the workbook&rsquo;s change history. Excel tracks supported changes for up to 365 days; edits made with an unsupported version or an untracked feature may not appear.</li>
+<li>Show Changes shows cell values and formulas, including moving, sorting, inserting, or deleting cells and ranges. Chart, shape, and other object edits, PivotTable operations, and hiding or filtering are not currently shown.</li>
+<li>Edits made in a one-time purchase or older version of Excel are not tracked and also clear the Changes pane. Uploading, saving a copy, or replacing the file can clear it too.</li>
+<li>Previous values are sometimes missing, for example when values were changed through VBA or an add-in, or by an out-of-date Excel.</li>
+<li>Copilot applies its changes before you review them. Review edits is a review step, not an approval step: if you never open the list, the changes simply stay.</li>
+</ul>
+<p>Read that list as a design brief, not a complaint. This is a strong record for co-authored workbooks edited in current Excel &mdash; and a weak one for files passed around as email attachments, edited in old versions, and re-uploaded under the same name. Which description matches your target workbook today?</p>
+<h2>A safe routine for shared sales workbooks</h2>
+<ol>
+<li><strong>Keep one shared original</strong> in a co-authoring location, edited in current Excel. Every emailed copy is a hole in the record.</li>
+<li><strong>Name an owner for the sensitive sheets</strong> &mdash; targets, forecast assumptions, incentive weights. Change history tells you who edited; ownership decides who was allowed to.</li>
+<li><strong>After every Copilot request, open Review edits immediately.</strong> Jump to the changed cells, check a total and a formula by hand, undo only what is wrong while undo is still available.</li>
+<li><strong>Before the monthly review, run a two-minute audit.</strong> Ask Copilot to summarize the past week&rsquo;s changes on the target and forecast sheets, then filter Show Changes by editor and by AI assistance to confirm the story.</li>
+<li><strong>Freeze what was approved.</strong> When targets are signed off, save a dated copy or use Version History deliberately, so &ldquo;the approved version&rdquo; is a fact, not a memory.</li>
+<li><strong>Agree the rule in advance:</strong> target and assumption changes are announced, not discovered. The history makes discovery easy; the rule makes it rare.</li>
+</ol>
+<p>This connects directly to the rest of this site. A <a href="sales-target-breakdown-excel-template.html">sales target breakdown</a> is only fair if the targets inside it cannot drift silently. A <a href="forecasting-excel-power-query.html">forecast</a> is only as honest as its assumptions, and an <a href="sales-visits-flat-revenue.html">SFE scorecard</a> only stays trusted if its weightings change in the open. And if the rows feeding those workbooks are still messy, start with the <a href="excel-copilot-clean-data-distributor-sell-out.html">clean data article</a> &mdash; cleaning proposes fixes for your approval, while change history records what was actually done, by a person or by AI.</p>
+<h2>The bottom line</h2>
+<p>Microsoft&rsquo;s framing is the right one: trust your collaborators, both human and AI &mdash; but make the trust checkable. Ask what changed, separate human edits from AI edits, inspect the previous value, and undo only the edit you do not want. For sales targets and forecast assumptions, that is not a convenience feature. It is the difference between a workbook people argue about and a workbook people can defend.</p>
+<p>It does not replace approval, ownership, or a frozen signed-off version. It makes all three enforceable. In a shared workbook, that is what accountability looks like.</p>
+<h2>Sources</h2>
+<ul>
+<li>Microsoft Excel Blog, <a href="https://techcommunity.microsoft.com/blog/excelblog/copilot-in-excel-bringing-clarity-to-collaborative-workbooks/4552007" target="_blank" rel="noopener">&ldquo;Copilot in Excel: Bringing clarity to collaborative workbooks&rdquo;</a>, 1 September 2026 &mdash; change history skill generally available; summarize, highlight, selectively undo Copilot-assisted edits, restore a broken formula.</li>
+<li>Microsoft Excel Blog, <a href="https://techcommunity.microsoft.com/blog/excelblog/a-more-powerful-excel-new-functions-and-copilot-capabilities/4573868" target="_blank" rel="noopener">&ldquo;A more powerful Excel: New functions and Copilot capabilities&rdquo;</a>, 1 December 2026 &mdash; &ldquo;Trust your collaborators, both human and AI&rdquo;; ask what changed, when, and by whom; undo specific changes.</li>
+<li>Microsoft Excel Blog, <a href="https://techcommunity.microsoft.com/blog/excelblog/your-workbook-your-call-review-filter-and-undo/4573869" target="_blank" rel="noopener">&ldquo;Your Workbook, Your Call: Review, Filter, and Undo&rdquo;</a>, 16 December 2026 &mdash; Review edits (eleven edits, undo two, keep nine), Show Changes filters, availability.</li>
+<li>Microsoft Support, <a href="https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-change-history" target="_blank" rel="noopener">&ldquo;Review the change history of your workbook with Copilot in Excel&rdquo;</a> &mdash; example prompts, 365-day tracking, only recorded changes are reported.</li>
+<li>Microsoft Support, <a href="https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-review-undo" target="_blank" rel="noopener">&ldquo;Review and undo workbook edits with Copilot in Excel&rdquo;</a> &mdash; Review edits steps, Undo this edit / Undo all, not every item can be undone, Copilot applies changes before review.</li>
+<li>Microsoft Support, <a href="https://support.microsoft.com/en-au/excel/show-changes-that-were-made-in-a-workbook" target="_blank" rel="noopener">&ldquo;Show changes made in a workbook&rdquo;</a> and &ldquo;Get help with Show Changes in Excel&rdquo; &mdash; previous values, filters, what is not shown, older versions clear the pane.</li>
+</ul>
+<p><em>Availability is as documented above and depends on Microsoft 365 plan, tenant, region and update channel; check your own Excel. Examples above are illustrative.</em></p>
+<div class="cta-box">
+<h3>Are your targets protected from quiet edits?</h3>
+<p>I help FMCG, retail, and distribution owners turn shared workbooks into clearer forecasts, fairer targets, and sales reports that hold up in the monthly review &mdash; project-based, delivered remotely. Start with a free 30-minute audit.</p>
+<a class="btn btn-gold" href="https://wa.me/628999054173?text=Hi%20Yayan%2C%20I%20read%20your%20Excel%20Change%20History%20article%20and%20would%20like%20a%20free%2030-minute%20audit.">Book a free 30-min audit</a>
+<a class="btn btn-ghost" href="mailto:yayan.m@gmail.com">Email me</a>
+</div>
+
+<!-- internal-links-priority -->
+<div class="callout"><h3 style="margin-top:0">Protect the workbook, then improve the method</h3><p style="margin-bottom:0">Change history tells you who edited the target; the <a href="/course/sales-target-breakdown/"><strong>Sales Target Breakdown by Level to SKU course (Pro Bundle)</strong></a> shows how the target should be structured so adjustments stay balanced from National to SKU in the first place.</p></div>
+</article>
+<section class="share-box" aria-label="Share this article">
+<h3>Found this useful? Share it</h3>
+<p>Send it to a team whose sales target changed quietly before the monthly review.</p>
+<div class="share-btns">
+<a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Fexcel-copilot-change-history-sales-target-audit.html" target="_blank" rel="noopener">in&nbsp; Share on LinkedIn</a>
+<a class="share-btn whatsapp" href="https://wa.me/?text=Excel%20Copilot%20Change%20History%3A%20Who%20Changed%20the%20Sales%20Target%20%E2%80%94%20https%3A%2F%2Fymulyana.github.io%2Farticles%2Fexcel-copilot-change-history-sales-target-audit.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a class="share-btn x" href="https://twitter.com/intent/tweet?text=Excel%20Copilot%20Change%20History%3A%20Who%20Changed%20the%20Sales%20Target&url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Fexcel-copilot-change-history-sales-target-audit.html" target="_blank" rel="noopener">𝕏&nbsp; Share on X</a>
+</div>
+</section>
+<section class="related" id="relatedArticles" hidden aria-label="Related articles">
+<div class="eyebrow">Keep reading</div>
+<h2>Related articles</h2>
+<div class="cards" id="relatedList"></div>
+</section>
+</div></main>
+<footer><div class="wrap">Yayan Mulyana - Data Analyst and Sales Planning @2026</div></footer>
+
+<script src="articles-data.js"></script>
+<script>
+(function(){
+  var CURRENT_URL='articles/excel-copilot-change-history-sales-target-audit.html';
+  var box=document.getElementById('relatedArticles'),list=document.getElementById('relatedList');
+  if(!box||!list||!window.ARTICLES)return;
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function relUrl(u){return u.indexOf('articles/')===0?u.slice('articles/'.length):u}
+  function fmtDate(d){var dt=new Date(d+'T00:00:00');return isNaN(dt)?d:dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+  var current=null;
+  window.ARTICLES.forEach(function(a){if(a.url===CURRENT_URL)current=a});
+  if(!current)return;
+  var myTags=(current.tags||[]).map(function(t){return t.toLowerCase()});
+  var related=window.ARTICLES.filter(function(a){
+    if(a.url===CURRENT_URL)return false;
+    return (a.tags||[]).some(function(t){return myTags.indexOf(t.toLowerCase())>-1});
+  }).map(function(a){
+    var shared=(a.tags||[]).filter(function(t){return myTags.indexOf(t.toLowerCase())>-1}).length;
+    return {a:a,shared:shared};
+  }).sort(function(x,y){return y.shared-x.shared||y.a.date.localeCompare(x.a.date)})
+    .slice(0,3).map(function(x){return x.a});
+  if(!related.length)return; /* stays hidden until a related article exists */
+  list.innerHTML=related.map(function(a){
+    var chips='<div class="atag-chips">'+(a.tags||[]).map(function(t){
+      return '<a class="atag-chip" href="./?tag='+encodeURIComponent(t)+'" title="See articles tagged '+esc(t)+'">'+esc(t)+'</a>';
+    }).join('')+'</div>';
+    return '<article class="rcard">'
+      +'<a href="'+esc(relUrl(a.url))+'" style="text-decoration:none;color:inherit;display:block" aria-label="'+esc(a.title)+'">'
+      +'<div class="rcover '+esc(a.coverClass||'a1')+'">'+esc(a.cover||'\u270e')+'</div></a>'
+      +'<div class="rbody">'+chips
+      +'<h3><a href="'+esc(relUrl(a.url))+'">'+esc(a.title)+'</a></h3><p>'+esc(a.description)+'</p>'
+      +'<p class="date">'+esc(fmtDate(a.date))+'</p>'
+      +'<p style="margin-top:10px"><a href="'+esc(relUrl(a.url))+'" style="color:var(--blue);font-weight:700;text-decoration:none">Read the article \u2192</a></p></div>
