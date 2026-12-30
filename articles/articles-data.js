@@ -4,6 +4,16 @@
    tags (array), cover (short label), coverClass (a1/a2/a3), image (root-relative featured image). */
 window.ARTICLES = [
   {
+    title: "Excel Copilot Skill Recorder: Show It Your Weekly Sales Report Once, Then Reuse It",
+    description: "Show Copilot a recurring process once and save it as a reusable skill \u2014 or build one from instructions. A safe pilot for the weekly SFE report, sell-out recap, and target breakdown, with honest limits.",
+    url: "articles/excel-copilot-skill-recorder-weekly-sales-report.html",
+    date: "2026-12-30",
+    tags: ["Excel", "Data Analytics", "Distribution", "FMCG", "AI"],
+    cover: "SR",
+    coverClass: "a2",
+    image: "/assets/og-excel-copilot-skill-recorder.jpg"
+  },
+  {
     title: "Excel Copilot Change History: Who Changed the Sales Target — and How to Undo Only That Edit",
     description: "Ask who changed a sales target or forecast assumption, separate human edits from AI edits, and undo only the edit you reject — what Microsoft announced, and where the audit trail stops.",
     url: "articles/excel-copilot-change-history-sales-target-audit.html",
