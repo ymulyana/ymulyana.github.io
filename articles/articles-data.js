@@ -4,6 +4,16 @@
    tags (array), cover (short label), coverClass (a1/a2/a3), image (root-relative featured image). */
 window.ARTICLES = [
   {
+    title: "Fabric IQ in Excel: Ask Why the West Region Dropped, Get a Governed Answer",
+    description: "Ask in plain language why a region dropped and get an answer grounded in governed Power BI semantic models, backed by a live Fabric-connected PivotTable \u2014 with honest limits for sales and distribution teams.",
+    url: "articles/excel-fabric-iq-governed-sales-questions.html",
+    date: "2026-12-31",
+    tags: ["Excel", "Data Analytics", "Distribution", "FMCG", "AI"],
+    cover: "FI",
+    coverClass: "a3",
+    image: "/assets/og-excel-fabric-iq.jpg"
+  },
+  {
     title: "Excel Copilot Skill Recorder: Show It Your Weekly Sales Report Once, Then Reuse It",
     description: "Show Copilot a recurring process once and save it as a reusable skill \u2014 or build one from instructions. A safe pilot for the weekly SFE report, sell-out recap, and target breakdown, with honest limits.",
     url: "articles/excel-copilot-skill-recorder-weekly-sales-report.html",
