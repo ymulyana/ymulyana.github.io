@@ -7,7 +7,7 @@
   </url>
   <url>
     <loc>https://ymulyana.github.io/articles/forecasting-excel-power-query.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -86,6 +86,18 @@
   <url>
     <loc>https://ymulyana.github.io/articles/excel-fabric-iq-governed-sales-questions.html</loc>
     <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ymulyana.github.io/articles/power-query-for-finance-excel.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ymulyana.github.io/articles/excel-forecasting-techniques.html</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
