@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KNB6XG4J');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Query for Finance: Actuals vs Budget Without Copy-Paste — Yayan Mulyana</title>
+<meta name="description" content="Use Power Query for finance month-end: append actuals, unpivot budget months, merge variance in one refresh. Free Excel forecasting demo inside.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ymulyana.github.io/articles/power-query-for-finance-excel.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power Query for Finance: Actuals vs Budget Without Copy-Paste">
+<meta property="og:description" content="Use Power Query for finance month-end: append actuals, unpivot budget months, merge variance in one refresh. Free Excel forecasting demo inside.">
+<meta property="og:url" content="https://ymulyana.github.io/articles/power-query-for-finance-excel.html">
+<meta property="og:image" content="https://ymulyana.github.io/assets/og-power-query-for-finance.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power Query for Finance: Actuals vs Budget Without Copy-Paste">
+<meta name="twitter:description" content="Use Power Query for finance month-end: append actuals, unpivot budget months, merge variance in one refresh. Free Excel forecasting demo inside.">
+<meta name="twitter:image" content="https://ymulyana.github.io/assets/og-power-query-for-finance.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Power Query for Finance in Excel: Clean Actuals, Budget and Forecast Without Copy-Paste","author":{"@type":"Person","name":"Yayan Mulyana","url":"https://ymulyana.github.io/"},"datePublished":"2027-01-02","mainEntityOfPage":"https://ymulyana.github.io/articles/power-query-for-finance-excel.html"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--navy:#0a1633;--navy2:#101f47;--blue:#2563eb;--cyan:#22d3ee;--gold:#f5b544;--ink:#16213d;--muted:#5b6b8c;--bg:#f6f8fc;--line:#e3e9f4;--radius:20px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.18;color:var(--navy)}a{color:var(--blue)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;background:rgba(10,22,51,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(10,22,51,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:#dbe6ff;font-weight:600;font-size:.94rem;text-decoration:none;position:relative;padding:4px 0}
+.menu a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}.menu a.cta::after{display:none}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;-webkit-appearance:none;appearance:none;flex:0 0 44px}.burger span{display:block;flex:0 0 3px;width:26px;min-width:26px;height:3px;background:#fff;border-radius:2px}
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#17306e);color:#eaf0ff;padding:150px 0 84px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--cyan);margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);max-width:860px;margin-bottom:18px}
+.hero p{color:#c3d2f5;font-size:1.1rem;max-width:720px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600}
+main{padding:64px 0 92px}
+.article{max-width:800px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,5vw,56px);box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.article h2{font-size:1.65rem;margin:38px 0 12px}.article h3{font-size:1.25rem;margin:28px 0 10px}
+.article p{margin-bottom:16px}.article ul,.article ol{margin:0 0 18px 22px}.article li{margin-bottom:8px}
+.article code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#eef4ff;color:var(--navy);padding:2px 7px;border-radius:6px}
+pre{background:var(--navy);color:#dbeafe;border-radius:14px;padding:20px 22px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;color:inherit;padding:0;font-size:.88rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:.94rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px}
+th:first-child{border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td{border-bottom:1px solid var(--line);padding:11px 14px;vertical-align:top}
+.callout{background:#fff8ec;border:1px solid #f3ddae;border-left:5px solid var(--gold);border-radius:14px;padding:18px 22px;margin:0 0 22px}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;font-weight:700;font-size:.92rem}
+.pipeline span{background:#eef4ff;color:var(--navy);padding:8px 14px;border-radius:999px}.pipeline i{color:var(--gold);font-style:normal}
+.cta-box{background:linear-gradient(150deg,var(--navy),#17306e);color:#eaf0ff;border-radius:var(--radius);padding:36px;text-align:center;margin-top:44px}
+.cta-box h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.cta-box p{color:#b9c9ee;max-width:560px;margin:0 auto 24px}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:.3s;margin:4px}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(245,181,68,.4)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+
+.atag-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.atag-chip{display:inline-block;background:#eef4ff;color:var(--blue);border:1px solid #c9d9fb;font-size:.74rem;font-weight:700;padding:4px 11px;border-radius:999px;text-decoration:none;transition:.2s}
+.atag-chip:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.share-box{max-width:800px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;text-align:center;box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.share-box h3{font-size:1.25rem;margin-bottom:6px}
+.share-box p{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.share-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;padding:12px 22px;border-radius:999px;text-decoration:none;color:#fff;transition:.25s}
+.share-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(16,31,71,.25)}
+.share-btn.linkedin{background:#0a66c2}.share-btn.whatsapp{background:#25d366}.share-btn.x{background:#000}
+.related{max-width:1000px;margin:56px auto 0}
+.related[hidden]{display:none}
+.related .eyebrow{color:var(--blue)}
+.related h2{font-size:1.9rem;margin-bottom:24px}
+.related .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.35s}
+.rcard:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(16,31,71,.14)}
+.rcover{height:120px;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:2.2rem;color:#fff;font-weight:700}
+.a1{background:linear-gradient(135deg,#2563eb,#22d3ee)}.a2{background:linear-gradient(135deg,#7c3aed,#2563eb)}.a3{background:linear-gradient(135deg,#0f766e,#22d3ee)}
+.rbody{padding:22px}
+.rbody h3{font-size:1.12rem;margin:4px 0 8px}
+.rbody h3 a{color:var(--navy);text-decoration:none}
+.rbody p{color:var(--muted);font-size:.92rem;line-height:1.6}
+.rbody .date{margin-top:12px;font-size:.85rem;font-weight:600;color:var(--ink)}
+footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
+@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex!important}.burger{display:flex!important}.hero{padding:124px 0 64px}table{font-size:.86rem}}
+
+/* back to top */
+#backToTop{position:fixed;right:29px;bottom:22px;z-index:1190;width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,181,68,.65);background:linear-gradient(135deg,var(--navy),#17306e);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(10,22,51,.32);opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s,background .25s}
+#backToTop.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#backToTop:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--blue),#17306e)}
+#backToTop:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#backToTop svg{width:22px;height:22px;display:block}
+@media(max-width:560px){#backToTop{right:22px;bottom:16px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#backToTop{transition:none}#backToTop:hover{transform:none}}
+
+/* Hero download button */
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}.btn-pill{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.02rem;line-height:1.2;padding:16px 34px;border-radius:999px;text-decoration:none;border:2px solid transparent;transition:.18s}.btn-pill-primary{background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(245,181,68,.35)}.btn-pill-primary:hover{background:#ffc65c;transform:translateY(-1px)}.btn-pill:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}@media(max-width:640px){.hero-cta-row{flex-direction:column;align-items:stretch}.hero-cta-row .btn-pill{width:100%;padding:17px 24px}}
+
+/* Mobile overflow guard: wide tables/code must never expand layout viewport (burger off-screen) */
+html,body{overflow-x:clip;max-width:100%}
+img,video,audio,iframe{max-width:100%}
+table{max-width:100%}
+th,td{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+.article code,code{overflow-wrap:anywhere;word-break:break-word}
+.article,.card,main{overflow-wrap:break-word}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNB6XG4J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav><div class="wrap nav-in">
+<a class="logo" href="../index.html">Yayan <span>Mulyana</span></a>
+<button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="menu">
+<a href="../index.html#home">Home</a>
+<a href="../index.html#about">About Me</a>
+<a href="../index.html#services">Services</a>
+<a href="../index.html#projects">Projects</a>
+<a href="../index.html#articles" class="active">Articles</a>
+<a href="/course/sales-target-breakdown/">Course</a>
+<a href="../index.html#contact" class="cta">Contact</a>
+</div>
+</div></nav>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Articles · Excel · Power Query · Finance</p>
+<h1>Power Query for Finance in Excel: Clean Actuals, Budget and Forecast Without Copy-Paste</h1>
+<p>Month-end should be a refresh, not a rebuild. Here is how finance teams use Power Query in Excel to append ERP actuals, unpivot budget months, merge budget against actual by cost center, and land a variance table without copy-paste.</p>
+<div class="hero-cta-row"><a class="btn-pill btn-pill-primary" href="https://yayanova4.gumroad.com/l/forecasting-excel-template">Buy Full Editable</a><a class="btn-pill" href="forecasting-demo-dummy.xlsx" download style="border-color:rgba(255,255,255,.55);color:#fff">Download Free Demo</a><a class="btn-pill" href="../assets/power-query-for-finance-audio-summary.mp3" download style="border-color:rgba(255,255,255,.55);color:#fff">Download Podcast (MP3)</a></div>
+<p style="margin-top:14px;font-size:.92rem;color:#c3d2f5">$12 one-time on Gumroad · free demo with dummy data, full version with every formula editable</p>
+<div class="meta"><span>By Yayan Mulyana</span><span>2 January 2027</span><span>Data Analyst &amp; Sales Planning</span></div>
+</div></header>
+<main><div class="wrap"><article class="article">
+<img src="../assets/og-power-query-for-finance.jpg" alt="Illustration of a finance month-end workflow in Excel, with ERP actuals, budget and forecast files flowing through Power Query into a variance table" style="width:100%;border-radius:14px;margin-bottom:28px">
+
+<div style="background:linear-gradient(150deg,#0a1633,#17306e);border-radius:16px;padding:22px 24px;margin:0 0 28px;color:#eaf0ff">
+<p style="margin:0 0 4px;font-weight:800;color:#fff">🎧 Listen to the audio summary (5:30)</p>
+<p style="margin:0 0 14px;color:#b9c9ee;font-size:.94rem">A short podcast summary of this article — also on Spotify, <a href="https://open.spotify.com/show/3J1O5b87JuEIHxaZL2Rte0" target="_blank" rel="noopener" style="color:#f5b544;font-weight:700">Sales, Data &amp; Distribution</a>.</p>
+<audio controls preload="metadata" style="width:100%" src="../assets/power-query-for-finance-audio-summary.mp3"></audio>
+</div>
+<p>Month-end in finance rarely fails on the analysis. It fails on the assembly. Actuals arrive as a CSV export from the ERP, one file per month, with cost centers written three different ways. The budget runs January to December across the columns, in four versions, each named &ldquo;final&rdquo;. Exchange rates sit in an email. So the first two days of close go on copying and pasting &mdash; before anyone can ask where we landed against budget, and why?</p>
+<p>Power Query, the Get &amp; Transform tool built into Excel, ends that ritual. Describe the cleaning once &mdash; which folder to read, how months reshape, how budget joins to actuals &mdash; and month-end becomes a refresh, not a rebuild. Here is the setup: append actuals from a folder, unpivot a wide budget, merge by cost center, account, and month, and land a variance table you can trust.</p>
+<h2>What you are building</h2>
+<p>The target shape is simple: one row per cost center, account, and month, with budget, actual, and forecast as separate columns. That tidy shape is what PivotTables and variance formulas want. Wide layouts &mdash; months across the top &mdash; are fine for reading, but terrible for merging, because every new month means new columns and broken formulas.</p>
+<div class="pipeline"><span>ERP CSV exports</span><i>&rarr;</i><span>Append in Power Query</span><i>&rarr;</i><span>Unpivot budget months</span><i>&rarr;</i><span>Merge on keys</span><i>&rarr;</i><span>Variance table</span><i>&rarr;</i><span>Refresh next month</span></div>
+<p>An <a href="forecasting-excel-power-query.html">Excel forecasting template with Power Query</a> uses the same discipline on sales history.</p>
+<h2>Step 1: Connect a folder and append monthly actuals</h2>
+<p>Have the ERP export land in one folder, one file per month, same columns every time. Then Data &gt; Get Data &gt; From File &gt; From Folder, and combine the files. Next month, one Refresh All picks up the new export.</p>
+<p>Filter the folder to data files only, so a stray PDF never enters the table. Set types explicitly last: month as a real date (first of the month), amount as a number, cost center and account as text &mdash; codes with leading zeros are not quantities, and Excel will eat the zeros if you let it guess.</p>
+<pre><code>let
+    Source = Folder.Files("C:\Finance\Actuals"),
+    CsvFiles = Table.SelectRows(Source, each [Extension] = ".csv"),
+    WithData = Table.AddColumn(CsvFiles, "Data", each
+        Csv.Document([Content],
+            [Delimiter = ",", Encoding = 65001,
+             QuoteStyle = QuoteStyle.None])),
+    Expanded = Table.ExpandTableColumn(WithData, "Data",
+        {"CostCenter", "Account", "Month", "Amount"},
+        {"CostCenter", "Account", "Month", "Amount"}),
+    Typed = Table.TransformColumnTypes(Expanded,
+        {{"CostCenter", type text}, {"Account", type text},
+         {"Month", type date}, {"Amount", type number}})
+in
+    Typed</code></pre>
+<p>Generic M code of the kind Power Query generates; your column names will differ. For Excel exports, <code>Excel.Workbook</code> replaces <code>Csv.Document</code>.</p>
+<h2>Step 2: Unpivot the budget so months become rows</h2>
+<p>Budgets are planned wide: January to December across the top. Actuals are long: one row per period. Those shapes cannot merge directly, and forcing it with formulas is how variance reports go wrong in October.</p>
+<p>Select the identifier columns, then Transform &gt; Unpivot Other Columns. The twelve month columns melt into two: Month and Budget. One warning: if the month headers are text like &ldquo;Jan-27&rdquo;, convert them to real dates so they match the actuals exactly. A merge on &ldquo;Jan-27&rdquo; versus 1 January 2027 returns nothing &mdash; silently.</p>
+<pre><code>let
+    Source = BudgetWide,
+    Unpivoted = Table.UnpivotOtherColumns(Source,
+        {"CostCenter", "Account"}, "Month", "Budget"),
+    Typed = Table.TransformColumnTypes(Unpivoted,
+        {{"CostCenter", type text}, {"Account", type text},
+         {"Month", type date}, {"Budget", type number}})
+in
+    Typed</code></pre>
+<p>Do the same per budget version and forecast, keeping a Version column in the data, not the file name &mdash; then &ldquo;which budget?&rdquo; is a filter, not an archaeological dig. The same shape underlies the <a href="excel-forecasting-techniques.html">excel forecasting techniques compared</a> in that article, and pairs with a <a href="sales-target-breakdown-excel-template.html">sales target breakdown by level to SKU</a>.</p>
+<h2>Step 3: Merge budget vs actual, then add variance</h2>
+<p>With both tables long and typed, merge on the three keys that define a finance row: cost center, account, and month. Use a full outer join so budget lines with zero actuals still appear &mdash; a cost center that spent nothing against a real budget is information, not a blank. Expand the budget column, then add variance in money and variance percent, guarded so a zero or missing budget returns blank instead of an error or a misleading 100%.</p>
+<pre><code>let
+    Merged = Table.NestedJoin(Actuals,
+        {"CostCenter", "Account", "Month"},
+        Budget, {"CostCenter", "Account", "Month"},
+        "BudgetRow", JoinKind.FullOuter),
+    Expanded = Table.ExpandTableColumn(Merged, "BudgetRow",
+        {"Budget"}, {"Budget"}),
+    Variance = Table.AddColumn(Expanded, "Variance",
+        each (if [Actual] = null then 0 else [Actual])
+           - (if [Budget] = null then 0 else [Budget]),
+        type number),
+    VariancePct = Table.AddColumn(Variance, "VariancePct",
+        each if [Budget] = null or [Budget] = 0 then null
+             else [Variance] / [Budget],
+        type number)
+in
+    VariancePct</code></pre>
+<p>Keep exchange rates in a small table &mdash; month, currency, rate &mdash; merge on month and currency, and calculate the converted amount as its own column, never overwriting the original. If stock feeds your close, see <a href="inventory-days-of-supply-distributor-stock.html">inventory days of supply for distributor stock</a>.</p>
+<h2>What the variance output looks like</h2>
+<p>Summarized in a PivotTable, the result is the familiar budget-versus-actual view &mdash; except it rebuilds itself on refresh. These figures are dummy numbers for illustration only, not results from any real company.</p>
+<table>
+<tr><th>Line (dummy data)</th><th>Budget</th><th>Actual</th><th>Variance</th><th>Variance %</th></tr>
+<tr><td>Net revenue</td><td>1,200,000</td><td>1,140,000</td><td>-60,000</td><td>-5.0%</td></tr>
+<tr><td>Cost of goods sold</td><td>720,000</td><td>705,000</td><td>-15,000</td><td>-2.1%</td></tr>
+<tr><td>Gross profit</td><td>480,000</td><td>435,000</td><td>-45,000</td><td>-9.4%</td></tr>
+<tr><td>Operating expenses</td><td>210,000</td><td>228,000</td><td>+18,000</td><td>+8.6%</td></tr>
+<tr><td>Operating profit</td><td>270,000</td><td>207,000</td><td>-63,000</td><td>-23.3%</td></tr>
+</table>
+<p>Revenue missed by 5%, costs did not follow, expenses ran over, profit absorbed all three &mdash; and that conversation can start on day one of close, not day three.</p>
+<h2>The month-end refresh checklist</h2>
+<ul>
+<li><strong>Drop, do not paste.</strong> Save the new ERP export into the actuals folder with the agreed naming. Touch nothing inside the file.</li>
+<li><strong>Check the keys.</strong> Same columns, same cost center codes, months as real dates.</li>
+<li><strong>Refresh All, then reconcile.</strong> The Power Query actuals total must match the ERP control total to the cent before anyone sees a variance.</li>
+<li><strong>Scan unmatched rows.</strong> Budget blank but actual present, and the reverse: new cost centers and retired accounts show up here first.</li>
+<li><strong>Confirm the version.</strong> The filter must point at the approved budget, not last quarter&rsquo;s forecast.</li>
+<li><strong>Archive the close.</strong> Save a dated, read-only copy so next month&rsquo;s refresh never rewrites history.</li>
+</ul>
+<h2>Common errors, and how to avoid them</h2>
+<ul>
+<li><strong>Type changes.</strong> A stray dash or footnote flips a numeric column to text. Set types explicitly at the end of every query, and fix bad values at source.</li>
+<li><strong>Duplicate keys.</strong> Two budget rows for the same cost center, account, and month make the merge multiply actuals &mdash; variance doubles with no error message. Deduplicate on keys before merging; check row counts after.</li>
+<li><strong>Hard-coded paths.</strong> A path to one person&rsquo;s desktop breaks when a colleague runs the close. Use a parameter or named cell, shared storage, and documentation in the workbook.</li>
+<li><strong>Silent non-matches.</strong> Trailing spaces, renamed codes, and text months merge to blank. Trim key columns on both sides; map renamed cost centers in a small table instead of editing history.</li>
+<li><strong>Editing the output.</strong> Corrections belong in the source system or a documented adjustment query &mdash; never typed over a refreshed cell the next refresh will erase.</li>
+</ul>
+<h2>Key insights</h2>
+<ul>
+<li>Power Query turns month-end assembly into a refresh: describe the cleaning once, reuse it every close.</li>
+<li>Shape beats formulas: one row per cost center, account, and month makes budget, actual, and forecast merge cleanly.</li>
+<li>Unpivoting wide budget months is the step that unlocks reliable variance reporting.</li>
+<li>Keys and types are where finance queries fail, silently. Check duplicates, dates, and unmatched rows monthly.</li>
+<li>Keep original amounts, rates, and versions visible. Auditability is a feature, not paperwork.</li>
+</ul>
+<h2>30-day action plan</h2>
+<ol>
+<li><strong>Week 1:</strong> Agree the folder, naming, and column layout for ERP exports. Build the append query; reconcile one month to the ERP control total.</li>
+<li><strong>Week 2:</strong> Unpivot budget and forecast, add the Version column, merge against actual with variance and variance percent.</li>
+<li><strong>Week 3:</strong> Add the exchange-rate table and cost center mapping. Build the variance PivotTable and unmatched-rows check.</li>
+<li><strong>Week 4:</strong> Run a parallel close, old way versus refresh way. Document the checklist and hand the refresh to a second person to prove it does not depend on you.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<h3>Do I need Power BI to use Power Query for finance?</h3>
+<p>No. Power Query is built into Excel under Data &gt; Get Data, and everything here runs in a normal workbook. Power BI uses the same engine if you later outgrow Excel.</p>
+<h3>Which Excel versions include Power Query?</h3>
+<p>Microsoft 365 and Excel 2016 and later on Windows, as Get &amp; Transform. Support on Mac and Excel for the web is more limited, so check your version before building a close process on folder connections.</p>
+<h3>Can it handle several entities and currencies?</h3>
+<p>Yes, if entity and currency are columns in the data rather than separate logic per file. Append all entities into one table and merge exchange rates by month and currency.</p>
+<h3>How do I keep an audit trail?</h3>
+<p>Keep source files untouched, transformations as visible query steps, totals reconciled to the ERP monthly, and a dated read-only archive of each close. Any number can then be retraced to its export.</p>
+<p>None of this removes judgment from finance work &mdash; it removes the copying that was crowding the judgment out. Set the queries up once, honestly, and month-end becomes a refresh, a reconciliation, and a conversation about the business.</p>
+<div class="cta-box">
+<h3>Want the forecasting side already built?</h3>
+<p>The Excel Forecasting Template uses the same Power Query discipline for sales history, budget, and forecast. Try the free demo with dummy data first, then unlock the full editable version with every formula open.</p>
+<a class="btn btn-gold" href="https://yayanova4.gumroad.com/l/forecasting-excel-template">Buy Full Editable</a>
+<a class="btn btn-ghost" href="forecasting-demo-dummy.xlsx" download>Download Free Demo</a>
+</div>
+
+</article>
+<section class="share-box" aria-label="Share this article">
+<h3>Found this useful? Share it</h3>
+<p>Send it to a finance colleague who is still copy-pasting the month-end close together.</p>
+<div class="share-btns">
+<a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Fpower-query-for-finance-excel.html" target="_blank" rel="noopener">in&nbsp; Share on LinkedIn</a>
+<a class="share-btn whatsapp" href="https://wa.me/?text=Power%20Query%20for%20Finance%3A%20Actuals%20vs%20Budget%20Without%20Copy-Paste%20%E2%80%94%20https%3A%2F%2Fymulyana.github.io%2Farticles%2Fpower-query-for-finance-excel.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a class="share-btn x" href="https://twitter.com/intent/tweet?text=Power%20Query%20for%20Finance%3A%20Actuals%20vs%20Budget%20Without%20Copy-Paste&url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Fpower-query-for-finance-excel.html" target="_blank" rel="noopener">𝕏&nbsp; Share on X</a>
+</div>
+</section>
+<section class="related" id="relatedArticles" hidden aria-label="Related articles">
+<div class="eyebrow">Keep reading</div>
+<h2>Related articles</h2>
+<div class="cards" id="relatedList"></div>
+</section>
+</div></main>
+<footer><div class="wrap">Yayan Mulyana - Data Analyst and Sales Planning @2026</div></footer>
+<button id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+
+<script src="articles-data.js"></script>
+<script>
+(function(){
+  var CURRENT_URL='articles/power-query-for-finance-excel.html';
+  var box=document.getElementById('relatedArticles'),list=document.getElementById('relatedList');
+  if(box&&list&&window.ARTICLES){
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function relUrl(u){return u.indexOf('articles/')===0?u.slice('articles/'.length):u}
+  function fmtDate(d){var dt=new Date(d+'T00:00:00');return isNaN(dt)?d:dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+  var current=null;
+  window.ARTICLES.forEach(function(a){if(a.url===CURRENT_URL)current=a});
+  if(current){
+  var myTags=(current.tags||[]).map(function(t){return t.toLowerCase()});
+  var related=window.ARTICLES.filter(function(a){
+    if(a.url===CURRENT_URL)return false;
+    return (a.tags||[]).some(function(t){return myTags.indexOf(t.toLowerCase())>-1});
+  }).map(function(a){
+    var shared=(a.tags||[]).filter(function(t){return myTags.indexOf(t.toLowerCase())>-1}).length;
+    return {a:a,shared:shared};
+  }).sort(function(x,y){return y.shared-x.shared||y.a.date.localeCompare(x.a.date)})
+    .slice(0,3).map(function(x){return x.a});
+  if(related.length){
+  list.innerHTML=related.map(function(a){
+    var chips='<div class="atag-chips">'+(a.tags||[]).map(function(t){
+      return '<a class="atag-chip" href="./?tag='+encodeURIComponent(t)+'" title="See articles tagged '+esc(t)+'">'+esc(t)+'</a>';
+    }).join('')+'</div>';
+    return '<article class="rcard">'
+      +'<a href="'+esc(relUrl(a.url))+'" style="text-decoration:none;color:inherit;display:block" aria-label="'+esc(a.title)+'">'
+      +'<div class="rcover '+esc(a.coverClass||'a1')+'">'+esc(a.cover||'\u270e')+'</div></a>'
+      +'<div class="rbody">'+chips
+      +'<h3><a href="'+esc(relUrl(a.url))+'">'+esc(a.title)+'</a></h3><p>'+esc(a.description)+'</p>'
+      +'<p class="date">'+esc(fmtDate(a.date))+'</p>'
+      +'<p style="margin-top:10px"><a href="'+esc(relUrl(a.url))+'" style="color:var(--blue);font-weight:700;text-decoration:none">Read the article \u2192</a></p></div></article>';
+  }).join('');
+  box.hidden=false;
+  }
+  }
+  }
+  var btt=document.getElementById('backToTop');
+  if(btt){
+    window.addEventListener('scroll',function(){btt.classList.toggle('show',window.scrollY>600)},{passive:true});
+    btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  }
+})();
+</script>
+</body>
+</html>

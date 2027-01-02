@@ -4,6 +4,26 @@
    tags (array), cover (short label), coverClass (a1/a2/a3), image (root-relative featured image). */
 window.ARTICLES = [
   {
+    title: "Power Query for Finance in Excel: Clean Actuals, Budget and Forecast Without Copy-Paste",
+    description: "Month-end actuals, budget versions and variance tables that refresh themselves: connect, append, unpivot and merge with Power Query instead of copy-paste.",
+    url: "articles/power-query-for-finance-excel.html",
+    date: "2027-01-02",
+    tags: ["Excel", "Power Query", "Finance", "Forecasting", "FMCG"],
+    cover: "PQF",
+    coverClass: "a1",
+    image: "/assets/og-power-query-for-finance.jpg"
+  },
+  {
+    title: "Excel Forecasting Techniques Compared: FORECAST.ETS, Trend, Moving Average and Seasonal Index",
+    description: "Which Excel forecasting technique fits your data? FORECAST.ETS, moving average, linear trend and seasonal index compared, with MAPE, bias and honest limits.",
+    url: "articles/excel-forecasting-techniques.html",
+    date: "2027-01-02",
+    tags: ["Excel", "Forecasting", "Power Query", "FMCG", "Data Analytics"],
+    cover: "FT",
+    coverClass: "a2",
+    image: "/assets/og-excel-forecasting-techniques.jpg"
+  },
+  {
     title: "Fabric IQ in Excel: Ask Why the West Region Dropped, Get a Governed Answer",
     description: "Ask in plain language why a region dropped and get an answer grounded in governed Power BI semantic models, backed by a live Fabric-connected PivotTable \u2014 with honest limits for sales and distribution teams.",
     url: "articles/excel-fabric-iq-governed-sales-questions.html",
@@ -114,7 +134,7 @@ window.ARTICLES = [
     image: "/assets/og-sfe-scorecard-excel-template.jpg"
   },
   {
-    title: "Excel Forecasting Template That Updates Itself (Power Query + FORECAST.ETS)",
+    title: "Power Query Forecasting in Excel: A Forecast Template That Updates Itself",
     description: "A self-refreshing sales forecast with Power Query, dynamic Tables and FORECAST.ETS \u2014 plus a free downloadable Excel demo and the FMCG business case behind it.",
     url: "articles/forecasting-excel-power-query.html",
     date: "2026-12-06",

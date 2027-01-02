@@ -10,21 +10,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Excel Forecasting Template with Power Query That Updates Itself — Yayan Mulyana</title>
-<meta name="description" content="Download a free Excel forecasting template demo: a self-refreshing sales forecast with Power Query, dynamic Tables and FORECAST.ETS — plus the FMCG business case for why a stale forecast costs money.">
+<title>Power Query Forecasting in Excel: Self-Refreshing Forecast Template (Free Demo) — Yayan Mulyana</title>
+<meta name="description" content="Power query forecasting in Excel, step by step: clean sales data once, refresh automatically, forecast 30 days with FORECAST.ETS. Free demo download inside.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ymulyana.github.io/articles/forecasting-excel-power-query.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Excel Forecasting Template with Power Query That Updates Itself">
-<meta property="og:description" content="Power Query + dynamic Tables + FORECAST.ETS: a sales forecast that refreshes itself, with the FMCG business case behind it.">
+<meta property="og:title" content="Power Query Forecasting in Excel: Self-Refreshing Forecast Template (Free Demo)">
+<meta property="og:description" content="Clean sales data once, refresh automatically, forecast 30 days with FORECAST.ETS. Free Excel demo download inside.">
 <meta property="og:url" content="https://ymulyana.github.io/articles/forecasting-excel-power-query.html">
 <meta property="og:image" content="https://ymulyana.github.io/assets/og-forecasting-excel-template.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Excel Forecasting Template with Power Query That Updates Itself">
-<meta name="twitter:description" content="Power Query + dynamic Tables + FORECAST.ETS: a sales forecast that refreshes itself, with the FMCG business case behind it.">
+<meta name="twitter:title" content="Power Query Forecasting in Excel: Self-Refreshing Forecast Template (Free Demo)">
+<meta name="twitter:description" content="Clean sales data once, refresh automatically, forecast 30 days with FORECAST.ETS. Free Excel demo download inside.">
 <meta name="twitter:image" content="https://ymulyana.github.io/assets/og-forecasting-excel-template.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Excel Forecasting Template with Power Query That Updates Itself","author":{"@type":"Person","name":"Yayan Mulyana","url":"https://ymulyana.github.io/"},"datePublished":"2026-12-06","mainEntityOfPage":"https://ymulyana.github.io/articles/forecasting-excel-power-query.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"Power Query Forecasting in Excel: Self-Refreshing Forecast Template (Free Demo)","dateModified":"2027-01-02","author":{"@type":"Person","name":"Yayan Mulyana","url":"https://ymulyana.github.io/"},"datePublished":"2026-12-06","mainEntityOfPage":"https://ymulyana.github.io/articles/forecasting-excel-power-query.html"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,8 +152,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></nav>
 <header class="hero"><div class="wrap">
 <p class="eyebrow">Articles · Excel · Power Query · Forecasting</p>
-<h1>Excel Forecasting Template That Updates Itself (Power Query + FORECAST.ETS)</h1>
-<p>A self-refreshing sales forecast built with Power Query, dynamic Tables and FORECAST.ETS — and the FMCG business case for why a stale forecast quietly costs money.</p>
+<h1>Power Query Forecasting in Excel: A Forecast Template That Updates Itself</h1>
+<p>Power query forecasting in Excel, step by step: clean your sales data once, let Power Query refresh it automatically, and forecast the next 30 days with FORECAST.ETS — free demo download inside.</p>
 <div class="hero-cta-row"><a class="btn-pill btn-pill-primary" href="https://yayanova4.gumroad.com/l/forecasting-excel-template" target="_blank" rel="noopener">Buy Full Editable</a><a class="btn-pill btn-pill-secondary" href="forecasting-demo-dummy.xlsx" download>Download Free Demo</a></div><p class="hero-cta-note">$12 one-time on Gumroad · free demo with dummy data, full version with every formula editable</p>
 <div class="meta"><span>By Yayan Mulyana</span><span>6 December 2026</span><span>Data Analyst &amp; Sales Planning</span></div>
 </div></header>
@@ -260,6 +260,15 @@ model.predict(X[-30:])</code></pre>
 <p style="margin-bottom:18px">Download the working demo workbook — 180 days of clearly labelled dummy sales data in a dynamic Excel Table, a 30-day <code>FORECAST.ETS</code> forecast with 95% confidence bounds, a history-vs-forecast chart, and a README showing how to connect your own data with Power Query. Add a row of new data and the forecast moves forward by itself. The full version on Gumroad now also includes a <strong>Compatible Edition</strong> (Trend + Day-of-Week Seasonal Index, using only SLOPE, INTERCEPT, AVERAGEIF, INDEX, MATCH and STDEV) that works in older Excel, Google Sheets and LibreOffice — no <code>FORECAST.ETS</code> required — plus its quick start guide.</p>
 <div class="article-cta-row"><a class="btn-pill btn-pill-primary" href="https://yayanova4.gumroad.com/l/forecasting-excel-template" target="_blank" rel="noopener">Buy Full Editable</a><a class="btn-pill btn-pill-secondary-light" href="forecasting-demo-dummy.xlsx" download>Download Free Demo</a></div>
 </div>
+<h2>Keep reading: finance and forecasting techniques</h2>
+<p>If your month-end work is budget versus actual rather than sales forecasting, the same refresh pipeline applies — see <a href="power-query-for-finance-excel.html">Power Query for finance in Excel</a> for cleaning actuals, merging budget versions, and building a variance table that updates itself. And if you are choosing between methods before you build, <a href="excel-forecasting-techniques.html">excel forecasting techniques compared</a> walks through FORECAST.ETS, moving averages, trend, and seasonal index, and when each one wins or fails.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I do forecasting in Excel using Power Query?</h3>
+<p>Connect Power Query to your sales data, clean and type it once, load it to a dynamic Excel Table, then point FORECAST.ETS at the whole table. New rows are included on refresh, so the forecast updates itself instead of being rebuilt by hand.</p>
+<h3>Is FORECAST.ETS accurate enough for FMCG sales?</h3>
+<p>It handles trend and seasonality well for stable series, but promotions, stock-outs, and price changes still need judgment on top. Measure error with MAPE and bias on your own history before trusting any method.</p>
+<h3>Can I try the template before buying?</h3>
+<p>Yes. The free demo on this page uses dummy data with values only, so you can see the structure and outputs. The full editable version contains every formula.</p>
 <div class="cta-box">
 <h3>Want a forecast that stays current?</h3>
 <p>I help FMCG, retail, and distribution owners turn sales data into clearer forecasts, fairer targets, healthier inventory, and promotions that pay back — project-based, delivered remotely. Start with a free 30-minute audit.</p>

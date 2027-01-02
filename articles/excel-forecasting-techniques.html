@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KNB6XG4J');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Forecasting Techniques Compared: FORECAST.ETS, Trend, Moving Average and Seasonal Index — Yayan Mulyana</title>
+<meta name="description" content="Compare Excel forecasting techniques — FORECAST.ETS, trend, moving average and seasonal index — and pick the right one. Free demo included.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ymulyana.github.io/articles/excel-forecasting-techniques.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excel Forecasting Techniques Compared: FORECAST.ETS, Trend, Moving Average and Seasonal Index">
+<meta property="og:description" content="Compare Excel forecasting techniques — FORECAST.ETS, trend, moving average and seasonal index — and pick the right one. Free demo included.">
+<meta property="og:url" content="https://ymulyana.github.io/articles/excel-forecasting-techniques.html">
+<meta property="og:image" content="https://ymulyana.github.io/assets/og-excel-forecasting-techniques.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Excel Forecasting Techniques Compared: FORECAST.ETS, Trend, Moving Average and Seasonal Index">
+<meta name="twitter:description" content="Compare Excel forecasting techniques — FORECAST.ETS, trend, moving average and seasonal index — and pick the right one. Free demo included.">
+<meta name="twitter:image" content="https://ymulyana.github.io/assets/og-excel-forecasting-techniques.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Excel Forecasting Techniques Compared: FORECAST.ETS, Trend, Moving Average and Seasonal Index","author":{"@type":"Person","name":"Yayan Mulyana","url":"https://ymulyana.github.io/"},"datePublished":"2027-01-02","mainEntityOfPage":"https://ymulyana.github.io/articles/excel-forecasting-techniques.html"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--navy:#0a1633;--navy2:#101f47;--blue:#2563eb;--cyan:#22d3ee;--gold:#f5b544;--ink:#16213d;--muted:#5b6b8c;--bg:#f6f8fc;--line:#e3e9f4;--radius:20px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.18;color:var(--navy)}a{color:var(--blue)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;background:rgba(10,22,51,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(10,22,51,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none}.logo span{color:var(--gold)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{color:#dbe6ff;font-weight:600;font-size:.94rem;text-decoration:none;position:relative;padding:4px 0}
+.menu a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.menu a.cta{background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:999px}.menu a.cta::after{display:none}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;-webkit-appearance:none;appearance:none;flex:0 0 44px}.burger span{display:block;flex:0 0 3px;width:26px;min-width:26px;height:3px;background:#fff;border-radius:2px}
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(37,99,235,.5),transparent 60%),linear-gradient(150deg,var(--navy),var(--navy2) 60%,#17306e);color:#eaf0ff;padding:150px 0 84px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:800;color:var(--cyan);margin-bottom:14px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);max-width:860px;margin-bottom:18px}
+.hero p{color:#c3d2f5;font-size:1.1rem;max-width:720px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600}
+main{padding:64px 0 92px}
+.article{max-width:800px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,5vw,56px);box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.article h2{font-size:1.65rem;margin:38px 0 12px}.article h3{font-size:1.25rem;margin:28px 0 10px}
+.article p{margin-bottom:16px}.article ul,.article ol{margin:0 0 18px 22px}.article li{margin-bottom:8px}
+.article code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#eef4ff;color:var(--navy);padding:2px 7px;border-radius:6px}
+pre{background:var(--navy);color:#dbeafe;border-radius:14px;padding:20px 22px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;color:inherit;padding:0;font-size:.88rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:.94rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px}
+th:first-child{border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td{border-bottom:1px solid var(--line);padding:11px 14px;vertical-align:top}
+.callout{background:#fff8ec;border:1px solid #f3ddae;border-left:5px solid var(--gold);border-radius:14px;padding:18px 22px;margin:0 0 22px}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;font-weight:700;font-size:.92rem}
+.pipeline span{background:#eef4ff;color:var(--navy);padding:8px 14px;border-radius:999px}.pipeline i{color:var(--gold);font-style:normal}
+.cta-box{background:linear-gradient(150deg,var(--navy),#17306e);color:#eaf0ff;border-radius:var(--radius);padding:36px;text-align:center;margin-top:44px}
+.cta-box h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+.cta-box p{color:#b9c9ee;max-width:560px;margin:0 auto 24px}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:.3s;margin:4px}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(245,181,68,.4)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+
+.atag-chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.atag-chip{display:inline-block;background:#eef4ff;color:var(--blue);border:1px solid #c9d9fb;font-size:.74rem;font-weight:700;padding:4px 11px;border-radius:999px;text-decoration:none;transition:.2s}
+.atag-chip:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-1px)}
+.share-box{max-width:800px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;text-align:center;box-shadow:0 18px 40px rgba(16,31,71,.07)}
+.share-box h3{font-size:1.25rem;margin-bottom:6px}
+.share-box p{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.share-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;padding:12px 22px;border-radius:999px;text-decoration:none;color:#fff;transition:.25s}
+.share-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(16,31,71,.25)}
+.share-btn.linkedin{background:#0a66c2}.share-btn.whatsapp{background:#25d366}.share-btn.x{background:#000}
+.related{max-width:1000px;margin:56px auto 0}
+.related[hidden]{display:none}
+.related .eyebrow{color:var(--blue)}
+.related h2{font-size:1.9rem;margin-bottom:24px}
+.related .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.35s}
+.rcard:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(16,31,71,.14)}
+.rcover{height:120px;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:2.2rem;color:#fff;font-weight:700}
+.a1{background:linear-gradient(135deg,#2563eb,#22d3ee)}.a2{background:linear-gradient(135deg,#7c3aed,#2563eb)}.a3{background:linear-gradient(135deg,#0f766e,#22d3ee)}
+.rbody{padding:22px}
+.rbody h3{font-size:1.12rem;margin:4px 0 8px}
+.rbody h3 a{color:var(--navy);text-decoration:none}
+.rbody p{color:var(--muted);font-size:.92rem;line-height:1.6}
+.rbody .date{margin-top:12px;font-size:.85rem;font-weight:600;color:var(--ink)}
+footer{background:#07102a;color:#8fa3cc;padding:34px 0;text-align:center;font-size:.9rem}
+@media(max-width:860px){.menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,51,.97);flex-direction:column;padding:22px;gap:18px}.menu.open{display:flex!important}.burger{display:flex!important}.hero{padding:124px 0 64px}table{font-size:.86rem}}
+
+/* back to top */
+#backToTop{position:fixed;right:29px;bottom:22px;z-index:1190;width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,181,68,.65);background:linear-gradient(135deg,var(--navy),#17306e);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 34px rgba(10,22,51,.32);opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s,background .25s}
+#backToTop.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#backToTop:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--blue),#17306e)}
+#backToTop:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#backToTop svg{width:22px;height:22px;display:block}
+@media(max-width:560px){#backToTop{right:22px;bottom:16px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#backToTop{transition:none}#backToTop:hover{transform:none}}
+
+/* Hero download button */
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}.btn-pill{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.02rem;line-height:1.2;padding:16px 34px;border-radius:999px;text-decoration:none;border:2px solid transparent;transition:.18s}.btn-pill-primary{background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(245,181,68,.35)}.btn-pill-primary:hover{background:#ffc65c;transform:translateY(-1px)}.btn-pill:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}@media(max-width:640px){.hero-cta-row{flex-direction:column;align-items:stretch}.hero-cta-row .btn-pill{width:100%;padding:17px 24px}}
+
+/* Mobile overflow guard: wide tables/code must never expand layout viewport (burger off-screen) */
+html,body{overflow-x:clip;max-width:100%}
+img,video,audio,iframe{max-width:100%}
+table{max-width:100%}
+th,td{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+.article code,code{overflow-wrap:anywhere;word-break:break-word}
+.article,.card,main{overflow-wrap:break-word}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNB6XG4J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav><div class="wrap nav-in">
+<a class="logo" href="../index.html">Yayan <span>Mulyana</span></a>
+<button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="menu">
+<a href="../index.html#home">Home</a>
+<a href="../index.html#about">About Me</a>
+<a href="../index.html#services">Services</a>
+<a href="../index.html#projects">Projects</a>
+<a href="../index.html#articles" class="active">Articles</a>
+<a href="/course/sales-target-breakdown/">Course</a>
+<a href="../index.html#contact" class="cta">Contact</a>
+</div>
+</div></nav>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Articles · Excel · Forecasting · Power Query</p>
+<h1>Excel Forecasting Techniques Compared: FORECAST.ETS, Trend, Moving Average and Seasonal Index</h1>
+<p>Moving average, FORECAST.ETS, linear trend, seasonal index, regression, or judgment? A practical comparison for FMCG and distribution planners — when each technique wins, when it fails, and how to prove your choice with MAPE and bias.</p>
+<div class="hero-cta-row"><a class="btn-pill btn-pill-primary" href="https://yayanova4.gumroad.com/l/forecasting-excel-template">Buy Full Editable</a><a class="btn-pill" style="border-color:rgba(255,255,255,.45);color:#fff" href="forecasting-demo-dummy.xlsx" download>Download Free Demo</a><a class="btn-pill" style="border-color:rgba(255,255,255,.45);color:#fff" href="../assets/excel-forecasting-techniques-audio-summary.mp3" download>Download Podcast (MP3)</a></div>
+<p style="margin-top:14px;font-size:.94rem">$12 one-time on Gumroad · free demo with dummy data, full version with every formula editable</p>
+<div class="meta"><span>By Yayan Mulyana</span><span>2 January 2027</span><span>Data Analyst &amp; Sales Planning</span></div>
+</div></header>
+<main><div class="wrap"><article class="article">
+<img src="../assets/og-excel-forecasting-techniques.jpg" alt="Comparison of Excel forecasting techniques including FORECAST.ETS, moving average, linear trend and seasonal index charts" style="width:100%;border-radius:14px;margin-bottom:28px">
+<div style="background:linear-gradient(150deg,#0a1633,#17306e);border-radius:16px;padding:22px 24px;margin:0 0 28px;color:#eaf0ff">
+<p style="margin:0 0 4px;font-weight:800;color:#fff">🎧 Listen to the audio summary (5:30)</p>
+<p style="margin:0 0 14px;color:#b9c9ee;font-size:.94rem">A short podcast summary of this article — also on Spotify, <a href="https://open.spotify.com/show/3J1O5b87JuEIHxaZL2Rte0" target="_blank" rel="noopener" style="color:#f5b544;font-weight:700">Sales, Data &amp; Distribution</a>.</p>
+<audio controls preload="metadata" style="width:100%" src="../assets/excel-forecasting-techniques-audio-summary.mp3"></audio>
+</div>
+
+<p>There is no single best forecasting technique in Excel. There is only the technique that matches the shape of your data, the length of your history, and the decision the forecast has to support. A stable, slow-moving SKU needs something simple and hard to break. A seasonal product with a clear December peak needs a method that can see the calendar. A product driven by price or distribution needs drivers, not just its own past.</p>
+<p>This guide compares moving average, FORECAST.ETS, FORECAST.LINEAR, trend plus seasonal index, regression with drivers, and judgmental forecasting for FMCG and distribution planning, where promotions and stock-outs routinely distort history.</p>
+
+<h2>The techniques at a glance</h2>
+<table>
+<tr><th>Technique</th><th>Excel approach</th><th>Best when</th><th>Weak when</th></tr>
+<tr><td><strong>Moving average</strong></td><td><code>=AVERAGE(last 3 periods)</code></td><td>Demand is flat and noisy; short horizon</td><td>There is trend or seasonality — it always lags</td></tr>
+<tr><td><strong>Exponential smoothing</strong></td><td><code>=FORECAST.ETS(target_date, values, timeline)</code></td><td>Trend plus repeating seasonality; at least two full cycles</td><td>Short history, one-off spikes, structural breaks</td></tr>
+<tr><td><strong>Linear trend</strong></td><td><code>=FORECAST.LINEAR(x, known_y's, known_x's)</code></td><td>Steady growth or decline, no strong season</td><td>Curved demand; extrapolating far ahead</td></tr>
+<tr><td><strong>Trend + seasonal index</strong></td><td>Trend forecast × index for that month or weekday</td><td>Clear month or day-of-week pattern you must explain</td><td>Seasonality is shifting; few years of data</td></tr>
+<tr><td><strong>Regression with drivers</strong></td><td><code>=LINEST(known_y's, known_x_range)</code> or Data Analysis Regression</td><td>Price, distribution, or promotion drives demand</td><td>Drivers are guessed, correlated, or unavailable ahead</td></tr>
+<tr><td><strong>Judgmental / top-down</strong></td><td>Total set by management, split by share</td><td>New products, launches, delistings, known changes</td><td>Used to override evidence every month</td></tr>
+</table>
+
+<h2>When each technique wins — and fails</h2>
+<h3>Moving average: the honest baseline</h3>
+<p>A three- or six-period moving average simply averages recent actuals. It wins when demand is flat and movement is mostly noise. It fails when demand is growing or seasonal, because the average of the past lags the present. Keep it as your baseline: if a fancier method cannot beat it, that method is decoration.</p>
+<h3>FORECAST.ETS: trend and seasonality in one function</h3>
+<p><code>FORECAST.ETS</code> applies exponential smoothing, weighting recent periods more heavily, and can detect a repeating seasonal pattern. Syntax: <code>=FORECAST.ETS(target_date, values, timeline, [seasonality], [data_completion], [aggregation])</code>; seasonality can be auto-detected, 0 for none, or the cycle length, such as 12 for monthly data. It wins with two or more clean seasonal cycles and a gap-free timeline. It fails with short history or promotion spikes treated as season. <code>FORECAST.ETS.CONFINT</code> adds a confidence interval — a reminder that a forecast is a range, not a promise.</p>
+<h3>FORECAST.LINEAR: the straight line, used carefully</h3>
+<p><code>=FORECAST.LINEAR(x, known_y's, known_x's)</code> fits a straight line through history and extends it. It suits steady growth over a short horizon. It fails when growth flattens, because the line keeps climbing, and it ignores seasonality. A sensible pattern is trend from FORECAST.LINEAR, then a seasonal index on top.</p>
+<h3>Trend plus seasonal index: the explainable method</h3>
+<p>Calculate an index per month or weekday: average sales in that period divided by the overall average. December at 1.30 runs 30 percent above an average month; forecast equals trend multiplied by index. This wins in review meetings because every number can be challenged. Day-of-week indexes suit ordering; month indexes suit production. It fails when the pattern moves, such as a holiday shifting between months.</p>
+<h3>Regression with drivers: when the cause is known</h3>
+<p>If demand moves with price, active outlets, or promotional depth, regression via <code>LINEST</code> or Data Analysis Regression can model it. It wins for scenarios: distribution up 500 outlets, price up 5 percent. It fails when driver forecasts are guesses or drivers move together. It only forecasts well if future driver values are genuinely known.</p>
+<h3>Judgmental and top-down: necessary, but govern it</h3>
+<p>New SKUs have no history, and known events — a listing gained, a competitor exiting — are invisible to formulas. Judgment fills that gap, often top-down split by share. The failure mode is undocumented overrides. Record the statistical forecast, adjustment, reason, and owner every cycle.</p>
+
+<h2>Seasonality, promotions, and stock-outs: clean the history first</h2>
+<p>Most forecast error in distribution is history error, not formula error. Treat three distortions first.</p>
+<ul>
+<li><strong>Promotions.</strong> Leave spikes in and seasonal methods learn them as calendar effects. Flag promoted periods and forecast base demand plus planned uplift as separate lines.</li>
+<li><strong>Stock-outs.</strong> Sales then measure supply, not demand, and teach a false dip. Replace those periods with estimated unconstrained demand, or exclude them and say so.</li>
+<li><strong>Calendar effects.</strong> Normalize to sales per selling day, forecast, then multiply back by the future month&rsquo;s selling days.</li>
+</ul>
+<div class="callout"><strong>Rule of thumb:</strong> spend the first hour cleaning and flagging history, not choosing between functions. A moving average on clean data usually beats FORECAST.ETS on distorted data.</div>
+
+<h2>Measure accuracy: MAPE and bias</h2>
+<p>Hold back recent periods, forecast them blind, and score the result with two measures.</p>
+<ul>
+<li><strong>MAPE</strong> (mean absolute percentage error): <code>=AVERAGE(ABS(actual - forecast) / actual)</code> across periods, entered per row and averaged. It tells you the typical size of the miss.</li>
+<li><strong>Bias</strong>: <code>=SUM(forecast - actual) / SUM(actual)</code>. It tells you the direction. A forecast can have acceptable MAPE and still be systematically 8 percent high, quietly building excess stock.</li>
+</ul>
+<p>Dummy example, for illustration only: actuals of 100, 120, and 110 units against forecasts of 90, 132, and 121 give errors of 10 percent in each period, so MAPE is 10 percent. Bias is (90 + 132 + 121 − 330) / 330, about +3.9 percent — slightly over-forecasting overall. Report both by group and horizon, against the moving-average baseline. For slow movers, also track absolute error in units, since MAPE explodes on tiny actuals.</p>
+
+<h2>Power Query: the refresh pipeline behind the forecast</h2>
+<p>Power Query has no forecasting function; its job is preparing a clean, consistent series for worksheet formulas. Forecasting in Excel using Power Query means this pipeline:</p>
+<div class="pipeline"><span>Source files</span><i>→</i><span>Clean types and dates</span><i>→</i><span>Group by SKU and month</span><i>→</i><span>Fill missing periods with zero</span><i>→</i><span>Load to table</span><i>→</i><span>FORECAST.ETS / index formulas</span></div>
+<p>Drop in the new export, choose Data, then Refresh All, and grouping and gap-filling happen identically every month. Do not skip filling missing periods: FORECAST.ETS needs a consistent timeline, and a missing month is not a zero month. Our <a href="forecasting-excel-power-query.html">power query forecasting template</a> follows this pattern; the same discipline appears in <a href="power-query-for-finance-excel.html">Power Query for finance</a>.</p>
+
+<h2>How to choose: five decision steps</h2>
+<ol>
+<li><strong>Check history.</strong> Under a year of monthly data, or distorted history, points to moving average or judgment.</li>
+<li><strong>Plot the series.</strong> Slope suggests trend; repeating peaks suggest FORECAST.ETS or seasonal index; neither means keep it simple.</li>
+<li><strong>Check drivers.</strong> Regression earns its place only if price, distribution, or promotion plans are genuinely set.</li>
+<li><strong>Back-test candidates.</strong> Score MAPE and bias per product group against the baseline.</li>
+<li><strong>Connect to the decision.</strong> Replenishment needs different granularity than budgeting; see the <a href="demand-planning-replenishment-excel-template.html">demand planning and replenishment template</a> and <a href="sales-target-breakdown-excel-template.html">sales target breakdown template</a>.</li>
+</ol>
+
+<h2>Key insights</h2>
+<ul>
+<li>Match the technique to the data shape: flat, trending, seasonal, driver-led, or no history.</li>
+<li>Clean promotions, stock-outs, and calendar effects out of history before choosing a formula.</li>
+<li>Always keep a moving-average baseline and make every method beat it in back-testing.</li>
+<li>Track bias as well as MAPE; direction of error is what builds stock or shortages.</li>
+<li>Use Power Query for a repeatable refresh pipeline, and worksheet functions for the forecast itself.</li>
+</ul>
+
+<h2>30-day action plan</h2>
+<ol>
+<li><strong>Days 1–7:</strong> assemble 24 months of history for your top SKUs; flag promotions and stock-outs; normalize for selling days.</li>
+<li><strong>Days 8–14:</strong> build the Power Query pipeline so the series refreshes from raw exports in one click, with missing periods filled.</li>
+<li><strong>Days 15–21:</strong> back-test moving average, FORECAST.ETS, and trend plus seasonal index on the last six months; record MAPE and bias by group.</li>
+<li><strong>Days 22–30:</strong> lock the chosen method per group, add a documented judgment-adjustment log, and publish the first forecast with its confidence range and assumptions.</li>
+</ol>
+
+<h2>Frequently asked questions</h2>
+<h3>Which Excel forecasting technique is most accurate?</h3>
+<p>None universally. Clean seasonal data favors FORECAST.ETS or seasonal index; flat, noisy demand favors moving average. Back-test on your own history to decide.</p>
+<h3>How much history does FORECAST.ETS need?</h3>
+<p>At least two full cycles — 24 months for yearly seasonality — preferably three, with no missing periods.</p>
+<h3>Can Power Query forecast in Excel?</h3>
+<p>Power Query itself has no forecasting function. Its role is preparing and refreshing the clean series; the forecast is then calculated with worksheet functions such as FORECAST.ETS. That combination is what most people mean by power query forecasting.</p>
+<h3>What is a good MAPE?</h3>
+<p>It depends on product and horizon. Judge MAPE against your baseline and last year, not a universal benchmark.</p>
+
+<div class="cta-box">
+<h3>Forecast with a workbook you can inspect</h3>
+<p>Try the free demo with dummy data first, then get the full editable version with every formula open — Power Query refresh, seasonal index, and accuracy tracking included.</p>
+<a class="btn btn-gold" href="https://yayanova4.gumroad.com/l/forecasting-excel-template">Buy Full Editable</a>
+<a class="btn btn-ghost" href="forecasting-demo-dummy.xlsx" download>Download Free Demo</a>
+</div>
+
+</article>
+<section class="share-box" aria-label="Share this article">
+<h3>Found this useful? Share it</h3>
+<p>Send it to a planner who is still choosing a forecasting formula by habit.</p>
+<div class="share-btns">
+<a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Fexcel-forecasting-techniques.html" target="_blank" rel="noopener">in&nbsp; Share on LinkedIn</a>
+<a class="share-btn whatsapp" href="https://wa.me/?text=Excel%20Forecasting%20Techniques%20Compared%20%E2%80%94%20https%3A%2F%2Fymulyana.github.io%2Farticles%2Fexcel-forecasting-techniques.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a class="share-btn x" href="https://twitter.com/intent/tweet?text=Excel%20Forecasting%20Techniques%20Compared&url=https%3A%2F%2Fymulyana.github.io%2Farticles%2Fexcel-forecasting-techniques.html" target="_blank" rel="noopener">𝕏&nbsp; Share on X</a>
+</div>
+</section>
+<section class="related" id="relatedArticles" hidden aria-label="Related articles">
+<div class="eyebrow">Keep reading</div>
+<h2>Related articles</h2>
+<div class="cards" id="relatedList"></div>
+</section>
+</div></main>
+<footer><div class="wrap">Yayan Mulyana - Data Analyst and Sales Planning @2026</div></footer>
+<script src="articles-data.js"></script>
+<script>
+(function(){
+  var CURRENT_URL='articles/excel-forecasting-techniques.html';
+  var box=document.getElementById('relatedArticles'),list=document.getElementById('relatedList');
+  if(!box||!list||!window.ARTICLES)return;
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function relUrl(u){return u.indexOf('articles/')===0?u.slice('articles/'.length):u}
+  function fmtDate(d){var dt=new Date(d+'T00:00:00');return isNaN(dt)?d:dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+  var current=null;
+  window.ARTICLES.forEach(function(a){if(a.url===CURRENT_URL)current=a});
+  if(!current)return;
+  var myTags=(current.tags||[]).map(function(t){return t.toLowerCase()});
+  var related=window.ARTICLES.filter(function(a){
+    if(a.url===CURRENT_URL)return false;
+    return (a.tags||[]).some(function(t){return myTags.indexOf(t.toLowerCase())>-1});
+  }).map(function(a){
+    var shared=(a.tags||[]).filter(function(t){return myTags.indexOf(t.toLowerCase())>-1}).length;
+    return {a:a,shared:shared};
+  }).sort(function(x,y){return y.shared-x.shared||y.a.date.localeCompare(x.a.date)})
+    .slice(0,3).map(function(x){return x.a});
+  if(!related.length)return;
+  list.innerHTML=related.map(function(a){
+    var chips='<div class="atag-chips">'+(a.tags||[]).map(function(t){
+      return '<a class="atag-chip" href="./?tag='+encodeURIComponent(t)+'" title="See articles tagged '+esc(t)+'">'+esc(t)+'</a>';
+    }).join('')+'</div>';
+    return '<article class="rcard">'
+      +'<a href="'+esc(relUrl(a.url))+'" style="text-decoration:none;color:inherit;display:block" aria-label="'+esc(a.title)+'">'
+      +'<div class="rcover '+esc(a.coverClass||'a1')+'">'+esc(a.cover||'\u270e')+'</div></a>'
+      +'<div class="rbody">'+chips
+      +'<h3><a href="'+esc(relUrl(a.url))+'">'+esc(a.title)+'</a></h3><p>'+esc(a.description)+'</p>'
+      +'<p class="date">'+esc(fmtDate(a.date))+'</p>'
+      +'<p style="margin-top:10px"><a href="'+esc(relUrl(a.url))+'" style="color:var(--blue);font-weight:700;text-decoration:none">Read the article \u2192</a></p></div></article>';
+  }).join('');
+  box.hidden=false;
+})();
+</script>
+</body>
+</html>
